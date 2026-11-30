@@ -1148,6 +1148,37 @@
             display: block;
         }
 
+        /* Garis pemisah menu */
+        .rekap-menu-divider {
+            border-top: 1px solid #edf0f3;
+        }
+
+        /* Tombol submenu */
+        .rekap-submenu-toggle {
+            width: 100%;
+            box-sizing: border-box;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* Submenu tertutup secara default */
+        .rekap-download-submenu {
+            display: none;
+            background: #f8fafc;
+        }
+
+        /* Submenu tampil saat tombol diklik */
+        .rekap-download-submenu.show {
+            display: block;
+        }
+
+        /* Penanda arah submenu */
+        .rekap-submenu-arrow {
+            float: right;
+            transition: transform 0.2s ease;
+        }
 
         /* Item menu */
 
@@ -1694,7 +1725,7 @@
 
             position: absolute;
 
-            left: 360px;
+            left: 390px;
             top: 0;
             right: 0;
             bottom: 0;
@@ -7734,10 +7765,326 @@ body.role-tamu .berita-acara-button {
     display: none !important;
 }
 
+
+/* ===================================== */
+/* MAP JEMBATAN NASIONAL                 */
+/* ===================================== */
+
+#map {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 390px;
+
+    width: auto;
+    height: auto;
+
+    z-index: 1;
+    display: block;
+    overflow: hidden;
+}
+
+#map.leaflet-container,
+#map .leaflet-container {
+    width: 100%;
+    height: 100%;
+}
+
+
+.sidebar-header .header-actions {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    z-index: 1000;
+}
+
+.sidebar-header .header-actions .rekap-download-wrapper {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    display: flex;
+    align-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    gap: 0;
+    z-index: 1000;
+}
+
+.sidebar-header .header-actions .rekap-download-button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.sidebar-header .header-actions .admin-only,
+.sidebar-header .header-actions .logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.sidebar-header .rekap-download-menu {
+    top: 42px;
+    right: 0;
+    z-index: 2000;
+}
+
+
+/* HEADER SIDEBAR */
+.sidebar-header {
+    position: relative;
+}
+
+/* TIGA TOMBOL DI POJOK KANAN BAWAH HEADER */
+.sidebar-header .header-actions {
+    position: absolute;
+    right: 20px;
+    bottom: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+
+    width: auto;
+    margin: 0;
+    padding: 0;
+
+    flex-wrap: nowrap;
+    z-index: 1000;
+}
+
+/* WRAPPER TOMBOL REKAP */
+.sidebar-header .header-actions .rekap-download-wrapper {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    top: auto;
+
+    display: flex;
+    align-items: center;
+    flex: 0 0 36px;
+
+    width: 36px;
+    height: 36px;
+    gap: 0;
+}
+
+/* TOMBOL KELOLA USER DAN LOGOUT */
+.sidebar-header .header-actions .admin-only,
+.sidebar-header .header-actions .logout-button {
+    flex: 0 0 auto;
+    width: auto;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+/* TOMBOL REKAP */
+.sidebar-header .header-actions .rekap-download-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* MENU DROPDOWN REKAP */
+.sidebar-header .rekap-download-menu {
+    top: 42px;
+    right: 0;
+    z-index: 2000;
+}
+
+/* Baris tombol di kanan bawah header */
+.sidebar-header .header-actions {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 0;
+
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  z-index: 1000;
+}
+
+/* Tombol Kelola User dan Logout */
+.sidebar-header .header-actions .admin-only,
+.sidebar-header .header-actions .logout-button {
+  position: static;
+  flex: 0 0 auto;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+/* Tombol Rekapitulasi */
+.sidebar-header .header-actions .rekap-download-wrapper {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ukuran tombol ikon Rekapitulasi */
+.sidebar-header .header-actions .rekap-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Menu Rekapitulasi tetap terbuka di bawah tombolnya */
+.sidebar-header .header-actions .rekap-download-menu {
+  top: 42px;
+  right: 0;
+  z-index: 2000;
+}
+
+/* Status dan tombol berada dalam satu baris */
+.sidebar-header .header-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+
+/* Tulisan status */
+.sidebar-header .header-status-row .title-sub {
+  flex: 0 1 auto;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Kelompok tiga tombol */
+.sidebar-header .header-status-row .header-actions {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  flex-wrap: nowrap;
+}
+
+/* Tombol Kelola User dan Logout diperkecil */
+.sidebar-header .header-status-row .header-actions .admin-only,
+.sidebar-header .header-status-row .header-actions .logout-button {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 7px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Tombol ikon Rekapitulasi */
+.sidebar-header .header-status-row .rekap-download-wrapper {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ukuran ikon Rekapitulasi */
+.sidebar-header .header-status-row .rekap-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+/* Menu tetap berada di bawah tombol Rekapitulasi */
+.sidebar-header .header-status-row .rekap-download-menu {
+  top: 34px;
+  right: 0;
+  z-index: 2000;
+}
+
+
 </style>
 
 </head>
-
 
 
 <body>
@@ -8593,68 +8940,16 @@ body.role-tamu .berita-acara-button {
                 JEMBATAN NASIONAL TA 2026
             </div>
 
-            <div class="title-sub">
-                Status : 26 Agustus 2026
-            </div>
+            
+    <!-- =========================================
+     TOMBOL REKAPITULASI
+     ========================================= -->
 
-            <!-- =========================================
-            TOMBOL REKAP
-            ========================================= -->
+<div class="header-status-row">
 
-        <div class="rekap-download-wrapper">
+    <div class="title-sub">Status : 26 Agustus 2026</div>
 
-            <button
-                class="rekap-download-button"
-                onclick="toggleRekapMenu()"
-                title="Download Rekap"
-                aria-label="Download Rekap"
-            >
-                📥
-            </button>
-
-
-            <div
-                class="rekap-download-menu"
-                id="rekapDownloadMenu"
-            >
-
-                <a
-                    href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQBQMvV_QbktTJMCyg3I8y5QAaJujCVLjHW-EjNq0GddQx0?e=NTjFps"
-                    target="_blank"
-                    class="rekap-download-item"
-                >
-                    📄 Rekap Kemantapan Jembatan Tanpa NS, FXX dan WXX
-                </a>
-
-
-                 <a
-                    href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQB9adn94ZabT6LKoft2mzEgAS5WEH-yrgYq9HSRwiuKnPI?e=65A8gh"
-                    target="_blank"
-                    class="rekap-download-item"
-                >
-                    📄 Rekap Kemantapan Jembatan Tanpa NS, dengan FXX dan WXX
-                </a>
-
-
-                <a
-                    href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQCg_u0xys7kSrR9ZBXXoH4EAf8rP1CL3xbrm3j8SEhljVo?e=v8gNRB"
-                    target="_blank"
-                    class="rekap-download-item"
-                >
-                    📄 Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX
-                </a>
-
-
-                <a
-                    href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQAgr10Pl7HiQoSlzntK5T2WAeZinamM95j3GLODtmi-cg8?e=ohkblj"
-                    target="_blank"
-                    class="rekap-download-item"
-                >
-                    📄 Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX
-                </a>
-
-            </div>
-
+    <div class="header-actions">
 
         <!-- =========================================
         TOMBOL KELOLA USER — KHUSUS ADMIN
@@ -8670,6 +8965,93 @@ body.role-tamu .berita-acara-button {
         </button>
 
 
+        <!-- TOMBOL REKAPITULASI -->
+        <div class="rekap-download-wrapper">
+
+            <button
+                type="button"
+                class="rekap-download-button"
+                onclick="toggleRekapMenu()"
+                title="Rekapitulasi"
+                aria-label="Rekapitulasi"
+            >
+                📊
+            </button>
+
+            <div
+                class="rekap-download-menu"
+                id="rekapDownloadMenu"
+            >
+
+                <!-- PREVIEW REKAP VV -->
+                <a
+                    href="preview-rekap-vv.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rekap-download-item"
+                >
+                    📊 Preview Rekap Kemantapan Jembatan
+                </a>
+
+                <!-- PEMBATAS MENU -->
+                <div class="rekap-menu-divider"></div>
+
+                <!-- SUBMENU DOWNLOAD REKAP -->
+                <button
+                    type="button"
+                    class="rekap-download-item rekap-submenu-toggle"
+                    onclick="toggleDownloadRekapSubmenu(event)"
+                    aria-expanded="false"
+                >
+                    📥 Download Rekap
+                    <span class="rekap-submenu-arrow">▸</span>
+                </button>
+
+                <div
+                    class="rekap-download-submenu"
+                    id="rekapDownloadSubmenu"
+                >
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQBQMvV_QbktTJMCyg3I8y5QAaJujCVLjHW-EjNq0GddQx0?e=m2F6C2"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        📄 Rekap Kemantapan Jembatan Tanpa NS, FXX dan WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQB9adn94ZabT6LKoft2mzEgAS5WEH-yrgYq9HSRwiuKnPI?e=dkB4d2"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        📄 Rekap Kemantapan Jembatan Tanpa NS, dengan FXX dan WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQCg_u0xys7kSrR9ZBXXoH4EAf8rP1CL3xbrm3j8SEhljVo?e=T51sH6"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        📄 Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQAgr10Pl7HiQoSlzntK5T2WAeZinamM95j3GLODtmi-cg8?e=OUWwBG"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        📄 Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
         <!-- =========================================
         TOMBOL LOGOUT
         ========================================= -->
@@ -8683,17 +9065,13 @@ body.role-tamu .berita-acara-button {
             Logout
         </button>
 
-
         </div>
-
-
     </div>
+</div>
 
 
             <!-- AREA YANG BISA DI-SCROLL -->
             <div class="sidebar-content">
-
-
 
                 <!-- INDONESIA -->
 
@@ -9563,12 +9941,12 @@ body.role-tamu .berita-acara-button {
 
         </div>
 
+        
     </div>
 
-
-        <!-- =================================== -->
-        <!-- MAP                                 -->
-        <!-- =================================== -->
+    <!-- =================================== -->
+    <!-- MAP: DI LUAR SIDEBAR                -->
+    <!-- =================================== -->
 
     <div id="map"></div>
 
@@ -9582,9 +9960,7 @@ body.role-tamu .berita-acara-button {
         &gt;
     </button>
 
-
-        </div>
-
+</div>
 
     <!-- ======================================= -->
     <!-- LEAFLET JAVASCRIPT                    -->
@@ -12306,11 +12682,8 @@ body.role-tamu .berita-acara-button {
         /* ===================================== */
 
         const map = L.map('map').setView(
-
-            [4.7, 96.7],
-
-            7
-
+            [-2.5, 118.0],
+            5
         );
 
         let handlingHighlightLayer = null;
@@ -13202,52 +13575,32 @@ body.role-tamu .berita-acara-button {
                 console.log(
                     '🇮🇩 Memuat seluruh data Indonesia...'
                 );
-
+                
                 // ========================================
-                // MULAI PRELOAD API 2 / KONSINYASI
-                // BERJALAN BERSAMA DENGAN API 1
+                // PILIH SUMBER DATA REKAP NASIONAL
+                // VV = API 1
+                // KONSINYASI = API 2
                 // ========================================
 
-                if (!api2GeoJSON) {
-
-                    console.log(
-                        '🔄 Memulai preload API 2 (Konsinyasi)...'
-                    );
-
-                    loadApi2GeoJSON()
-                        .then(data => {
-
-                            console.log(
-                                '✅ Preload API 2 selesai:',
-                                data.features.length,
-                                'fitur'
-                            );
-
-                        })
-                        .catch(error => {
-
-                            console.warn(
-                                '⚠️ Preload API 2 belum berhasil:',
-                                error
-                            );
-
-                        });
-
-                }
-
-                // ========================================
-                // LOAD API 1 SEPERTI SEMULA
-                // ========================================
+                const selectedSource =
+                    getBridgeSource('province', 'Indonesia');
 
                 const indonesiaData =
-                    await loadIndonesiaGeoJSON();
-
+                    selectedSource === 'api2'
+                        ? await loadApi2GeoJSON()
+                        : await loadIndonesiaGeoJSON();
 
                 console.log(
-                    '📊 Total feature Indonesia:',
-                    indonesiaData.features.length
+                    'Sumber data rekap nasional:',
+                    selectedSource === 'api2'
+                        ? 'Konsinyasi (API 2)'
+                        : 'VV (API 1)'
                 );
 
+                console.log(
+                    'Total feature dari sumber terpilih:',
+                    indonesiaData.features.length
+                );
 
                  // ========================================
                 // FILTER DATA
@@ -13453,7 +13806,7 @@ body.role-tamu .berita-acara-button {
 
                 bridgeLayer =
                     L.geoJSON(
-                        indonesiaData,
+                        filteredIndonesiaData,
                         {
 
                             pointToLayer:
@@ -27650,22 +28003,48 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
         }
 
 
-            // =========================================
-            // TOGGLE MENU REKAP
-            // =========================================
+        // =========================================
+        // TOGGLE MENU REKAP
+        // =========================================
 
-            function toggleRekapMenu() {
+        function toggleRekapMenu() {
 
-                const menu =
-                    document.getElementById(
-                        'rekapDownloadMenu'
-                    );
+            const menu =
+                document.getElementById(
+                    'rekapDownloadMenu'
+                );
 
-                menu.classList.toggle('show');
+            menu.classList.toggle('show');
 
-            }
+        }
 
+        // =========================================
+        // TOGGLE SUBMENU DOWNLOAD REKAP
+        // =========================================
 
+        function toggleDownloadRekapSubmenu(event) {
+
+            // Mencegah klik diteruskan ke menu utama
+            event.stopPropagation();
+
+            const submenu =
+                document.getElementById(
+                    'rekapDownloadSubmenu'
+                );
+
+            const tombol =
+                event.currentTarget;
+
+            // Buka atau tutup submenu
+            submenu.classList.toggle('show');
+
+            // Perbarui status aksesibilitas tombol
+            tombol.setAttribute(
+                'aria-expanded',
+                submenu.classList.contains('show')
+            );
+
+        }
 
         /* ===================================== */
         /* 6. TOMBOL PROVINSI                   */
@@ -29068,6 +29447,36 @@ function applyExportPermission() {
             }
 
             // ========================================
+            // PULIHKAN TAMPILAN PETA LEAFLET
+            // SETELAH DASHBOARD NASIONAL DITAMPILKAN
+            // ========================================
+
+            requestAnimationFrame(function () {
+                setTimeout(function () {
+
+                    const mapContainer =
+                        document.getElementById('map');
+
+                    if (
+                        typeof map !== 'undefined' &&
+                        map &&
+                        mapContainer
+                    ) {
+                        map.invalidateSize(true);
+
+                        map.setView([-2.5, 118.0], 5);
+
+                        console.log(
+                            'Peta Jembatan Nasional diperbarui.',
+                            mapContainer.clientWidth,
+                            mapContainer.clientHeight
+                        );
+                    }
+
+                }, 300);
+            });
+
+            // ========================================
             // MUAT API 1 DAN API 2 BERSAMAAN
             // SETELAH DASHBOARD NASIONAL DIBUKA
             // ========================================
@@ -30427,6 +30836,23 @@ console.log('🟢 SESUDAH checkLoginStatus');
                     scopeKey,
                     selectedSource
                 );
+                
+                // ========================================
+                // PERBARUI REKAP NASIONAL INDONESIA
+                // ========================================
+
+                if (
+                    scopeType === 'province' &&
+                    scopeKey === 'Indonesia' &&
+                    activeIndonesia
+                ) {
+                    console.log(
+                        'Memperbarui seluruh data nasional:',
+                        selectedSource
+                    );
+
+                    await loadIndonesiaForMap();
+                }
 
                 console.log(
                     'Sumber data kartu:',

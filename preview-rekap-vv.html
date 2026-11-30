@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Rekap VV — Jembatan Nasional TA 2026</title>
+<style>
+:root{--navy:#12345a;--blue:#1d5b91;--pale:#eef5fb;--line:#cbd5e1;--text:#172033;--muted:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:var(--text);font:13px/1.45 Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:22px 24px}
+header h1{margin:0 0 5px;font-size:22px}header p{margin:0;opacity:.88}
+main{padding:18px;max-width:100%;margin:auto}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+button,select{font:inherit;border:1px solid #b8c7d8;border-radius:7px;padding:9px 12px;background:white;color:var(--text)}
+button{cursor:pointer}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.status{background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:8px;margin:10px 0;color:#334155}
+.status.error{color:#991b1b;background:#fff1f2;border-color:#fecdd3}
+.table-wrap{overflow:auto;max-height:72vh;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;min-width:1800px;width:100%;font-size:11px}
+th,td{border-right:1px solid #dbe3ec;border-bottom:1px solid #dbe3ec;padding:7px 8px;text-align:right;white-space:nowrap}
+thead th{position:sticky;z-index:2;background:#e7eff8;color:#153653;text-align:center;vertical-align:middle}
+
+/* Header tabel tetap rapat saat scroll */
+thead th {
+  position: sticky;
+  z-index: 5;
+  text-align: center;
+  vertical-align: middle;
+  box-sizing: border-box;
+  border-bottom: 1px solid #cbd5e1;
+  background-clip: padding-box;
+}
+
+thead tr:first-child th {
+  top: 0;
+  height: 34px;
+  background: #d4e3f3;
+  z-index: 8;
+}
+
+thead tr:nth-child(2) th {
+  top: 34px;
+  height: 34px;
+  background: #e7eff8;
+  z-index: 7;
+}
+
+thead tr:nth-child(3) th {
+  top: 68px;
+  height: 30px;
+  background: #edf3f9;
+  z-index: 6;
+}
+
+/* Palet NK lembut yang selaras dengan tema tabel */
+thead tr:nth-child(2) th:nth-child(1) {
+  background: #D9F0F8;
+  color: #24485D;
+}
+
+thead tr:nth-child(2) th:nth-child(2) {
+  background: #DCE7FA;
+  color: #244574;
+}
+
+thead tr:nth-child(2) th:nth-child(3) {
+  background: #DFEBDD;
+  color: #31543A;
+}
+
+thead tr:nth-child(2) th:nth-child(4) {
+  background: #F8E8CE;
+  color: #81551E;
+}
+
+thead tr:nth-child(2) th:nth-child(5) {
+  background: #F4DDDF;
+  color: #803F47;
+}
+
+thead tr:nth-child(2) th:nth-child(6) {
+  background: #DDE1E7;
+  color: #293342;
+}
+
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr:hover{background:#f2f8ff}
+tbody tr.total{font-weight:bold;background:#e8f2fc}
+tbody td:nth-child(2){min-width:155px}
+.small{font-size:11px;color:var(--muted);font-weight: bold;}
+@media(max-width:700px){header h1{font-size:18px}main{padding:10px}}
+
+/* Pusatkan teks judul NK 0 dan NK 1 */
+thead tr:nth-child(2) th:nth-child(1),
+thead tr:nth-child(2) th:nth-child(2) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Garis border pada seluruh header tabel */
+thead th {
+  border: 0.3px solid #ffffff !important;
+}
+
+/* Pastikan garis header tetap terlihat saat scroll */
+thead th {
+  background-clip: border-box;
+}
+
+/* ===== Lebar empat kolom yang dibekukan ===== */
+table th:nth-child(1),
+table td:nth-child(1) {
+  min-width: 75px;
+  width: 75px;
+}
+
+tbody td:nth-child(2) {
+  min-width: 155px;
+  width: 155px;
+}
+
+tbody td:nth-child(3) {
+  min-width: 90px;
+  width: 90px;
+}
+
+tbody td:nth-child(4) {
+  min-width: 100px;
+  width: 100px;
+}
+
+/* ===== Freeze empat kolom data ===== */
+tbody td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(2) {
+  position: sticky;
+  left: 75px;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(3) {
+  position: sticky;
+  left: 230px;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(4) {
+  position: sticky;
+  left: 320px;
+  z-index: 3;
+  background: #fff;
+}
+
+/* Warna tetap konsisten ketika baris disorot */
+tbody tr:hover td:nth-child(-n+4) {
+  background: #f2f8ff;
+}
+
+tbody tr.total td:nth-child(-n+4) {
+  background: #e8f2fc;
+}
+
+/* ===== Freeze header tiga tingkat ===== */
+
+/* NOMOR PROVINSI */
+thead tr:first-child th:nth-child(1) {
+  left: 0;
+  min-width: 105px;
+  width: 105px;
+  z-index: 12;
+}
+
+/* PROVINSI */
+thead tr:first-child th:nth-child(2) {
+  left: 75px;
+  min-width: 155px;
+  width: 155px;
+  z-index: 12;
+}
+
+/* TOTAL TA 2026, mencakup dua kolom */
+thead tr:first-child th:nth-child(3) {
+  left: 230px;
+  min-width: 190px;
+  z-index: 12;
+}
+
+/* Subkolom UNIT dan METER di baris header ketiga */
+thead tr:nth-child(3) th:nth-child(1) {
+  left: 230px;
+  min-width: 90px;
+  z-index: 11;
+}
+
+thead tr:nth-child(3) th:nth-child(2) {
+  left: 320px;
+  min-width: 100px;
+  z-index: 11;
+}
+
+/* Semua sel header yang bisa diurutkan */
+thead th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+thead th.sortable:hover {
+  filter: brightness(0.94);
+}
+
+thead th.sort-asc::after {
+  content: " ▲";
+  font-size: 9px;
+}
+
+thead th.sort-desc::after {
+  content: " ▼";
+  font-size: 9px;
+}
+
+/* Header freeze harus berada di atas sel data freeze */
+thead th {
+  background-clip: border-box;
+}
+
+/* ===== Perbaikan freeze kolom: ukuran konsisten ===== */
+table {
+  table-layout: auto;
+}
+
+thead th,
+tbody td {
+  box-sizing: border-box;
+}
+
+/* Nomor provinsi */
+thead tr:first-child th:nth-child(1),
+tbody td:nth-child(1) {
+  width: 75px;
+  min-width: 75px;
+}
+
+/* Provinsi */
+thead tr:first-child th:nth-child(2),
+tbody td:nth-child(2) {
+  width: 155px;
+  min-width: 155px;
+}
+
+/* TOTAL UNIT */
+thead tr:nth-child(3) th:nth-child(1),
+tbody td:nth-child(3) {
+  min-width: 90px;
+  width: 90px;
+}
+
+/* TOTAL METER */
+thead tr:nth-child(3) th:nth-child(2),
+tbody td:nth-child(4) {
+  min-width: 105px;
+  width: 105px;
+}
+
+/* Freeze sel data */
+tbody td:nth-child(1) {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(2) {
+  position: sticky;
+  left: 75px;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(3) {
+  position: sticky;
+  left: 230px;
+  z-index: 3;
+  background: #fff;
+}
+
+tbody td:nth-child(4) {
+  position: sticky;
+  left: 320px;
+  z-index: 3;
+  background: #fff;
+}
+
+/* Freeze header */
+thead tr:first-child th:nth-child(1) {
+  left: 0;
+  z-index: 12;
+}
+
+thead tr:first-child th:nth-child(2) {
+  left: 75px;
+  z-index: 12;
+}
+
+
+/* Header grup TOTAL */
+thead tr:first-child th:nth-child(3) {
+  left: 230px;
+  width: 195px;
+  min-width: 195px;
+  max-width: 195px;
+  box-sizing: border-box;
+  z-index: 12;
+}
+
+/* Subkolom TOTAL UNIT */
+thead tr:nth-child(3) th:nth-child(1) {
+  left: 230px;
+  width: 90px;
+  min-width: 90px;
+  max-width: 90px;
+  box-sizing: border-box;
+  z-index: 11;
+}
+
+/* Subkolom TOTAL METER */
+thead tr:nth-child(3) th:nth-child(2) {
+  left: 320px;
+  width: 105px;
+  min-width: 105px;
+  max-width: 105px;
+  box-sizing: border-box;
+  z-index: 11;
+}
+.table-wrap {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 72vh;
+  max-width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+table {
+  flex: 0 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 1800px;
+  width: max-content;
+  font-size: 11px;
+}
+
+/* Ruang gulir tambahan agar kolom paling kanan
+   dapat digeser mendekati empat kolom yang dibekukan */
+.table-wrap::after {
+  content: "";
+  display: block;
+  flex: 0 0 max(0px, calc(100vw - 443px));
+  height: 1px;
+}
+
+/* ===== Tema Validasi Verifikasi: HIJAU ===== */
+body.theme-vv header {
+  background: linear-gradient(120deg, #245c3a, #3f9660);
+}
+
+body.theme-vv .tabs button.active {
+  background: #245c3a;
+  border-color: #245c3a;
+}
+
+body.theme-vv button.primary {
+  background: #3f9660;
+  border-color: #3f9660;
+}
+
+body.theme-vv thead tr:first-child th {
+  background: #cce8d3;
+  color: #204b30;
+}
+
+body.theme-vv thead tr:nth-child(2) th {
+  background: #dcefe1;
+  color: #28583a;
+}
+
+body.theme-vv thead tr:nth-child(3) th {
+  background: #edf7ef;
+  color: #28583a;
+}
+
+body.theme-vv tbody tr.total,
+body.theme-vv tbody tr.total td {
+  background: #dff0e3;
+}
+
+body.theme-vv tbody tr:hover,
+body.theme-vv tbody tr:hover td {
+  background: #eff8f1;
+}
+
+body.theme-vv tbody td:nth-child(-n+4) {
+  background: #fff;
+}
+
+body.theme-vv tbody tr.total td:nth-child(-n+4) {
+  background: #dff0e3;
+}
+
+body.theme-vv tbody tr:hover td:nth-child(-n+4) {
+  background: #eff8f1;
+}
+
+
+/* ===== Tema Konsinyasi: BIRU ===== */
+body.theme-konsinyasi header {
+  background: linear-gradient(120deg, #12345a, #2878b8);
+}
+
+body.theme-konsinyasi .tabs button.active {
+  background: #12345a;
+  border-color: #12345a;
+}
+
+body.theme-konsinyasi button.primary {
+  background: #2878b8;
+  border-color: #2878b8;
+}
+
+body.theme-konsinyasi thead tr:first-child th {
+  background: #cbdff3;
+  color: #153653;
+}
+
+body.theme-konsinyasi thead tr:nth-child(2) th {
+  background: #dce9f7;
+  color: #244574;
+}
+
+body.theme-konsinyasi thead tr:nth-child(3) th {
+  background: #edf4fb;
+  color: #244574;
+}
+
+body.theme-konsinyasi tbody tr.total,
+body.theme-konsinyasi tbody tr.total td {
+  background: #dceafa;
+}
+
+body.theme-konsinyasi tbody tr:hover,
+body.theme-konsinyasi tbody tr:hover td {
+  background: #eef6ff;
+}
+
+body.theme-konsinyasi tbody td:nth-child(-n+4) {
+  background: #fff;
+}
+
+body.theme-konsinyasi tbody tr.total td:nth-child(-n+4) {
+  background: #dceafa;
+}
+
+body.theme-konsinyasi tbody tr:hover td:nth-child(-n+4) {
+  background: #eef6ff;
+}
+
+
+/* ===== Warna kategori NK 0–5 tetap pada semua tema ===== */
+body.theme-vv thead tr:nth-child(2) th:nth-child(1),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(1) {
+  background: #D9F0F8 !important;
+  color: #24485D !important;
+}
+
+body.theme-vv thead tr:nth-child(2) th:nth-child(2),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(2) {
+  background: #DCE7FA !important;
+  color: #244574 !important;
+}
+
+body.theme-vv thead tr:nth-child(2) th:nth-child(3),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(3) {
+  background: #DFEBDD !important;
+  color: #31543A !important;
+}
+
+body.theme-vv thead tr:nth-child(2) th:nth-child(4),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(4) {
+  background: #F8E8CE !important;
+  color: #81551E !important;
+}
+
+body.theme-vv thead tr:nth-child(2) th:nth-child(5),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(5) {
+  background: #F4DDDF !important;
+  color: #803F47 !important;
+}
+
+body.theme-vv thead tr:nth-child(2) th:nth-child(6),
+body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(6) {
+  background: #DDE1E7 !important;
+  color: #293342 !important;
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>PREVIEW REKAP KEMANTAPAN JEMBATAN NASIONAL TA 2026</h1>
+  <p>Rekap Kemantapan Jembatan Nasional TA 2026 — per provinsi</p>
+</header>
+<main>
+  <div class="toolbar">
+    <label for="source">Sumber data:</label>
+    <select id="source" onchange="selectSource()">
+      <option value="vv">Validasi Verifikasi 2026</option>
+      <option value="konsinyasi">Konsinyasi 2026</option>
+    </select>
+    
+    
+  </div>
+  <div class="tabs" role="tablist" aria-label="Filter rekap">
+    <button class="active" data-tab="1" onclick="selectTab(1)">Rekap 1</button>
+    <button data-tab="2" onclick="selectTab(2)">Rekap 2</button>
+    <button data-tab="3" onclick="selectTab(3)">Rekap 3</button>
+    <button data-tab="4" onclick="selectTab(4)">Rekap 4</button>
+  </div>
+  <div id="description" class="small">Rekap 1: dengan NS, FXX, dan WXX.</div>
+  <div id="status" class="status">Tekan “Muat / Muat Ulang Data” untuk mengambil data ArcGIS.</div>
+  <div class="table-wrap">
+    <table>
+      <thead id="thead"></thead>
+      <tbody id="tbody"><tr><td colspan="24" style="text-align:center">Data belum dimuat.</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const API_VV='https://gisportal.binamarga.pu.go.id/arcgis/rest/services/Jembatan/National_bridge_26/MapServer/0/query';
+const API_K='https://gisportal.binamarga.pu.go.id/arcgis/rest/services/Jembatan/National_Bridge_26_K/MapServer/0/query';
+const TABS={
+  1:{NS:true,FXX:true,WXX:true,label:'dengan NS, FXX, dan WXX'},
+  2:{NS:false,FXX:false,WXX:false,label:'tanpa NS, FXX, dan WXX'},
+  3:{NS:true,FXX:false,WXX:false,label:'dengan NS, tanpa FXX dan WXX'},
+  4:{NS:false,FXX:true,WXX:true,label:'tanpa NS, dengan FXX dan WXX'}
+};
+const NK=[0,1,2,3,4,5];
+let activeTab=1, allRows=[], currentSummary=[];
+
+const sourceRows = {
+  vv: [],
+  konsinyasi: []
+};
+
+const sourceLoaded = {
+  vv: false,
+  konsinyasi: false
+};
+
+const sourceErrors = {
+  vv: '',
+  konsinyasi: ''
+};
+
+const $=id=>document.getElementById(id);
+function prop(p,...keys){for(const k of keys)if(p[k]!==undefined&&p[k]!==null&&String(p[k]).trim()!=='')return p[k];return ''}
+function num(v){if(typeof v==='number')return Number.isFinite(v)?v:0;let s=String(v??'').trim();if(!s)return 0;
+  // ArcGIS numeric attributes are usually JSON numbers; support Indonesian-formatted strings too.
+  if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');
+  const n=Number(s);return Number.isFinite(n)?n:0}
+function nkValue(v){const n=num(v);return Number.isFinite(n)&&String(v).trim()!==''?Math.round(n):null}
+function fmtInt(v){return Math.round(v||0).toLocaleString('id-ID')}
+function fmtMeter(v){return (v||0).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtPct(v){return (v||0).toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function buildHeader(){
+ const nkNames = [
+  'Sangat Baik/Baru',
+  'Baik',
+  'Sedang',
+  'Rusak',
+  'Kritis',
+  'Runtuh'
+ ];
+
+ let a = '<tr>';
+
+ a += '<th rowspan="3" data-sort-col="0">NOMOR <br> PROVINSI</th>';
+ a += '<th rowspan="3" data-sort-col="1">PROVINSI</th>';
+ a += '<th colspan="2" rowspan="2">TOTAL TA 2026</th>';
+ a += '<th colspan="12">NK JEMBATAN TA 2026</th>';
+ a += '<th colspan="4" rowspan="2">MANTAP</th>';
+ a += '<th colspan="4" rowspan="2">TIDAK MANTAP</th>';
+ a += '</tr>';
+
+ a += '<tr>';
+
+ for(let n = 0; n < 6; n++){
+  a += `<th colspan="2">${n} (${nkNames[n]})</th>`;
+ }
+
+ a += '</tr>';
+
+ a += '<tr>';
+
+ // TOTAL TA 2026: kolom 3 dan 4
+ a += '<th data-sort-col="2">UNIT</th>';
+ a += '<th data-sort-col="3">METER</th>';
+
+ // NK 0 sampai 5: kolom 5 sampai 16
+ for(let n = 0; n < 6; n++){
+  const unitCol = 4 + n * 2;
+  const meterCol = unitCol + 1;
+
+  a += `<th data-sort-col="${unitCol}">UNIT</th>`;
+  a += `<th data-sort-col="${meterCol}">METER</th>`;
+ }
+
+ // MANTAP: kolom 17 sampai 20
+ for(let i = 16; i < 20; i++){
+  const labels = ['UNIT', 'METER', 'UNIT (%)', 'METER (%)'];
+  a += `<th data-sort-col="${i}">${labels[i - 16]}</th>`;
+ }
+
+ // TIDAK MANTAP: kolom 21 sampai 24
+ for(let i = 20; i < 24; i++){
+  const labels = ['UNIT', 'METER', 'UNIT (%)', 'METER (%)'];
+  a += `<th data-sort-col="${i}">${labels[i - 20]}</th>`;
+ }
+
+ a += '</tr>';
+
+ $('thead').innerHTML = a;
+
+ // Pasang sort pada header yang memiliki data-sort-col
+ $('thead').querySelectorAll('[data-sort-col]').forEach(th => {
+  th.classList.add('sortable');
+  th.title = 'Klik untuk mengurutkan naik/turun';
+
+  th.addEventListener('click', () => {
+   sortTableByColumn(Number(th.dataset.sortCol), th);
+  });
+ });
+}
+
+let currentSort = {
+ col: 0,
+ direction: 'asc'
+};
+
+function sortTableByColumn(col, header){
+ const tbody = $('tbody');
+
+ // Ambil baris data, jangan ikut mengurutkan baris total
+ const rows = Array.from(tbody.querySelectorAll('tr'))
+  .filter(row => !row.classList.contains('total'));
+
+ if(!rows.length) return;
+
+ // Klik header yang sama akan membalik arah sort
+ if(currentSort.col === col){
+  currentSort.direction =
+   currentSort.direction === 'asc' ? 'desc' : 'asc';
+ }else{
+  currentSort.col = col;
+  currentSort.direction = 'asc';
+ }
+
+ const direction = currentSort.direction;
+
+ function parseCellValue(value){
+  const text = value.trim();
+
+  if(!text) return { type: 'empty', value: '' };
+
+  // Mendukung angka berformat Indonesia, misalnya 1.234,56
+  const cleaned = text
+   .replace(/%/g, '')
+   .replace(/\s/g, '');
+
+  const numeric = cleaned.includes(',')
+   ? Number(cleaned.replace(/\./g, '').replace(',', '.'))
+   : Number(cleaned.replace(/,/g, ''));
+
+  if(Number.isFinite(numeric)){
+   return { type: 'number', value: numeric };
+  }
+
+  return { type: 'text', value: text.toLocaleLowerCase('id-ID') };
+ }
+
+ rows.sort((rowA, rowB) => {
+  const a = parseCellValue(
+   rowA.cells[col]?.textContent || ''
+  );
+
+  const b = parseCellValue(
+   rowB.cells[col]?.textContent || ''
+  );
+
+  if(a.type === 'empty' && b.type !== 'empty') return 1;
+  if(b.type === 'empty' && a.type !== 'empty') return -1;
+
+  let result;
+
+  if(a.type === 'number' && b.type === 'number'){
+   result = a.value - b.value;
+  }else{
+   result = String(a.value).localeCompare(
+    String(b.value),
+    'id',
+    { numeric: true }
+   );
+  }
+
+  return direction === 'asc' ? result : -result;
+ });
+
+  // Ambil baris TOTAL REKAP INDONESIA
+  const totalRow = Array.from(
+    tbody.querySelectorAll('tr.total')
+  );
+
+  // Pastikan baris total tetap berada paling atas
+  totalRow.forEach(row => tbody.insertBefore(row, tbody.firstChild));
+
+  // Masukkan kembali baris provinsi sesuai hasil sort,
+  // tepat setelah baris total
+  rows.forEach(row => tbody.appendChild(row));
+
+ // Tampilkan arah pengurutan pada header yang diklik
+ $('thead').querySelectorAll('[data-sort-col]').forEach(th => {
+  th.classList.remove('sort-asc', 'sort-desc');
+ });
+
+ header.classList.add(
+  direction === 'asc' ? 'sort-asc' : 'sort-desc'
+ );
+}
+
+function normalizedRows(){
+ const c=TABS[activeTab];
+ return allRows.filter(r=>{
+  if(!c.NS&&r.status==='NS')return false;
+  if(!c.FXX&&r.tipeBA==='FXX')return false;
+  if(!c.WXX&&r.tipeBA==='WXX')return false;
+  return true;
+ });
+}
+
+function blankSummary(province){
+ return {
+  province,
+  nomorProvinsi: '',
+  totalUnits:0,
+  totalMeters:0,
+  nk:NK.map(()=>({units:0,meters:0})),
+  mantapUnits:0,
+  mantapMeters:0,
+  notUnits:0,
+  notMeters:0,
+
+  // Penyimpanan ID unik untuk setiap kategori NK.
+  seenNkIds:NK.map(()=>new Set())
+ };
+}
+
+function summarize(rows){
+ const map=new Map();
+ for(const r of rows){
+  const province=String(r.provinsi||'TIDAK DIKETAHUI').trim().toUpperCase();
+  if(!map.has(province))map.set(province,blankSummary(province));
+  
+  const s = map.get(province);
+
+    // Simpan nomor provinsi dari data API
+    if(s.nomorProvinsi === '' && r.nomor !== ''){
+    s.nomorProvinsi = r.nomor;
+    }
+
+    const len = Math.max(0, r.length);
+    const nk = r.nk;
+
+  s.totalUnits+=1;
+  s.totalMeters+=len;
+
+  // Semua jembatan masuk rincian NK, tanpa syarat jumlah bentang.
+  if(nk!==null&&nk>=0&&nk<=5){
+
+   const bridgeId=String(r.id||r.nomor||'').trim();
+
+   if(!bridgeId) continue;
+
+   if(!s.seenNkIds[nk].has(bridgeId)){
+    s.seenNkIds[nk].add(bridgeId);
+
+    s.nk[nk].units+=1;
+    s.nk[nk].meters+=len;
+
+    if(nk<=2){
+     s.mantapUnits++;
+     s.mantapMeters+=len;
+    }else{
+     s.notUnits++;
+     s.notMeters+=len;
+    }
+   }
+  }
+
+ }
+ 
+const list = [...map.values()].sort((a, b) => {
+  const nomorA = Number(a.nomorProvinsi);
+  const nomorB = Number(b.nomorProvinsi);
+
+  const validA = a.nomorProvinsi !== '' && Number.isFinite(nomorA);
+  const validB = b.nomorProvinsi !== '' && Number.isFinite(nomorB);
+
+  if(validA && !validB) return -1;
+  if(!validA && validB) return 1;
+  if(!validA && !validB){
+    return a.province.localeCompare(b.province, 'id');
+  }
+
+  return nomorA - nomorB;
+});
+
+ const total=blankSummary('TOTAL INDONESIA');
+ for(const s of list){
+  total.totalUnits+=s.totalUnits;total.totalMeters+=s.totalMeters;
+  s.nk.forEach((x,i)=>{total.nk[i].units+=x.units;total.nk[i].meters+=x.meters});
+  total.mantapUnits+=s.mantapUnits;total.mantapMeters+=s.mantapMeters;
+  total.notUnits+=s.notUnits;total.notMeters+=s.notMeters;
+ }
+ return [total,...list];
+}
+function render(){
+ const filtered=normalizedRows();currentSummary=summarize(filtered);
+ $('description').textContent=`Rekap ${activeTab}: ${TABS[activeTab].label}.`;
+ if(!currentSummary.length){$('tbody').innerHTML='<tr><td colspan="24">Tidak ada data.</td></tr>';return}
+ $('tbody').innerHTML=currentSummary.map((s,i)=>{
+
+  const denomU=s.mantapUnits+s.notUnits,denomM=s.mantapMeters+s.notMeters;
+  const vals = [
+  i === 0 ? '—' : s.nomorProvinsi,
+  s.province,
+  fmtInt(s.totalUnits),
+  fmtMeter(s.totalMeters)
+];
+
+  for(const n of NK){vals.push(fmtInt(s.nk[n].units),fmtMeter(s.nk[n].meters))}
+  vals.push(fmtInt(s.mantapUnits),fmtMeter(s.mantapMeters),fmtPct(denomU?s.mantapUnits/denomU*100:0),fmtPct(denomM?s.mantapMeters/denomM*100:0));
+  vals.push(fmtInt(s.notUnits),fmtMeter(s.notMeters),fmtPct(denomU?s.notUnits/denomU*100:0),fmtPct(denomM?s.notMeters/denomM*100:0));
+  return `<tr class="${i===0?'total':''}">`+vals.map(v=>`<td>${escapeHtml(v)}</td>`).join('')+'</tr>';
+ }).join('');
+ $('status').className='status';
+ $('status').textContent=`Selesai. Data sumber: ${$('source').value==='vv'?'Validasi Verifikasi':'Konsinyasi'} | Jembatan setelah filter: ${fmtInt(filtered.length)} | Provinsi: ${Math.max(0,currentSummary.length-1)}.`;
+}
+async function fetchAllFeatures(url){
+ const countUrl=new URL(url);countUrl.search=new URLSearchParams({where:'1=1',returnCountOnly:'true',f:'json'});
+ const cr=await fetch(countUrl);if(!cr.ok)throw new Error('Gagal memeriksa jumlah data (HTTP '+cr.status+')');
+ const cj=await cr.json();if(cj.error)throw new Error(cj.error.message||'Kesalahan ArcGIS');
+ const total=Number(cj.count);if(!Number.isFinite(total))throw new Error('API tidak mengembalikan jumlah data yang valid');
+ const features=[];const pageSize=1500;
+ for(let offset=0;offset<total;offset+=pageSize){
+  $('status').textContent=`Mengambil data: ${fmtInt(Math.min(offset+pageSize,total))} dari ${fmtInt(total)}...`;
+  const params=new URLSearchParams({where:'1=1',outFields:'*',returnGeometry:'false',f:'json',orderByFields:'OBJECTID ASC',resultOffset:String(offset),resultRecordCount:String(pageSize)});
+  const res=await fetch(url+'?'+params.toString());if(!res.ok)throw new Error('Gagal mengambil data pada offset '+offset);
+  const json=await res.json();if(json.error)throw new Error(json.error.message||'Kesalahan ArcGIS');
+  if(!Array.isArray(json.features))throw new Error('Format data ArcGIS tidak sesuai');
+  features.push(...json.features);
+ }
+ return features;
+}
+
+function normalizeFeatures(features){
+ return features.map(f=>{
+  const p=f.attributes||f.properties||{};
+
+  return {
+   id:prop(
+    p,
+    'ID_JBT_26',
+    'ID_Jbt_26',
+    'id_jbt_26',
+    'ID_JBT',
+    'OBJECTID'
+   ),
+
+   provinsi:prop(p,'PROVINSI'),
+  
+   nomor: prop(
+     p,
+     'no_prov_26',
+     'NO_PROV_26',
+     'No_Prov_26'
+   ),
+
+   status:String(
+    prop(p,'Status_26','STATUS_26')
+   ).trim().toUpperCase(),
+
+   tipeBA:String(
+    prop(p,'Bgn_Ats_26','BGN_ATS_26')
+   ).trim().toUpperCase(),
+
+   length:Math.max(0,num(prop(
+    p,
+    'PJG_JBT_26',
+    'Pjg_Jbt_26',
+    'PJg_JBT_26',
+    'Panjang'
+   ))),
+
+   bentang:num(prop(
+    p,
+    'Jml_Btg_26',
+    'JML_BTG_26'
+   )),
+
+   nk:nkValue(prop(p,'JBT_26','JBT'))
+  };
+ }).filter(r=>r.provinsi);
+}
+function sortByNomorProvinsi(rows) {
+  return [...rows].sort((a, b) => {
+    const nomorA = Number(a.nomor);
+    const nomorB = Number(b.nomor);
+
+    const validA = a.nomor !== '' && Number.isFinite(nomorA);
+    const validB = b.nomor !== '' && Number.isFinite(nomorB);
+
+    // Nomor kosong atau tidak valid diletakkan di bagian akhir
+    if (validA && !validB) return -1;
+    if (!validA && validB) return 1;
+    if (!validA && !validB) return 0;
+
+    return nomorA - nomorB;
+  });
+}
+
+async function loadData(){
+
+  // Terapkan tema sesuai sumber yang sedang dipilih sejak awal loading
+  const selectedSource = $('source').value;
+
+  document.body.classList.toggle(
+    'theme-vv',
+    selectedSource === 'vv'
+  );
+
+  document.body.classList.toggle(
+    'theme-konsinyasi',
+    selectedSource === 'konsinyasi'
+  );
+
+ const status=$('status');
+
+ status.className='status';
+ status.textContent='Memuat data VV dan Konsinyasi secara bersamaan...';
+
+ // Ambil hanya sumber yang belum berhasil dimuat.
+ const jobs=[];
+
+ for(const key of ['vv','konsinyasi']){
+  if(sourceLoaded[key]) continue;
+
+  const url=key==='vv'?API_VV:API_K;
+
+  jobs.push(
+   fetchAllFeatures(url)
+    .then(features=>{
+     sourceRows[key]=normalizeFeatures(features);
+     sourceLoaded[key]=true;
+     sourceErrors[key]='';
+    })
+    .catch(error=>{
+     sourceErrors[key]=error.message||String(error);
+    })
+  );
+ }
+
+ await Promise.all(jobs);
+
+ // Tampilkan sumber yang sedang dipilih.
+ selectSource();
+}
+
+function selectSource(){
+ const key=$('source').value;
+ const status=$('status');
+
+  document.body.classList.toggle('theme-vv', key === 'vv');
+  document.body.classList.toggle('theme-konsinyasi', key === 'konsinyasi');
+
+ allRows = sortByNomorProvinsi(sourceRows[key]);
+
+ if(sourceLoaded[key]){
+  render();
+
+  const other=key==='vv'?'konsinyasi':'vv';
+
+  if(sourceErrors[other]){
+   status.textContent +=
+    ` Peringatan: sumber ${other==='vv'?'VV':'Konsinyasi'} gagal dimuat: ${sourceErrors[other]}.`;
+  }
+
+ }else if(sourceErrors[key]){
+  status.className='status error';
+  status.textContent=
+   `Data ${key==='vv'?'VV':'Konsinyasi'} gagal dimuat: ${sourceErrors[key]}.`;
+
+  $('tbody').innerHTML=
+   '<tr><td colspan="24">Data gagal dimuat. Periksa koneksi atau coba muat ulang halaman.</td></tr>';
+
+ }else{
+  status.className='status';
+  status.textContent=
+   `Sedang memuat data ${key==='vv'?'VV':'Konsinyasi'}...`;
+ }
+}
+
+function selectTab(n){activeTab=n;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',Number(b.dataset.tab)===n));if(allRows.length)render();else $('description').textContent=`Rekap ${n}: ${TABS[n].label}.`}
+async function exportExcel(){
+ if(!currentSummary.length)return;
+ try{
+  if(!window.XLSX)await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';sc.onload=resolve;sc.onerror=()=>reject(new Error('Pustaka Excel gagal dimuat'));document.head.appendChild(sc)});
+  const rows=currentSummary.map((s,i)=>{
+   const du=s.mantapUnits+s.notUnits,dm=s.mantapMeters+s.notMeters;
+   const o = {
+  'Nomor Provinsi': i === 0 ? '' : s.nomorProvinsi,
+  'Provinsi': s.province,
+  'Total Unit TA 2026': s.totalUnits,
+  'Total Meter TA 2026': Number(s.totalMeters.toFixed(2))
+};
+   NK.forEach(n=>{o[`NK ${n} Unit`]=s.nk[n].units;o[`NK ${n} Meter`]=Number(s.nk[n].meters.toFixed(2))});
+   Object.assign(o,{'Mantap Unit':s.mantapUnits,'Mantap Meter':Number(s.mantapMeters.toFixed(2)),'Mantap Unit (%)':du?s.mantapUnits/du*100:0,'Mantap Meter (%)':dm?s.mantapMeters/dm*100:0,'Tidak Mantap Unit':s.notUnits,'Tidak Mantap Meter':Number(s.notMeters.toFixed(2)),'Tidak Mantap Unit (%)':du?s.notUnits/du*100:0,'Tidak Mantap Meter (%)':dm?s.notMeters/dm*100:0});
+   return o;
+  });
+  const ws=XLSX.utils.json_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Rekap Provinsi');
+  XLSX.writeFile(wb,`Preview_Rekap_VV_${activeTab}.xlsx`);
+ }catch(e){alert('Ekspor Excel gagal: '+e.message)}
+}
+buildHeader();
+loadData();
+</script>
+</body>
+</html>
