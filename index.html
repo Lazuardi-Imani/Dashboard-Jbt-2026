@@ -1426,9 +1426,9 @@
 
             border: 1px solid #d5dce2;
 
-            background: #ffffff;
+            background: #163a5c;
 
-            color: #666;
+            color: #ffffff;
 
             padding: 6px 4px;
 
@@ -2440,6 +2440,71 @@
 
         }
 
+        /* =========================================
+        PEMBATASAN DETAIL GRAFIK UNTUK AKUN TAMU
+        ========================================= */
+
+        .guest-restricted .guest-restricted-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* =========================================
+        PEMBATASAN DETAIL GRAFIK UNTUK AKUN TAMU
+        ========================================= */
+
+        /* Kartu tetap bisa menjadi area pembatasan */
+        .guest-restricted .guest-restricted-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Jangan memburamkan elemen induk */
+        .guest-restricted .guest-restricted-card > * {
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Judul utama kartu selalu tetap jelas */
+        .guest-restricted .guest-restricted-card
+        .condition-chart-title {
+            filter: none;
+            user-select: auto;
+        }
+
+        /* Blur hanya baris detail grafik kondisi */
+        .guest-restricted .guest-restricted-card
+        .condition-bar-row {
+            filter: blur(5px);
+        }
+
+        /* Blur hanya isi detail penanganan jembatan */
+        .guest-restricted .guest-restricted-card
+        .handling-card-container {
+            filter: blur(5px);
+        }
+
+        .guest-restricted .guest-restricted-card::after {
+            content: attr(data-lock-message);
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f4e79;
+
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(2px);
+        }
 
         .condition-chart-title {
 
@@ -8081,6 +8146,179 @@ body.role-tamu .berita-acara-button {
   z-index: 2000;
 }
 
+/* =========================================
+   LANGUAGE SWITCHER — KHUSUS LANDING PAGE
+   ========================================= */
+
+#language-switcher {
+    position: relative;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+
+    width: fit-content;
+    margin: 12px 85px 0 auto;
+    padding: 4px;
+
+    background: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 999px;
+
+    box-shadow: 0 4px 14px rgba(15, 35, 60, 0.12);
+
+    font-family: inherit;
+}
+
+#language-switcher .language-option {
+    min-width: 48px;
+    padding: 8px 12px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: transparent;
+    color: #526174;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#language-switcher .language-option.active {
+    background: #1f4e79;
+    color: #ffffff;
+}
+
+#language-switcher .language-option:focus-visible {
+    outline: 2px solid #4b91d1;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    #language-switcher {
+        margin-right: 10px;
+        margin-top: 10px;
+    }
+
+    #language-switcher .language-option {
+        min-width: 42px;
+        padding: 7px 10px;
+    }
+}
+
+/* =========================================
+   USER PANEL + LANGUAGE SWITCHER
+   KHUSUS LANDING PAGE
+   ========================================= */
+
+.category-header {
+    height: auto;
+    min-height: 76px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.category-user-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.category-user-panel .category-user {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+#language-switcher {
+    position: static;
+    transform: translateX(-40px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    width: fit-content;
+    margin: 0;
+    padding: 3px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+#language-switcher .language-option {
+    min-width: 42px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 999px;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#language-switcher .language-option.active {
+    background: #ffffff;
+    color: #1f4e79;
+}
+
+#language-switcher .language-option:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 8px;
+}
+
+@media (max-width: 600px) {
+    .category-header {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 12px;
+    }
+
+    .category-user-panel {
+        gap: 6px;
+    }
+
+    .category-user-panel .category-user {
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    #language-switcher .language-option {
+        min-width: 36px;
+        padding: 5px 8px;
+    }
+}
+
+
+/* Pastikan judul ketiga kartu tetap tajam */
+body.guest-restricted
+.guest-restricted-card
+.condition-chart-title {
+    filter: none !important;
+    -webkit-filter: none !important;
+    opacity: 1 !important;
+    color: #1f4e79 !important;
+    position: relative;
+    z-index: 11;
+}
+
 
 </style>
 
@@ -8246,33 +8484,60 @@ body.role-tamu .berita-acara-button {
             </div>
 
 
-            <div class="category-user">
+            <div class="category-user-panel">
 
-                <span id="category-user-name">
-                    User
-                </span>
+                <!-- INFORMASI PENGGUNA -->
+                <div class="category-user">
 
-                <span
-                    class="category-user-icon"
-                    id="category-user-icon"
-                >
-                    U
-                </span>
-  
-                <button
-                    type="button"
-                    class="category-logout-button"
-                    onclick="logoutDashboard()"
-                    title="Logout"
-                    aria-label="Logout dari akun"
-                >
-                    ↪
-                </button>
+                    <span id="category-user-name">
+                        User
+                    </span>
+
+                    <span
+                        class="category-user-icon"
+                        id="category-user-icon"
+                    >
+                        U
+                    </span>
+
+                    <button
+                        type="button"
+                        class="category-logout-button"
+                        onclick="logoutDashboard()"
+                        title="Logout"
+                        aria-label="Logout dari akun"
+                    >
+                        ↪
+                    </button>
+
+                </div>
+
+                <!-- SWITCH BAHASA -->
+                <div id="language-switcher" aria-label="Language selector">
+
+                    <button
+                        type="button"
+                        class="language-option"
+                        data-language="id"
+                        aria-pressed="false"
+                    >
+                        ID
+                    </button>
+
+                    <button
+                        type="button"
+                        class="language-option"
+                        data-language="en"
+                        aria-pressed="true"
+                    >
+                        EN
+                    </button>
+
+                </div>
 
             </div>
 
         </header>
-
 
         <main class="category-main">
 
@@ -10515,7 +10780,9 @@ body.role-tamu .berita-acara-button {
         function openSpecialBridgeDashboard() {
 
             alert(
-                'Dashboard Jembatan Khusus sedang dalam pengembangan.'
+                    window.getDashboardLanguage() === 'en'
+                        ? 'The Special Bridge Dashboard is currently under development.'
+                        : 'Dashboard Jembatan Khusus sedang dalam pengembangan.'
             );
 
         }
@@ -12469,7 +12736,9 @@ body.role-tamu .berita-acara-button {
         function openTollBridgeDashboard() {
 
             alert(
-                'Dashboard Jembatan Tol sedang dalam pengembangan.'
+                window.getDashboardLanguage() === 'en'
+                        ? 'The Toll Road Bridge Dashboard is currently under development.'
+                        : 'Dashboard Jembatan Tol sedang dalam pengembangan.'
             );
 
         }
@@ -12662,6 +12931,12 @@ body.role-tamu .berita-acara-button {
 
             const role = currentUserProfile.role;
 
+            // Batasi tampilan detail grafik khusus akun tamu.
+            document.body.classList.toggle(
+                'guest-restricted',
+                role === 'tamu'
+            );
+
             // Elemen khusus admin hanya terlihat oleh admin.
             document.querySelectorAll('.admin-only').forEach(element => {
                 element.style.display =
@@ -12787,6 +13062,43 @@ body.role-tamu .berita-acara-button {
         // PENGENDALI LOADING DATA API JEMBATAN
         // ========================================
 
+        function getBridgeApiLoadingLanguage() {
+            return typeof window.getDashboardLanguage === "function"
+                ? window.getDashboardLanguage()
+                : "en";
+        }
+
+        function getBridgeApiLoadingText(key) {
+            const language = getBridgeApiLoadingLanguage();
+
+            const messages = {
+                en: {
+                    connecting: "Connecting to API...",
+                    fetching: "Loading bridge data...",
+                    checking: "Checking API data count...",
+                    received: "Data received: {loaded} of {total} bridges",
+                    receivedInitial: "Data received: {count} bridges",
+                    loaded: "Data loaded successfully!",
+                    preparing: "All bridge data received. Preparing dashboard...",
+                    ready: "Dashboard ready to display!",
+                    processed: "Bridge data processed."
+                },
+                id: {
+                    connecting: "Menghubungkan ke API...",
+                    fetching: "Mengambil data jembatan...",
+                    checking: "Memeriksa jumlah data API...",
+                    received: "Data yang diterima: {loaded} dari {total} jembatan",
+                    receivedInitial: "Data yang diterima: {count} jembatan",
+                    loaded: "Data berhasil dimuat!",
+                    preparing: "Seluruh data jembatan berhasil diterima. Sedang menyiapkan dashboard...",
+                    ready: "Dashboard siap ditampilkan!",
+                    processed: "Data jembatan berhasil diproses."
+                }
+            };
+
+            return messages[language]?.[key] || messages.en[key] || key;
+        }
+
         function showBridgeApiLoading() {
             const overlay =
                 document.getElementById('bridgeApiLoading');
@@ -12815,11 +13127,13 @@ body.role-tamu .berita-acara-button {
             if (percent) percent.textContent = '0%';
 
             if (status) {
-                status.textContent = 'Menghubungkan ke API...';
+                status.textContent = getBridgeApiLoadingText("connecting");
             }
 
             if (detail) {
-                detail.textContent = 'Data yang diterima: 0 jembatan';
+                detail.textContent = getBridgeApiLoadingText(
+                    "receivedInitial"
+                ).replace("{count}", "0");
             }
 
             if (progress) {
@@ -12862,19 +13176,25 @@ body.role-tamu .berita-acara-button {
                 percent.textContent = percentage + '%';
             }
 
+            const language = getBridgeApiLoadingLanguage();
+            const numberLocale = language === "en" ? "en-US" : "id-ID";
+
             if (status) {
                 status.textContent = safeTotal > 0
-                    ? 'Mengambil data jembatan...'
-                    : 'Memeriksa jumlah data API...';
+                    ? getBridgeApiLoadingText("fetching")
+                    : getBridgeApiLoadingText("checking");
             }
 
             if (detail) {
-                detail.textContent =
-                    'Data yang diterima: ' +
-                    safeLoaded.toLocaleString('id-ID') +
-                    ' dari ' +
-                    safeTotal.toLocaleString('id-ID') +
-                    ' jembatan';
+                detail.textContent = getBridgeApiLoadingText("received")
+                    .replace(
+                        "{loaded}",
+                        safeLoaded.toLocaleString(numberLocale)
+                    )
+                    .replace(
+                        "{total}",
+                        safeTotal.toLocaleString(numberLocale)
+                    );
             }
 
             if (progress) {
@@ -13116,12 +13436,13 @@ body.role-tamu .berita-acara-button {
                 );
 
                 if (loadingStatus) {
-                    loadingStatus.textContent = 'Data berhasil dimuat!';
+                    loadingStatus.textContent =
+                        getBridgeApiLoadingText("loaded");
                 }
 
                 if (loadingDetail) {
                     loadingDetail.textContent =
-                        'Seluruh data jembatan berhasil diterima. Sedang menyiapkan dashboard...';
+                        getBridgeApiLoadingText("preparing");
                 }
 
                 // Kode normalisasi indonesiaGeoJSON yang lama
@@ -13239,12 +13560,13 @@ body.role-tamu .berita-acara-button {
                 );
 
                 if (finalStatus) {
-                    finalStatus.textContent = 'Dashboard siap ditampilkan!';
+                    finalStatus.textContent =
+                        getBridgeApiLoadingText("ready");
                 }
 
                 if (finalDetail) {
                     finalDetail.textContent =
-                        'Data jembatan berhasil diproses.';
+                        getBridgeApiLoadingText("processed");
                 }
 
                 // Tutup overlay setelah seluruh pemrosesan selesai
@@ -13863,7 +14185,9 @@ body.role-tamu .berita-acara-button {
                                         ">
 
                                         <div class="bridge-popup-header-title">
-                                            INFORMASI JEMBATAN
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'BRIDGE INFORMATION'
+                                                : 'INFORMASI JEMBATAN'}
                                         </div>
 
                                         <!-- INDIKATOR FOTO JEMBATAN -->
@@ -13908,15 +14232,12 @@ body.role-tamu .berita-acara-button {
                                     <div
                                         class="bridge-section"
                                     >
-
-                                        <div
-                                            class="bridge-section-title"
-                                        >
-
-                                            Identitas
-
+                                       
+                                        <div class="bridge-section-title">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Identity'
+                                                : 'Identitas'}
                                         </div>
-
 
                                       <div
                                             class="bridge-row"
@@ -13926,7 +14247,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                ID Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge ID'
+                                                    : 'ID Jembatan'}
 
                                             </div>
 
@@ -13949,7 +14272,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Kode Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road ID'
+                                                    : 'Kode Ruas'}
 
                                             </div>
 
@@ -13973,7 +14298,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road Name'
+                                                    : 'Nama Ruas'}
 
                                             </div>
 
@@ -13997,7 +14324,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nomor Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Number'
+                                                    : 'Nomor Jembatan'}
 
                                             </div>
 
@@ -14020,7 +14349,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Name'
+                                                    : 'Nama Jembatan'}
 
                                             </div>
 
@@ -14044,7 +14375,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lintas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Cross'
+                                                    : 'Lintas'}
 
                                             </div>
 
@@ -14065,7 +14398,11 @@ body.role-tamu .berita-acara-button {
                                         >
 
                                             <div class="bridge-label">
-                                                Pengelola
+
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superintendent'
+                                                    : 'Pengelola'}
+
                                             </div>
 
                                         <div class="bridge-value">
@@ -14082,7 +14419,9 @@ body.role-tamu .berita-acara-button {
 
                                             <div class="bridge-label">
 
-                                                PPK
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Commitment-Making Officer'
+                                                    : 'PPK'}
                                                 
                                             </div>
 
@@ -14104,7 +14443,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Data Teknis
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Technical Dataset'
+                                                    : 'Data Teknis'}
 
                                         </div>
 
@@ -14116,7 +14457,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Status Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Status'
+                                                    : 'Status Jembatan'}
 
                                             </div>
 
@@ -14139,7 +14482,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Panjang Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Length'
+                                                    : 'Panjang Jembatan'}
 
                                             </div>
 
@@ -14160,7 +14505,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Bentang Terpanjang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Longest Span'
+                                                    : 'Bentang Terpanjang'}
 
                                             </div>
 
@@ -14183,7 +14530,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jumlah Bentang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Span Number'
+                                                    : 'Jumlah Bentang'}
 
                                             </div>
 
@@ -14207,7 +14556,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Lajur
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Lane Width'
+                                                    : 'Lebar Lajur'}
 
                                             </div>
 
@@ -14230,7 +14581,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (L)'
+                                                    : 'Lebar Bahu (Ki)'}
 
                                             </div>
 
@@ -14253,7 +14606,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -14276,7 +14631,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (L)'
+                                                    : 'Lebar Drainase (Ki)'}
 
                                             </div>
 
@@ -14299,7 +14656,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -14322,7 +14681,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (L)'
+                                                    : 'Lebar Trotoar (Ki)'}
 
                                             </div>
 
@@ -14345,7 +14706,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -14368,7 +14731,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (L)'
+                                                    : 'Lebar Tembok Sandaran (Ki)'}
 
                                             </div>
 
@@ -14391,7 +14756,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (R)'
+                                                    : 'Lebar Tembok Sandaran (Ka)'}
 
                                             </div>
 
@@ -14414,7 +14781,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Median
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Median Width'
+                                                    : 'Lebar Median (Ki)'}
 
                                             </div>
 
@@ -14437,7 +14806,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Width'
+                                                    : 'Lebar Jembatan'}
 
                                             </div>
 
@@ -14460,7 +14831,9 @@ body.role-tamu .berita-acara-button {
                                         class="bridge-label"
                                             >
 
-                                                Tipe Bangunan Atas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superstructure Type'
+                                                    : 'Tipe Bangunan Atas'}
 
                                             </div>
 
@@ -14481,7 +14854,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Type'
+                                                    : 'Jenis Jembatan'}
 
                                             </div>
 
@@ -14504,7 +14879,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tahun Bangun
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Construction Year'
+                                                    : 'Tahun Bangun'}
 
                                             </div>
 
@@ -14525,7 +14902,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type'
+                                                    : 'Tipe Lintas'}
 
                                             </div>
 
@@ -14546,7 +14925,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Detail Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type Detail'
+                                                    : 'Detail Tipe Lintasan'}
 
                                             </div>
 
@@ -14568,7 +14949,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Penanganan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Treatment Type'
+                                                    : 'Jenis Penanganan'}
 
                                             </div>
 
@@ -14589,7 +14972,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Pemeriksaan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Type'
+                                                    : 'Jenis Pemeriksaan'}
 
                                             </div>
 
@@ -14614,7 +14999,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Elemen Jembatan
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Elements'
+                                                    : 'Elemen Jembatan'}
 
                                         </div>
 
@@ -14818,7 +15205,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Koordinat
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Coordinates'
+                                                    : 'Lebar Median (Ki)'}
 
                                         </div>
 
@@ -14901,7 +15290,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tanggal Inspeksi
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Date'
+                                                    : 'Tanggal Inspeksi'}
 
                                             </div>
 
@@ -14912,6 +15303,7 @@ body.role-tamu .berita-acara-button {
                                             </div>
 
                                         </div>
+                                        
                                         <!-- AKHIR BARIS TANGGAL INSPEKSI -->
 
                                     </div>
@@ -15060,7 +15452,7 @@ body.role-tamu .berita-acara-button {
                                                 <input
                                                     type="text"
                                                     data-bridge-photo-caption
-                                                    placeholder="Contoh: Kondisi Abutment"
+                                                    placeholder="Example: Abutment Condition"
                                                     maxlength="500"
                                                     style="
                                                         width:100%;
@@ -15878,7 +16270,9 @@ body.role-tamu .berita-acara-button {
                                         ">
 
                                         <div class="bridge-popup-header-title">
-                                            INFORMASI JEMBATAN
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'BRIDGE INFORMATION'
+                                                : 'INFORMASI JEMBATAN'}
                                         </div>
 
                                         <!-- INDIKATOR FOTO JEMBATAN -->
@@ -15923,15 +16317,12 @@ body.role-tamu .berita-acara-button {
                                     <div
                                         class="bridge-section"
                                     >
-
-                                        <div
-                                            class="bridge-section-title"
-                                        >
-
-                                            Identitas
-
+                                       
+                                        <div class="bridge-section-title">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Identity'
+                                                : 'Identitas'}
                                         </div>
-
 
                                       <div
                                             class="bridge-row"
@@ -15941,7 +16332,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                ID Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge ID'
+                                                    : 'ID Jembatan'}
 
                                             </div>
 
@@ -15964,7 +16357,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Kode Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road ID'
+                                                    : 'Kode Ruas'}
 
                                             </div>
 
@@ -15988,7 +16383,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road Name'
+                                                    : 'Nama Ruas'}
 
                                             </div>
 
@@ -16012,7 +16409,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nomor Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Number'
+                                                    : 'Nomor Jembatan'}
 
                                             </div>
 
@@ -16035,7 +16434,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Name'
+                                                    : 'Nama Jembatan'}
 
                                             </div>
 
@@ -16059,7 +16460,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lintas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Cross'
+                                                    : 'Lintas'}
 
                                             </div>
 
@@ -16080,7 +16483,11 @@ body.role-tamu .berita-acara-button {
                                         >
 
                                             <div class="bridge-label">
-                                                Pengelola
+
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superintendent'
+                                                    : 'Pengelola'}
+
                                             </div>
 
                                         <div class="bridge-value">
@@ -16097,7 +16504,9 @@ body.role-tamu .berita-acara-button {
 
                                             <div class="bridge-label">
 
-                                                PPK
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Commitment-Making Officer'
+                                                    : 'PPK'}
                                                 
                                             </div>
 
@@ -16119,7 +16528,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Data Teknis
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Technical Dataset'
+                                                    : 'Data Teknis'}
 
                                         </div>
 
@@ -16131,7 +16542,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Status Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Status'
+                                                    : 'Status Jembatan'}
 
                                             </div>
 
@@ -16154,7 +16567,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Panjang Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Length'
+                                                    : 'Panjang Jembatan'}
 
                                             </div>
 
@@ -16175,7 +16590,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Bentang Terpanjang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Longest Span'
+                                                    : 'Bentang Terpanjang'}
 
                                             </div>
 
@@ -16198,7 +16615,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jumlah Bentang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Span Number'
+                                                    : 'Jumlah Bentang'}
 
                                             </div>
 
@@ -16222,7 +16641,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Lajur
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Lane Width'
+                                                    : 'Lebar Lajur'}
 
                                             </div>
 
@@ -16245,7 +16666,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (L)'
+                                                    : 'Lebar Bahu (Ki)'}
 
                                             </div>
 
@@ -16268,7 +16691,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -16291,7 +16716,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (L)'
+                                                    : 'Lebar Drainase (Ki)'}
 
                                             </div>
 
@@ -16314,7 +16741,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -16337,7 +16766,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (L)'
+                                                    : 'Lebar Trotoar (Ki)'}
 
                                             </div>
 
@@ -16360,7 +16791,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -16383,7 +16816,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (L)'
+                                                    : 'Lebar Tembok Sandaran (Ki)'}
 
                                             </div>
 
@@ -16406,7 +16841,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (R)'
+                                                    : 'Lebar Tembok Sandaran (Ka)'}
 
                                             </div>
 
@@ -16429,7 +16866,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Median
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Median Width'
+                                                    : 'Lebar Median (Ki)'}
 
                                             </div>
 
@@ -16452,7 +16891,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Width'
+                                                    : 'Lebar Jembatan'}
 
                                             </div>
 
@@ -16475,7 +16916,9 @@ body.role-tamu .berita-acara-button {
                                         class="bridge-label"
                                             >
 
-                                                Tipe Bangunan Atas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superstructure Type'
+                                                    : 'Tipe Bangunan Atas'}
 
                                             </div>
 
@@ -16496,7 +16939,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Type'
+                                                    : 'Jenis Jembatan'}
 
                                             </div>
 
@@ -16519,7 +16964,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tahun Bangun
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Construction Year'
+                                                    : 'Tahun Bangun'}
 
                                             </div>
 
@@ -16540,7 +16987,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type'
+                                                    : 'Tipe Lintas'}
 
                                             </div>
 
@@ -16561,7 +17010,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Detail Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type Detail'
+                                                    : 'Detail Tipe Lintasan'}
 
                                             </div>
 
@@ -16583,7 +17034,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Penanganan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Treatment Type'
+                                                    : 'Jenis Penanganan'}
 
                                             </div>
 
@@ -16604,7 +17057,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Pemeriksaan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Type'
+                                                    : 'Jenis Pemeriksaan'}
 
                                             </div>
 
@@ -16629,7 +17084,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Elemen Jembatan
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Elements'
+                                                    : 'Elemen Jembatan'}
 
                                         </div>
 
@@ -16833,7 +17290,9 @@ body.role-tamu .berita-acara-button {
                                             class="bridge-section-title"
                                         >
 
-                                            Koordinat
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Coordinates'
+                                                    : 'Lebar Median (Ki)'}
 
                                         </div>
 
@@ -16916,7 +17375,9 @@ body.role-tamu .berita-acara-button {
                                                 class="bridge-label"
                                             >
 
-                                                Tanggal Inspeksi
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Date'
+                                                    : 'Tanggal Inspeksi'}
 
                                             </div>
 
@@ -16927,6 +17388,7 @@ body.role-tamu .berita-acara-button {
                                             </div>
 
                                         </div>
+
                                         <!-- AKHIR BARIS TANGGAL INSPEKSI -->
 
                                     </div>
@@ -17711,7 +18173,9 @@ const allFeatures =
                                         ">
 
                                         <div class="bridge-popup-header-title">
-                                             INFORMASI JEMBATAN - TES ORGANISASI
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'BRIDGE INFORMATION'
+                                                : 'INFORMASI JEMBATAN'}
                                         </div>
 
                                         <!-- INDIKATOR FOTO JEMBATAN -->
@@ -17752,46 +18216,16 @@ const allFeatures =
                                     </div>
 
                                     <div class="bridge-popup-body">
-                                    
-                                        <!-- TOMBOL DOKUMENTASI FOTO -->
-                                        <div style="
-                                            display:flex;
-                                            justify-content:flex-end;
-                                            margin-bottom:16px;
-                                        ">
-                                            <button
-                                                type="button"
-                                                onclick="window.showBridgePopupPage(this, 'photos'); window.loadBridgePhotosForPopup(this);"
-                                                style="
-                                                    display:inline-flex;
-                                                    align-items:center;
-                                                    gap:8px;
-                                                    padding:9px 14px;
-                                                    border:0;
-                                                    border-radius:8px;
-                                                    background:#1f4e79;
-                                                    color:#ffffff;
-                                                    cursor:pointer;
-                                                    font-size:12px;
-                                                    font-weight:600;
-                                                "
-                                            >
-                                                Dokumentasi Foto ➜
-                                            </button>
-                                        </div>
 
                                     <div
                                         class="bridge-section"
                                     >
-
-                                        <div
-                                            class="bridge-section-title"
-                                        >
-
-                                            Identitas
-
+                                       
+                                        <div class="bridge-section-title">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Identity'
+                                                : 'Identitas'}
                                         </div>
-
 
                                       <div
                                             class="bridge-row"
@@ -17801,7 +18235,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                ID Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge ID'
+                                                    : 'ID Jembatan'}
 
                                             </div>
 
@@ -17824,7 +18260,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Kode Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road ID'
+                                                    : 'Kode Ruas'}
 
                                             </div>
 
@@ -17848,7 +18286,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Nama Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road Name'
+                                                    : 'Nama Ruas'}
 
                                             </div>
 
@@ -17872,7 +18312,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Nomor Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Number'
+                                                    : 'Nomor Jembatan'}
 
                                             </div>
 
@@ -17895,7 +18337,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Nama Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Name'
+                                                    : 'Nama Jembatan'}
 
                                             </div>
 
@@ -17919,7 +18363,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lintas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Cross'
+                                                    : 'Lintas'}
 
                                             </div>
 
@@ -17940,7 +18386,11 @@ const allFeatures =
                                         >
 
                                             <div class="bridge-label">
-                                                Pengelola
+
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superintendent'
+                                                    : 'Pengelola'}
+
                                             </div>
 
                                         <div class="bridge-value">
@@ -17957,7 +18407,9 @@ const allFeatures =
 
                                             <div class="bridge-label">
 
-                                                PPK
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Commitment-Making Officer'
+                                                    : 'PPK'}
                                                 
                                             </div>
 
@@ -17979,7 +18431,9 @@ const allFeatures =
                                             class="bridge-section-title"
                                         >
 
-                                            Data Teknis
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Technical Dataset'
+                                                    : 'Data Teknis'}
 
                                         </div>
 
@@ -17991,7 +18445,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Status Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Status'
+                                                    : 'Status Jembatan'}
 
                                             </div>
 
@@ -18014,7 +18470,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Panjang Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Length'
+                                                    : 'Panjang Jembatan'}
 
                                             </div>
 
@@ -18035,7 +18493,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Bentang Terpanjang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Longest Span'
+                                                    : 'Bentang Terpanjang'}
 
                                             </div>
 
@@ -18058,7 +18518,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Jumlah Bentang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Span Number'
+                                                    : 'Jumlah Bentang'}
 
                                             </div>
 
@@ -18082,7 +18544,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Lajur
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Lane Width'
+                                                    : 'Lebar Lajur'}
 
                                             </div>
 
@@ -18105,7 +18569,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (L)'
+                                                    : 'Lebar Bahu (Ki)'}
 
                                             </div>
 
@@ -18128,7 +18594,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -18151,7 +18619,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (L)'
+                                                    : 'Lebar Drainase (Ki)'}
 
                                             </div>
 
@@ -18174,7 +18644,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -18197,7 +18669,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (L)'
+                                                    : 'Lebar Trotoar (Ki)'}
 
                                             </div>
 
@@ -18220,7 +18694,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -18243,7 +18719,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (L)'
+                                                    : 'Lebar Tembok Sandaran (Ki)'}
 
                                             </div>
 
@@ -18266,7 +18744,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (R)'
+                                                    : 'Lebar Tembok Sandaran (Ka)'}
 
                                             </div>
 
@@ -18289,7 +18769,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Median
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Median Width'
+                                                    : 'Lebar Median (Ki)'}
 
                                             </div>
 
@@ -18312,7 +18794,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Width'
+                                                    : 'Lebar Jembatan'}
 
                                             </div>
 
@@ -18335,7 +18819,9 @@ const allFeatures =
                                         class="bridge-label"
                                             >
 
-                                                Tipe Bangunan Atas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superstructure Type'
+                                                    : 'Tipe Bangunan Atas'}
 
                                             </div>
 
@@ -18356,7 +18842,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Type'
+                                                    : 'Jenis Jembatan'}
 
                                             </div>
 
@@ -18379,7 +18867,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Tahun Bangun
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Construction Year'
+                                                    : 'Tahun Bangun'}
 
                                             </div>
 
@@ -18400,7 +18890,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type'
+                                                    : 'Tipe Lintas'}
 
                                             </div>
 
@@ -18421,7 +18913,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Detail Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type Detail'
+                                                    : 'Detail Tipe Lintasan'}
 
                                             </div>
 
@@ -18443,7 +18937,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Penanganan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Treatment Type'
+                                                    : 'Jenis Penanganan'}
 
                                             </div>
 
@@ -18464,7 +18960,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Pemeriksaan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Type'
+                                                    : 'Jenis Pemeriksaan'}
 
                                             </div>
 
@@ -18489,7 +18987,9 @@ const allFeatures =
                                             class="bridge-section-title"
                                         >
 
-                                            Elemen Jembatan
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Elements'
+                                                    : 'Elemen Jembatan'}
 
                                         </div>
 
@@ -18693,7 +19193,9 @@ const allFeatures =
                                             class="bridge-section-title"
                                         >
 
-                                            Koordinat
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Coordinates'
+                                                    : 'Lebar Median (Ki)'}
 
                                         </div>
 
@@ -18776,7 +19278,9 @@ const allFeatures =
                                                 class="bridge-label"
                                             >
 
-                                                Tanggal Inspeksi
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Date'
+                                                    : 'Tanggal Inspeksi'}
 
                                             </div>
 
@@ -18787,6 +19291,7 @@ const allFeatures =
                                             </div>
 
                                         </div>
+
                                         <!-- AKHIR BARIS TANGGAL INSPEKSI -->
 
                                     </div>
@@ -19778,7 +20283,10 @@ window.loadBridgePhotosForPopup = async function(button) {
             const label = row.querySelector('label');
 
             if (label) {
-                label.textContent = 'URL Foto ' + (index + 1);
+                label.textContent =
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Photo URL ' + (index + 1)
+                        : 'URL Foto ' + (index + 1);
             }
 
             const input = row.querySelector(
@@ -19787,7 +20295,9 @@ window.loadBridgePhotosForPopup = async function(button) {
 
             if (input) {
                 input.placeholder =
-                    'Tempel URL gambar ' + (index + 1) + '...';
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Paste image URL ' + (index + 1) + '...'
+                        : 'Tempel URL gambar ' + (index + 1) + '...';
             }
 
             const removeButton = row.querySelector(
@@ -20108,7 +20618,10 @@ window.loadBridgePhotosForPopup = async function(button) {
         const newOption = document.createElement('option');
 
         newOption.value = '';
-        newOption.textContent = '— Buat judul baru —';
+        newOption.textContent =
+            window.getDashboardLanguage() === 'en'
+                ? '— Create a new title —'
+                : '— Buat judul baru —';
 
         titleSelect.appendChild(newOption);
 
@@ -20199,7 +20712,11 @@ window.openBridgePhotoEditor = async function(content) {
     const popup = content?.closest('.bridge-popup');
 
     if (!popup || !content) {
-        console.error('Popup atau galeri tidak ditemukan.');
+        console.error(
+            window.getDashboardLanguage() === 'en'
+                ? 'Popup or photo gallery not found.'
+                : 'Popup atau galeri tidak ditemukan.'
+        );
         return;
     }
 
@@ -20207,7 +20724,11 @@ window.openBridgePhotoEditor = async function(content) {
     const province = popup.dataset.bridgeProvince;
 
     if (!canManageBridgePhotos(province)) {
-        alert('Anda tidak memiliki izin untuk mengelola foto.');
+        alert(
+            window.getDashboardLanguage() === 'en'
+                ? 'You do not have permission to manage photos.'
+                : 'Anda tidak memiliki izin untuk mengelola foto.'
+        );
         return;
     }
 
@@ -20221,7 +20742,9 @@ window.openBridgePhotoEditor = async function(content) {
 
     if (!photoBody) {
         console.error(
-            'Halaman dokumentasi foto tidak ditemukan.'
+            window.getDashboardLanguage() === 'en'
+                ? 'Photo documentation page not found.'
+                : 'Halaman dokumentasi foto tidak ditemukan.'
         );
         return;
     }
@@ -20273,7 +20796,10 @@ window.openBridgePhotoEditor = async function(content) {
 
     const editorTitle = document.createElement('div');
 
-    editorTitle.textContent = 'Edit Dokumentasi Foto';
+    editorTitle.textContent =
+        window.getDashboardLanguage() === 'en'
+            ? 'Edit Photo Documentation'
+            : 'Edit Dokumentasi Foto';
 
     editorTitle.style.cssText = `
         color:#334155;
@@ -20320,7 +20846,10 @@ window.openBridgePhotoEditor = async function(content) {
 
     const groupLabel = document.createElement('label');
 
-    groupLabel.textContent = 'Pilih kelompok foto yang ingin diedit';
+    groupLabel.textContent =
+        window.getDashboardLanguage() === 'en'
+            ? 'Select a photo group to edit'
+            : 'Pilih kelompok foto yang ingin diedit';
 
     groupLabel.style.cssText = `
         display:block;
@@ -20350,7 +20879,10 @@ window.openBridgePhotoEditor = async function(content) {
     const initialOption = document.createElement('option');
 
     initialOption.value = '';
-    initialOption.textContent = '— Pilih kelompok foto —';
+    initialOption.textContent =
+        window.getDashboardLanguage() === 'en'
+            ? '— Select photo group —'
+            : '— Pilih kelompok foto —';
 
     groupSelect.appendChild(initialOption);
 
@@ -20420,7 +20952,11 @@ window.openBridgePhotoEditor = async function(content) {
     // MUAT FOTO DARI SUPABASE
     // ========================================
 
-    status.textContent = 'Memuat dokumentasi foto...';
+    status.textContent =
+        window.getDashboardLanguage() === 'en'
+            ? 'Loading photo documentation...'
+            : 'Memuat dokumentasi foto...';
+
     status.style.color = '#475569';
 
     const { data: photos, error } =
@@ -20433,7 +20969,9 @@ window.openBridgePhotoEditor = async function(content) {
     if (error) {
 
         status.textContent =
-            'Gagal memuat foto. Periksa koneksi atau hak akses.';
+            window.getDashboardLanguage() === 'en'
+                ? 'Failed to load photos. Check your connection or access permissions.'
+                : 'Gagal memuat foto. Periksa koneksi atau hak akses.';
 
         status.style.color = '#b91c1c';
         return;
@@ -20442,7 +20980,9 @@ window.openBridgePhotoEditor = async function(content) {
     if (!photos || photos.length === 0) {
 
         status.textContent =
-            'Belum ada foto yang dapat dikelola.';
+            window.getDashboardLanguage() === 'en'
+                ? 'There are no photos available to manage.'
+                : 'Belum ada foto yang dapat dikelola.';
 
         status.style.color = '#64748b';
 
@@ -20506,7 +21046,9 @@ window.openBridgePhotoEditor = async function(content) {
             const instruction = document.createElement('div');
 
             instruction.textContent =
-                'Daftar foto akan muncul setelah Anda memilih kelompok judul di atas.';
+                window.getDashboardLanguage() === 'en'
+                    ? 'The photo list will appear after you select a title group above.'
+                    : 'Daftar foto akan muncul setelah Anda memilih kelompok judul di atas.';
 
             instruction.style.cssText = `
                 padding:16px 12px;
@@ -20538,7 +21080,9 @@ window.openBridgePhotoEditor = async function(content) {
             const emptyMessage = document.createElement('div');
 
             emptyMessage.textContent =
-                'Tidak ada foto dalam kelompok ini.';
+                window.getDashboardLanguage() === 'en'
+                    ? 'There are no photos in this group.'
+                    : 'Tidak ada foto dalam kelompok ini.';
 
             emptyMessage.style.cssText = `
                 padding:14px;
@@ -20553,10 +21097,15 @@ window.openBridgePhotoEditor = async function(content) {
         }
 
         status.textContent =
-            'Menampilkan ' + selectedPhotos.length +
-            ' foto dalam kelompok "' +
-            groupSelect.options[groupSelect.selectedIndex].text +
-            '".';
+            window.getDashboardLanguage() === 'en'
+                ? 'Showing ' + selectedPhotos.length +
+                ' photos in group "' +
+                groupSelect.options[groupSelect.selectedIndex].text +
+                '".'
+                : 'Menampilkan ' + selectedPhotos.length +
+                ' foto dalam kelompok "' +
+                groupSelect.options[groupSelect.selectedIndex].text +
+                '".';
 
         status.style.color = '#475569';
 
@@ -20582,7 +21131,12 @@ window.openBridgePhotoEditor = async function(content) {
             const preview = document.createElement('img');
 
             preview.src = photo.photo_url;
-            preview.alt = photo.caption || 'Dokumentasi foto';
+            preview.alt = photo.caption ||
+                (
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Photo documentation'
+                        : 'Dokumentasi foto'
+                );
             preview.loading = 'lazy';
 
             preview.style.cssText = `
@@ -20594,7 +21148,10 @@ window.openBridgePhotoEditor = async function(content) {
             `;
 
             preview.onerror = function() {
-                preview.alt = 'Gambar tidak dapat dimuat';
+                preview.alt =
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Image could not be loaded'
+                        : 'Gambar tidak dapat dimuat';
             };
 
             // -------------------------------
@@ -20603,7 +21160,10 @@ window.openBridgePhotoEditor = async function(content) {
 
             const titleLabel = document.createElement('label');
 
-            titleLabel.textContent = 'Judul kelompok';
+            titleLabel.textContent =
+                window.getDashboardLanguage() === 'en'
+                    ? 'Group Title'
+                    : 'Judul kelompok';
 
             titleLabel.style.cssText = `
                 font-size:12px;
@@ -20616,7 +21176,10 @@ window.openBridgePhotoEditor = async function(content) {
             titleInput.type = 'text';
             titleInput.value = photo.caption || '';
             titleInput.maxLength = 500;
-            titleInput.placeholder = 'Judul dokumentasi';
+            titleInput.placeholder =
+                window.getDashboardLanguage() === 'en'
+                    ? 'Documentation Title'
+                    : 'Judul dokumentasi';
 
             titleInput.style.cssText = `
                 width:100%;
@@ -20634,7 +21197,10 @@ window.openBridgePhotoEditor = async function(content) {
 
             const urlLabel = document.createElement('label');
 
-            urlLabel.textContent = 'URL gambar';
+            urlLabel.textContent = 
+                window.getDashboardLanguage() === 'en'
+                    ? 'Photo URL'
+                    : 'URL Gambar';
 
             urlLabel.style.cssText = `
                 font-size:12px;
@@ -20745,7 +21311,10 @@ window.openBridgePhotoEditor = async function(content) {
             const updateButton = document.createElement('button');
 
             updateButton.type = 'button';
-            updateButton.textContent = 'Simpan Perubahan';
+            updateButton.textContent =
+                window.getDashboardLanguage() === 'en'
+                    ? 'Save Changes'
+                    : 'Simpan Perubahan';
 
             updateButton.style.cssText = `
                 flex:1 1 120px;
@@ -20762,7 +21331,10 @@ window.openBridgePhotoEditor = async function(content) {
             const deleteButton = document.createElement('button');
 
             deleteButton.type = 'button';
-            deleteButton.textContent = 'Hapus';
+            deleteButton.textContent =
+                window.getDashboardLanguage() === 'en'
+                    ? 'Delete'
+                    : 'Hapus';
 
             deleteButton.style.cssText = `
                 flex:0 1 70px;
@@ -20793,7 +21365,9 @@ window.openBridgePhotoEditor = async function(content) {
 
                 if (!canManageBridgePhotos(province)) {
                     itemStatus.textContent =
-                        'Akses pengelolaan foto tidak diizinkan.';
+                        window.getDashboardLanguage() === 'en'
+                            ? 'You are not authorized to manage photos.'
+                            : 'Akses pengelolaan foto tidak diizinkan.';
                     itemStatus.style.color = '#b91c1c';
                     return;
                 }
@@ -20827,7 +21401,10 @@ window.openBridgePhotoEditor = async function(content) {
                 }
 
                 updateButton.disabled = true;
-                updateButton.textContent = 'Menyimpan...';
+                updateButton.textContent =
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Saving...'
+                        : 'Menyimpan...';
 
                 try {
 
@@ -20871,7 +21448,9 @@ window.openBridgePhotoEditor = async function(content) {
                     closeEditor();
 
                     console.log(
-                        'Dokumentasi foto berhasil diperbarui:',
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Photo documentation updated successfully:'
+                            : 'Dokumentasi foto berhasil diperbarui:',
                         photo.id
                     );
 
@@ -20883,13 +21462,19 @@ window.openBridgePhotoEditor = async function(content) {
                     );
 
                     itemStatus.textContent =
-                        'Gagal menyimpan: ' +
-                        (error.message || 'Terjadi kesalahan.');
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Failed to save: ' +
+                            (error.message || 'An error occurred.')
+                            : 'Gagal menyimpan: ' +
+                            (error.message || 'Terjadi kesalahan.');
 
                     itemStatus.style.color = '#b91c1c';
 
                     updateButton.disabled = false;
-                    updateButton.textContent = 'Simpan Perubahan';
+                    updateButton.textContent =
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Save Changes'
+                            : 'Simpan Perubahan';
 
                 }
 
@@ -20903,14 +21488,19 @@ window.openBridgePhotoEditor = async function(content) {
 
                 if (!canManageBridgePhotos(province)) {
                     itemStatus.textContent =
-                        'Akses pengelolaan foto tidak diizinkan.';
+                        window.getDashboardLanguage() === 'en'
+                            ? 'You are not authorized to manage photos.'
+                            : 'Akses pengelolaan foto tidak diizinkan.';
                     itemStatus.style.color = '#b91c1c';
                     return;
                 }
 
                 const confirmed = window.confirm(
-                    'Apakah Anda yakin ingin menghapus foto ini? ' +
-                    'Tindakan ini tidak dapat dibatalkan.'
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Are you sure you want to delete this photo? ' +
+                        'This action cannot be undone.'
+                        : 'Apakah Anda yakin ingin menghapus foto ini? ' +
+                        'Tindakan ini tidak dapat dibatalkan.'
                 );
 
                 if (!confirmed) {
@@ -20918,7 +21508,10 @@ window.openBridgePhotoEditor = async function(content) {
                 }
 
                 deleteButton.disabled = true;
-                deleteButton.textContent = 'Menghapus...';
+                deleteButton.textContent =
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Deleting...'
+                        : 'Menghapus...';
 
                 try {
 
@@ -20936,7 +21529,9 @@ window.openBridgePhotoEditor = async function(content) {
 
                     if (!deletedRows || deletedRows.length === 0) {
                         throw new Error(
-                            'Foto tidak terhapus. Periksa izin RLS atau data foto.'
+                            window.getDashboardLanguage() === 'en'
+                                ? 'Photo was not deleted. Check RLS permissions or photo data.'
+                                : 'Foto tidak terhapus. Periksa izin RLS atau data foto.'
                         );
                     }
 
@@ -20987,7 +21582,11 @@ window.openBridgePhotoEditor = async function(content) {
 
                     const initialOption = document.createElement('option');
                     initialOption.value = '';
-                    initialOption.textContent = '— Pilih kelompok foto —';
+                    initialOption.textContent =
+                        window.getDashboardLanguage() === 'en'
+                            ? '— Select photo group —'
+                            : '— Pilih kelompok foto —';
+
                     groupSelect.appendChild(initialOption);
 
                     groups.forEach(function(entry) {
@@ -21009,24 +21608,32 @@ window.openBridgePhotoEditor = async function(content) {
 
                     if (photos.length === 0) {
                         status.textContent =
-                            'Semua foto telah dihapus. Anda dapat menutup panel edit.';
+                            window.getDashboardLanguage() === 'en'
+                                ? 'All photos have been deleted. You can close the edit panel.'
+                                : 'Semua foto telah dihapus. Anda dapat menutup panel edit.';
                         status.style.color = '#15803d';
                         groupSelect.disabled = true;
                     } else {
                         groupSelect.disabled = false;
 
                         status.textContent =
-                            'Foto berhasil dihapus. Daftar telah diperbarui.';
+                            window.getDashboardLanguage() === 'en'
+                                ? 'Photo deleted successfully. The list has been updated.'
+                                : 'Foto berhasil dihapus. Daftar telah diperbarui.';
                         status.style.color = '#15803d';
                     }
 
                     console.log(
-                        'Dokumentasi foto berhasil dihapus:',
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Photo documentation deleted successfully:'
+                            : 'Dokumentasi foto berhasil dihapus:',
                         photo.id
                     );
 
                     console.log(
-                        'Dokumentasi foto berhasil dihapus:',
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Photo documentation deleted successfully:'
+                            : 'Dokumentasi foto berhasil dihapus:',
                         photo.id
                     );
 
@@ -21038,13 +21645,19 @@ window.openBridgePhotoEditor = async function(content) {
                     );
 
                     itemStatus.textContent =
-                        'Gagal menghapus: ' +
-                        (error.message || 'Terjadi kesalahan.');
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Failed to delete: ' +
+                            (error.message || 'An error occurred.')
+                            : 'Gagal menghapus: ' +
+                            (error.message || 'Terjadi kesalahan.');
 
                     itemStatus.style.color = '#b91c1c';
 
                     deleteButton.disabled = false;
-                    deleteButton.textContent = 'Hapus';
+                    deleteButton.textContent =
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Delete'
+                            : 'Hapus';
 
                 }
 
@@ -21353,7 +21966,9 @@ window.renderBridgePhoto = function(content) {
         const emptyMessage = document.createElement('div');
 
         emptyMessage.textContent =
-            'Belum ada dokumentasi foto untuk jembatan ini.';
+            window.getDashboardLanguage() === 'en'
+                ? 'No photo documentation available for this bridge yet.'
+                : 'Belum ada dokumentasi foto untuk jembatan ini.';
 
         emptyMessage.style.cssText = `
             padding:18px 12px;
@@ -22008,18 +22623,34 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 if (provinceFeatures.length === 0) {
 
                     console.warn(
-                        '⚠️ Data provinsi tidak ditemukan:',
+                        window.getDashboardLanguage() === 'en'
+                            ? '⚠️ Province data not found:'
+                            : '⚠️ Data provinsi tidak ditemukan:',
                         province,
-                        'sumber:',
-                        selectedSource
+                        window.getDashboardLanguage() === 'en'
+                            ? 'source:'
+                            : 'sumber:',
+                        selectedSource === 'api2'
+                            ? (
+                                window.getDashboardLanguage() === 'en'
+                                    ? 'Consignment'
+                                    : 'Konsinyasi'
+                            )
+                            : 'VV'
                     );
 
                     alert(
-                        `Data ${province} tidak ditemukan pada sumber ${
-                            selectedSource === 'api2'
-                                ? 'Konsinyasi'
-                                : 'VV'
-                        }.`
+                        window.getDashboardLanguage() === 'en'
+                            ? `Data for ${province} was not found in the ${
+                                selectedSource === 'api2'
+                                    ? 'Consignment'
+                                    : 'VV'
+                            } data source.`
+                            : `Data ${province} tidak ditemukan pada sumber ${
+                                selectedSource === 'api2'
+                                    ? 'Konsinyasi'
+                                    : 'VV'
+                            }.`
                     );
 
                     return;
@@ -22076,11 +22707,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 );
 
                 alert(
-                    `Data ${province} dari sumber ${
-                        selectedSource === 'api2'
-                            ? 'Konsinyasi'
-                            : 'VV'
-                    } tidak dapat dimuat. Periksa Console untuk detail kesalahan.`
+                    window.getDashboardLanguage() === 'en'
+                        ? `Data for ${province} from the ${
+                            selectedSource === 'api2'
+                                ? 'Consignment'
+                                : 'VV'
+                        } source could not be loaded. Check the Console for error details.`
+                        : `Data ${province} dari sumber ${
+                            selectedSource === 'api2'
+                                ? 'Konsinyasi'
+                                : 'VV'
+                        } tidak dapat dimuat. Periksa Console untuk detail kesalahan.`
                 );
             }
         }
@@ -22441,7 +23078,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                         ">
 
                                         <div class="bridge-popup-header-title">
-                                            INFORMASI JEMBATAN
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'BRIDGE INFORMATION'
+                                                : 'INFORMASI JEMBATAN'}
                                         </div>
 
                                         <!-- INDIKATOR FOTO JEMBATAN -->
@@ -22486,15 +23125,12 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                     <div
                                         class="bridge-section"
                                     >
-
-                                        <div
-                                            class="bridge-section-title"
-                                        >
-
-                                            Identitas
-
+                                       
+                                        <div class="bridge-section-title">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Identity'
+                                                : 'Identitas'}
                                         </div>
-
 
                                       <div
                                             class="bridge-row"
@@ -22504,7 +23140,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                ID Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge ID'
+                                                    : 'ID Jembatan'}
 
                                             </div>
 
@@ -22527,7 +23165,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Kode Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road ID'
+                                                    : 'Kode Ruas'}
 
                                             </div>
 
@@ -22551,7 +23191,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Ruas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Road Name'
+                                                    : 'Nama Ruas'}
 
                                             </div>
 
@@ -22575,7 +23217,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Nomor Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Number'
+                                                    : 'Nomor Jembatan'}
 
                                             </div>
 
@@ -22598,7 +23242,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Nama Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Name'
+                                                    : 'Nama Jembatan'}
 
                                             </div>
 
@@ -22622,7 +23268,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lintas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Cross'
+                                                    : 'Lintas'}
 
                                             </div>
 
@@ -22643,7 +23291,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                         >
 
                                             <div class="bridge-label">
-                                                Pengelola
+
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superintendent'
+                                                    : 'Pengelola'}
+
                                             </div>
 
                                         <div class="bridge-value">
@@ -22660,7 +23312,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                                             <div class="bridge-label">
 
-                                                PPK
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Commitment-Making Officer'
+                                                    : 'PPK'}
                                                 
                                             </div>
 
@@ -22682,7 +23336,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                             class="bridge-section-title"
                                         >
 
-                                            Data Teknis
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Technical Dataset'
+                                                    : 'Data Teknis'}
 
                                         </div>
 
@@ -22694,7 +23350,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Status Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Status'
+                                                    : 'Status Jembatan'}
 
                                             </div>
 
@@ -22717,7 +23375,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Panjang Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Length'
+                                                    : 'Panjang Jembatan'}
 
                                             </div>
 
@@ -22738,7 +23398,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Bentang Terpanjang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Longest Span'
+                                                    : 'Bentang Terpanjang'}
 
                                             </div>
 
@@ -22761,7 +23423,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Jumlah Bentang
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Span Number'
+                                                    : 'Jumlah Bentang'}
 
                                             </div>
 
@@ -22785,7 +23449,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Lajur
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Lane Width'
+                                                    : 'Lebar Lajur'}
 
                                             </div>
 
@@ -22808,7 +23474,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (L)'
+                                                    : 'Lebar Bahu (Ki)'}
 
                                             </div>
 
@@ -22831,7 +23499,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Bahu (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Shoulder Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -22854,7 +23524,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (L)'
+                                                    : 'Lebar Drainase (Ki)'}
 
                                             </div>
 
@@ -22877,7 +23549,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Drainase (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Drainage Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -22900,7 +23574,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (L)'
+                                                    : 'Lebar Trotoar (Ki)'}
 
                                             </div>
 
@@ -22923,7 +23599,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Trotoar (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Sidewalk Width (R)'
+                                                    : 'Lebar Bahu (Ka)'}
 
                                             </div>
 
@@ -22946,7 +23624,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ki)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (L)'
+                                                    : 'Lebar Tembok Sandaran (Ki)'}
 
                                             </div>
 
@@ -22969,7 +23649,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Tembok Sandaran (Ka)
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Parapet Width (R)'
+                                                    : 'Lebar Tembok Sandaran (Ka)'}
 
                                             </div>
 
@@ -22992,7 +23674,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Median
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Median Width'
+                                                    : 'Lebar Median (Ki)'}
 
                                             </div>
 
@@ -23015,7 +23699,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Lebar Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Width'
+                                                    : 'Lebar Jembatan'}
 
                                             </div>
 
@@ -23038,7 +23724,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                         class="bridge-label"
                                             >
 
-                                                Tipe Bangunan Atas
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Superstructure Type'
+                                                    : 'Tipe Bangunan Atas'}
 
                                             </div>
 
@@ -23059,7 +23747,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Type'
+                                                    : 'Jenis Jembatan'}
 
                                             </div>
 
@@ -23082,7 +23772,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Tahun Bangun
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Construction Year'
+                                                    : 'Tahun Bangun'}
 
                                             </div>
 
@@ -23103,7 +23795,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type'
+                                                    : 'Tipe Lintas'}
 
                                             </div>
 
@@ -23124,7 +23818,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Detail Tipe Lintasan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Crossing Type Detail'
+                                                    : 'Detail Tipe Lintasan'}
 
                                             </div>
 
@@ -23146,7 +23842,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Penanganan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Treatment Type'
+                                                    : 'Jenis Penanganan'}
 
                                             </div>
 
@@ -23167,7 +23865,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Jenis Pemeriksaan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Type'
+                                                    : 'Jenis Pemeriksaan'}
 
                                             </div>
 
@@ -23192,7 +23892,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                             class="bridge-section-title"
                                         >
 
-                                            Elemen Jembatan
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Bridge Elements'
+                                                    : 'Elemen Jembatan'}
 
                                         </div>
 
@@ -23396,7 +24098,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                             class="bridge-section-title"
                                         >
 
-                                            Koordinat
+                                            ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Coordinates'
+                                                    : 'Lebar Median (Ki)'}
 
                                         </div>
 
@@ -23479,7 +24183,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 class="bridge-label"
                                             >
 
-                                                Tanggal Inspeksi
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Inspection Date'
+                                                    : 'Tanggal Inspeksi'}
 
                                             </div>
 
@@ -23522,7 +24228,10 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                 font-weight:600;
                                             "
                                         >
-                                                Dokumentasi Foto ➜
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Photos Documentation ➜'
+                                                    : 'Dokumentasi Foto ➜'}
+                                                
                                             </button>
                                         </div>
 
@@ -23540,7 +24249,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                 >
 
                                     <div class="bridge-popup-header">
-                                        DOKUMENTASI FOTO
+
+                                        ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Photos Documentation'
+                                                    : 'Dokumentasi Foto'}
+
                                     </div>
 
                                     <div class="bridge-popup-body">
@@ -23585,7 +24298,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                     margin-bottom:12px;
                                                 "
                                             >
-                                                Tambah Dokumentasi Foto
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Add Photos'
+                                                    : 'Tambah Dokumentasi Foto'}
                                             </div>
 
                                             <!-- 1. PILIH KELOMPOK FOTO -->
@@ -23599,7 +24314,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                         margin-bottom:6px;
                                                     "
                                                 >
-                                                    Pilih Kelompok Foto
+                                                    ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Select Photo Group'
+                                                    : 'Pilih Kelompok Foto'}
                                                 </label>
 
                                                 <select
@@ -23632,13 +24349,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                         margin-bottom:6px;
                                                     "
                                                 >
-                                                    Judul Kelompok Baru
+
+                                                    ${window.getDashboardLanguage() === 'en'
+                                                    ? 'New Group Title'
+                                                    : 'Judul Kelompok Baru'}
+
                                                 </label>
 
                                                 <input
                                                     type="text"
                                                     data-bridge-photo-caption
-                                                    placeholder="Contoh: Kondisi Abutment"
+                                                    placeholder="Example: Abutment Condition"
                                                     maxlength="500"
                                                     style="
                                                         width:100%;
@@ -23655,7 +24376,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                             <!-- 3. URL GAMBAR -->
                                             <div style="margin-bottom:12px;">
                                             <label style="display:block;margin-bottom:6px;font-weight:600;">
-                                                URL Gambar
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Photo URL'
+                                                    : 'URL Foto'}
                                             </label>
 
                                             <div
@@ -23693,7 +24416,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                                 color:#64748b;
                                                             "
                                                         >
-                                                            URL Foto 1
+                                                            ${window.getDashboardLanguage() === 'en'
+                                                                ? 'URL Foto 1'
+                                                                : '1 URL Photo'}
                                                         </label>
 
                                                         <input
@@ -23752,7 +24477,10 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                         cursor:pointer;
                                                     "
                                                 >
-                                                    + Tambah URL Foto
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? '+ Add Photo URL'
+                                                    : '+ Tambah URL Foto'}
+                                                    
                                                 </button>
                                             </div>
 
@@ -23778,7 +24506,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                     "
                                                 >
                                                     <strong style="font-size:13px;color:#334155;">
-                                                        Pratinjau Foto
+                                                         ${window.getDashboardLanguage() === 'en'
+                                                            ? 'Photos Preview'
+                                                            : 'Pratinjau Foto'}
                                                     </strong>
 
                                                     <span
@@ -23828,7 +24558,10 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                     cursor:pointer;
                                                 "
                                             >
-                                                Simpan Dokumentasi Foto
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? 'Save Photo Documentations'
+                                                    : 'Simpan Dokumentasi Foto'}
+                                                
                                             </button>
 
                                             <!-- PESAN STATUS -->
@@ -23866,7 +24599,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                                     font-weight:600;
                                                 "
                                             >
-                                                ← Informasi Jembatan
+                                                ${window.getDashboardLanguage() === 'en'
+                                                    ? '← Bridge Information'
+                                                    : '← Informasi Jembatan'}
                                             </button>
                                         </div>
 
@@ -24243,7 +24978,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                         <span class="source-toggle-slider"></span>
                     </label>
 
-                    <span class="source-toggle-label">Konsinyasi</span>
+                    <span class="source-toggle-label">${window.getDashboardLanguage() === 'en' ? 'Consignment' : 'Konsinyasi'}</span>
                 </div>
 
                 </div>
@@ -24310,7 +25045,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                    <button
                         class="bridge-search-button"
                         onclick="toggleBridgeSearch(this)"
-                        title="Cari Jembatan"
+                        title="Search Bridge"
                     >
                         🔍
                     </button>
@@ -24370,13 +25105,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                                 </div>
 
-
                                 <div class="mantap-text">
 
-                                    MANTAP
-
+                                    UNIT
+                                    
                                 </div>
-
 
                             </div>
 
@@ -24639,6 +25372,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 bridgeData
             );
 
+            // ========================================
+            // TERAPKAN WARNA SESUAI SUMBER DATA
+            // ========================================
+
+            const organizationSourceAfterChart =
+                getBridgeSource('organization', organization);
+
+            updateMantapChartColors(
+                summary,
+                organizationSourceAfterChart === 'api2'
+            );
 
             console.log(
                 '✅ Kartu organisasi berhasil dibuat:',
@@ -24846,17 +25590,19 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
         document.createElement('div');
 
     unitSection.className =
-        'condition-chart-section';
-
+        'condition-chart-section guest-restricted-card';
+    
+    const chartLanguage =
+        typeof window.getDashboardLanguage === "function"
+            ? window.getDashboardLanguage()
+            : "en";
 
     unitSection.innerHTML = `
-
         <div class="condition-chart-title">
-
-            Jumlah Unit per Kondisi
-
+            ${chartLanguage === "en"
+                ? "Number of Bridges by Condition"
+                : "Jumlah Unit per Kondisi"}
         </div>
-
     `;
 
 
@@ -24935,17 +25681,14 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
         document.createElement('div');
 
     lengthSection.className =
-        'condition-chart-section';
-
+        'condition-chart-section guest-restricted-card';
 
     lengthSection.innerHTML = `
-
         <div class="condition-chart-title">
-
-            Panjang per Kondisi (m)
-
+            ${chartLanguage === "en"
+                ? "Bridge Length by Condition (m)"
+                : "Panjang per Kondisi (m)"}
         </div>
-
     `;
 
 
@@ -25368,7 +26111,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                     <span class="source-toggle-slider"></span>
                 </label>
 
-                <span class="source-toggle-label">Konsinyasi</span>
+                <span class="source-toggle-label">${window.getDashboardLanguage() === 'en' ? 'Consignment' : 'Konsinyasi'}</span>
             </div>
 
             </div>
@@ -25446,7 +26189,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                     <button
                         class="bridge-search-button"
                         onclick="toggleBridgeSearch(this)"
-                        title="Cari Jembatan"
+                        title="Search Bridge"
                     >
                         🔍
                     </button>
@@ -25457,7 +26200,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                         <input
                             type="text"
                             class="bridge-search-input"
-                            placeholder="Nama / Nomor Jembatan"
+                            placeholder="Bridge Name / Number"
                             oninput="searchBridge(this)"
                         >
 
@@ -25500,10 +26243,10 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                 </div>
 
                                 <div class="mantap-text">
+                                    
+                                    UNIT
 
-                                    MANTAP
-
-                                </div>
+                                    </div>
 
                             </div>
 
@@ -25721,6 +26464,18 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             createConditionCharts(
                 summary,
                 bridgeData
+            );
+
+            // ========================================
+            // TERAPKAN WARNA SESUAI SUMBER DATA
+            // ========================================
+
+            const selectedSourceAfterChart =
+                getBridgeSource('province', province);
+
+            updateMantapChartColors(
+                summary,
+                selectedSourceAfterChart === 'api2'
             );
 
         }
@@ -25955,19 +26710,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 document.createElement('div');
 
             unitSection.className =
-                'condition-chart-section';
-
+                'condition-chart-section guest-restricted-card';
 
             unitSection.innerHTML = `
-
                 <div class="condition-chart-title">
-
-                    Jumlah Unit per Kondisi
-
+                    ${(typeof window.getDashboardLanguage === "function"
+                        ? window.getDashboardLanguage()
+                        : "en") === "en"
+                        ? "Number of Bridges by Condition"
+                        : "Jumlah Unit per Kondisi"}
                 </div>
-
             `;
-
 
             conditions.forEach(
 
@@ -26042,19 +26795,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 document.createElement('div');
 
             lengthSection.className =
-                'condition-chart-section';
-
-
+                'condition-chart-section guest-restricted-card';
+           
             lengthSection.innerHTML = `
-
                 <div class="condition-chart-title">
-
-                    Panjang per Kondisi (m)
-
+                    ${(typeof window.getDashboardLanguage === "function"
+                        ? window.getDashboardLanguage()
+                        : "en") === "en"
+                        ? "Bridge Length by Condition (m)"
+                        : "Panjang per Kondisi (m)"}
                 </div>
-
             `;
-
 
             conditions.forEach(
 
@@ -26154,17 +26905,25 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
             const handlingSection = document.createElement('div');
 
-            handlingSection.className = 'handling-section';
+            handlingSection.className = 'handling-section guest-restricted-card';
 
             handlingSection.innerHTML = `
                 <div class="condition-chart-title">
                     <br>
-                    Penanganan Jembatan
+                    ${
+                        window.getDashboardLanguage() === 'en'
+                            ? 'Bridge Treatment'
+                            : 'Penanganan Jembatan'
+                    }
                 </div>
 
                 <div class="handling-card-container">
                     <div class="handling-empty">
-                        Memuat data penanganan jembatan...
+                        ${
+                            window.getDashboardLanguage() === 'en'
+                                ? 'Loading bridge maintenance data...'
+                                : 'Memuat data penanganan jembatan...'
+                        }
                     </div>
                 </div>
             `;
@@ -26226,8 +26985,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
             if (handlingGroups.size === 0) {
                 handlingContainer.textContent =
-                    'Belum ada data jenis penanganan jembatan.';
-            } else {
+                    window.getDashboardLanguage() === 'en'
+                        ? 'No bridge treatment data available.'
+                        : 'Belum ada data jenis penanganan jembatan.';
+            }
+             else {
                 [...handlingGroups.entries()]
                     .sort((a, b) => a[0].localeCompare(b[0], 'id'))
                     .forEach(([jenis, data]) => {
@@ -26342,8 +27104,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                         const bridgeSummary = document.createElement('summary');
                         bridgeSummary.className = 'handling-bridge-summary';
+                        
                         bridgeSummary.textContent =
-                            `Lihat daftar jembatan (${data.bridges.length})`;
+                            window.getDashboardLanguage() === 'en'
+                                ? `View bridge list (${data.bridges.length})`
+                                : `Lihat daftar jembatan (${data.bridges.length})`;
 
                         const bridgeControls = document.createElement('div');
                         bridgeControls.className = 'handling-bridge-controls';
@@ -26351,10 +27116,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                         const bridgeSearch = document.createElement('input');
                         bridgeSearch.type = 'search';
                         bridgeSearch.className = 'handling-bridge-search';
-                        bridgeSearch.placeholder = 'Cari nama / nomor jembatan...';
+
+                        bridgeSearch.placeholder =
+                            window.getDashboardLanguage() === 'en'
+                                ? 'Search bridge name / number...'
+                                : 'Cari nama / nomor jembatan...';
+
                         bridgeSearch.setAttribute(
                             'aria-label',
-                            `Cari jembatan ${jenis}`
+                            window.getDashboardLanguage() === 'en'
+                                ? `Search bridges: ${jenis}`
+                                : `Cari jembatan ${jenis}`
                         );
 
                         bridgeControls.appendChild(bridgeSearch);
@@ -26376,13 +27148,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                         function updateSortHeaders() {
                             nameHeader.textContent =
-                                'Nama Jembatan' +
+                                (window.getDashboardLanguage() === 'en'
+                                    ? 'Bridge Name'
+                                    : 'Nama Jembatan') +
                                 (bridgeSortKey === 'name'
                                     ? (bridgeSortDirection === 1 ? ' ▲' : ' ▼')
                                     : '');
 
                             numberHeader.textContent =
-                                'Nomor Jembatan' +
+                                (window.getDashboardLanguage() === 'en'
+                                    ? 'Bridge Number'
+                                    : 'Nomor Jembatan') +
                                 (bridgeSortKey === 'number'
                                     ? (bridgeSortDirection === 1 ? ' ▲' : ' ▼')
                                     : '');
@@ -26790,21 +27566,53 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
         
         function updateMantapChartColors(summary, isKonsinyasi) {
-            const charts = summary.querySelectorAll('.mantap-chart');
+
+            const mantapColor =
+                isKonsinyasi ? '#1677d2' : '#2d820c';
+
+            const tidakMantapColor =
+                isKonsinyasi ? '#f4c300' : '#f58f0a';
+
+            // ========================================
+            // WARNA PIE CHART
+            // ========================================
+
+            const charts =
+                summary.querySelectorAll('.mantap-chart');
 
             charts.forEach(chart => {
+
                 chart.style.setProperty(
                     '--mantap-mantap-color',
-                    isKonsinyasi ? '#1677d2' : '#2d820c'
+                    mantapColor
                 );
 
                 chart.style.setProperty(
                     '--mantap-tidak-color',
-                    isKonsinyasi ? '#f4c300' : '#f58f0a'
+                    tidakMantapColor
                 );
-            });
-        }
 
+            });
+
+            // ========================================
+            // WARNA TITIK LEGENDA
+            // ========================================
+
+            const mantapDots =
+                summary.querySelectorAll('.mantap-dot.mantap');
+
+            mantapDots.forEach(dot => {
+                dot.style.backgroundColor = mantapColor;
+            });
+
+            const tidakMantapDots =
+                summary.querySelectorAll('.mantap-dot.tidak-mantap');
+
+            tidakMantapDots.forEach(dot => {
+                dot.style.backgroundColor = tidakMantapColor;
+            });
+
+        }
 
         function toggleMantapChart(button) {
 
@@ -26849,6 +27657,21 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             const mode =
                 chart.dataset.mode || 'unit';
             
+            const language =
+                typeof window.getDashboardLanguage === 'function'
+                    ? window.getDashboardLanguage()
+                    : 'en';
+
+            const isEnglish = language === 'en';
+
+            const unitButtonText = isEnglish
+                ? 'BRIDGE UNIT STATUS'
+                : 'KEMANTAPAN UNIT';
+
+            const lengthButtonText = isEnglish
+                ? 'BRIDGE LENGTH STATUS'
+                : 'KEMANTAPAN PANJANG';
+            
             // ========================================
             // WARNA BERDASARKAN SUMBER DATA
             // ========================================
@@ -26880,8 +27703,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                     chart.dataset.mode = 'panjang';
 
 
-                button.innerText =
-                    'KEMANTAPAN PANJANG';
+                button.innerText = lengthButtonText;
 
 
                 chart.style.setProperty(
@@ -26895,7 +27717,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
 
                 mantapText.innerText =
-                    'PANJANG';
+                    isEnglish ? 'LENGTH' : 'PANJANG';
 
 
                 legendValues[0].innerText =
@@ -26917,9 +27739,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 // KEMBALI DARI PANJANG KE UNIT
                 // ====================================
 
-                button.innerText =
-                    'KEMANTAPAN UNIT';
-
+                button.innerText = unitButtonText;
 
                 chart.style.setProperty(
                     '--mantap-value',
@@ -26931,7 +27751,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                     persenUnit.toFixed(2) + '%';
 
                 mantapText.innerText =
-                    'UNIT';
+                    isEnglish ? 'UNITS' : 'UNIT';
 
                 legendValues[0].innerText =
                     persenUnit.toFixed(2) + '%';
@@ -27185,31 +28005,35 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                     if (!ditemukan) {
 
                         console.warn(
-                            `⚠️ Tidak ditemukan jembatan ${filterType}`
+                            window.getDashboardLanguage() === 'en'
+                                ? `No bridges found for ${filterType}`
+                                : `Tidak ditemukan jembatan ${filterType}`
                         );
-
 
                         // --------------------------------
                         // ALERT ORGANISASI
                         // --------------------------------
 
-                        if (activeOrganization) {
+                            if (activeOrganization) {
 
-                            alert(
-                                `Tidak ditemukan jembatan ${filterType}`
-                            );
+                                alert(
+                                    window.getDashboardLanguage() === 'en'
+                                        ? `No bridges found for ${filterType}`
+                                        : `Tidak ditemukan jembatan ${filterType}`
+                                );
 
-                        }
-
+                            }
 
                         // --------------------------------
                         // ALERT PROVINSI
                         // --------------------------------
 
-                        else if (activeProvince) {
+                         else if (activeProvince) {
 
                             alert(
-                                `Tidak ditemukan jembatan ${filterType} pada provinsi ini`
+                                window.getDashboardLanguage() === 'en'
+                                    ? `No bridges found for ${filterType} in this province`
+                                    : `Tidak ditemukan jembatan ${filterType} pada provinsi ini`
                             );
 
                         }
@@ -27769,6 +28593,16 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 return;
             }
 
+            const searchInput =
+                searchBox.querySelector('.bridge-search-input');
+
+            if (searchInput) {
+                searchInput.placeholder =
+                    window.getDashboardLanguage() === 'en'
+                        ? 'Bridge Name / Number'
+                        : 'Nama / Nomor Jembatan';
+            }
+
             if (searchBox.style.display === 'block') {
 
                 searchBox.style.display = 'none';
@@ -27790,6 +28624,12 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
         }
 
+        document.querySelectorAll('.bridge-search-button').forEach(button => {
+            button.title =
+                window.getDashboardLanguage() === 'en'
+                    ? 'Search Bridges'
+                    : 'Cari Jembatan';
+        });
 
         function searchBridge(input) {
 
@@ -27821,10 +28661,13 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                 results.innerHTML = `
                     <div class="bridge-search-result">
-                        Data jembatan belum tersedia.
+                        ${
+                            window.getDashboardLanguage() === 'en'
+                                ? 'Bridge data is not available.'
+                                : 'Data jembatan belum tersedia.'
+                        }
                     </div>
                 `;
-
                 return;
 
             }
@@ -27882,7 +28725,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                 results.innerHTML = `
                     <div class="bridge-search-result">
-                        Jembatan tidak ditemukan.
+                        ${
+                            window.getDashboardLanguage() === 'en'
+                                ? 'No bridges found.'
+                                : 'Jembatan tidak ditemukan.'
+                        }
                     </div>
                 `;
 
@@ -28658,7 +29505,9 @@ function showAllBridges() {
     if (button) {
 
         button.innerHTML =
-            "↻ &nbsp; TAMPILKAN SEMUA";
+            window.getDashboardLanguage() === 'en'
+            ? "↻ &nbsp; SHOW ALL"
+            : "↻ &nbsp; TAMPILKAN SEMUA";
 
     }
 
@@ -28977,7 +29826,9 @@ function setupConditionFilters() {
 
 
         showAllButton.innerHTML =
-            "↻ &nbsp; TAMPILKAN SEMUA";
+            window.getDashboardLanguage() === 'en'
+            ? "↻ &nbsp; SHOW ALL"
+            : "↻ &nbsp; TAMPILKAN SEMUA";
 
 
         conditionCard.appendChild(
@@ -29731,8 +30582,16 @@ console.log('🟢 SESUDAH checkLoginStatus');
             }
 
             if (welcomeElement) {
-                welcomeElement.textContent =
-                    `Selamat Datang, ${username}`;
+                const language =
+                    typeof window.getDashboardLanguage === "function"
+                        ? window.getDashboardLanguage()
+                        : "en";
+
+                const greeting = language === "en"
+                    ? "Welcome"
+                    : "Selamat Datang";
+
+                welcomeElement.textContent = `${greeting}, ${username}`;
             }
 
             if (userIconElement) {
@@ -30951,8 +31810,819 @@ console.log('🟢 SESUDAH checkLoginStatus');
 
         });
 
+        
 
 </script>
+
+
+<script>
+(function () {
+    "use strict";
+
+    const LANGUAGE_STORAGE_KEY = "bridge_dashboard_language";
+
+    const supportedLanguages = ["id", "en"];
+
+    function getSavedLanguage() {
+        try {
+            const savedLanguage =
+                localStorage.getItem(LANGUAGE_STORAGE_KEY);
+
+            if (supportedLanguages.includes(savedLanguage)) {
+                return savedLanguage;
+            }
+        } catch (error) {
+            console.warn(
+                "Preferensi bahasa tidak dapat dibaca:",
+                error
+            );
+        }
+
+        // Bahasa default ketika belum ada preferensi tersimpan
+        return "en";
+    }
+
+    function updateLanguageControl(language) {
+        document.documentElement.lang = language;
+
+        document
+            .querySelectorAll("#language-switcher [data-language]")
+            .forEach(function (button) {
+                const isActive =
+                    button.dataset.language === language;
+
+                button.classList.toggle("active", isActive);
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+            });
+    }
+
+    function setDashboardLanguage(language) {
+        if (!supportedLanguages.includes(language)) {
+            return;
+        }
+
+        updateLanguageControl(language);
+
+        try {
+            localStorage.setItem(
+                LANGUAGE_STORAGE_KEY,
+                language
+            );
+        } catch (error) {
+            console.warn(
+                "Preferensi bahasa tidak dapat disimpan:",
+                error
+            );
+        }
+
+        // Akan digunakan oleh sistem terjemahan pada tahap berikutnya.
+        document.dispatchEvent(
+            new CustomEvent("app-language-change", {
+                detail: { language: language }
+            })
+        );
+
+        console.log(
+            "Bahasa dashboard dipilih:",
+            language
+        );
+    }
+
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest(
+            "#language-switcher [data-language]"
+        );
+
+        if (!button) {
+            return;
+        }
+
+        setDashboardLanguage(button.dataset.language);
+    });
+
+    // Terapkan preferensi saat halaman pertama kali dibuka.
+    updateLanguageControl(getSavedLanguage());
+
+    // Dapat dipanggil dari bagian kode lain bila diperlukan.
+    window.setDashboardLanguage = setDashboardLanguage;
+
+    window.getDashboardLanguage = function () {
+        return getSavedLanguage();
+    };
+})();
+</script>
+
+<script>
+
+(function () {
+    "use strict";
+
+    const translations = {
+        en: {
+            ".category-title": "Bridge Information System",
+            ".category-subtitle":
+                "Data • Monitoring • Sustainable Infrastructure",
+            "#category-welcome": "Welcome",
+            ".category-hero-content h1":
+                "Choose the Bridge Data You Want to Access",
+            ".category-hero-content p":
+                "Select a bridge category to explore its dashboard, information, and related data.",
+            ".hero-motto strong:first-child": "Strong Bridges",
+            ".hero-motto strong:last-child": "A Progressive Indonesia",
+
+            ".national-card h2": "National Bridges",
+            ".national-card p":
+                "Bridge data and information for the national road network throughout Indonesia.<br><br><strong>Source: INVIJ</strong>",
+
+            ".special-card h2": "Special Bridges",
+            ".special-card p":
+                "Bridge data and information for specific areas or designated purposes.<br><br><strong>Source: BKJTK</strong>",
+
+            ".hanging-card h2": "Suspension Bridges",
+            ".hanging-card p":
+                "Data and information on suspension bridges across various regions of Indonesia.<br><br><strong>Source: PMU Suspension Bridges</strong>",
+
+            ".toll-card h2": "Toll Road Bridges",
+            ".toll-card p":
+                "Bridge data and information for toll road networks throughout Indonesia.<br><br><strong>Source: ITRAMS, BPJT</strong>",
+
+            ".national-card .category-enter-button span:first-child":
+                "Open Dashboard",
+            ".special-card .category-enter-button span:first-child":
+                "Open Dashboard",
+            ".hanging-card .category-enter-button span:first-child":
+                "Open Dashboard",
+            ".toll-card .category-enter-button span:first-child":
+                "Open Dashboard"
+        },
+
+        id: {
+            ".category-title": "Sistem Informasi Jembatan",
+            ".category-subtitle":
+                "Data • Monitoring • Infrastruktur Berkelanjutan",
+            "#category-welcome": "Selamat Datang",
+            ".category-hero-content h1":
+                "Pilih Jenis Data Jembatan yang Ingin Anda Akses",
+            ".category-hero-content p":
+                "Silakan pilih kategori jembatan untuk melihat dashboard, informasi, dan data terkait secara lengkap.",
+            ".hero-motto strong:first-child": "Jembatan Kuat",
+            ".hero-motto strong:last-child": "Indonesia Maju",
+
+            ".national-card h2": "Jembatan Nasional",
+            ".national-card p":
+                "Data dan informasi jembatan pada jaringan jalan nasional di seluruh Indonesia.<br><br><strong>Source: INVIJ</strong>",
+
+            ".special-card h2": "Jembatan Khusus",
+            ".special-card p":
+                "Data dan informasi jembatan khusus pada kawasan atau kepentingan tertentu.<br><br><strong>Source: BKJTK</strong>",
+
+            ".hanging-card h2": "Jembatan Gantung",
+            ".hanging-card p":
+                "Data dan informasi jembatan gantung yang tersebar di berbagai wilayah Indonesia.<br><br><strong>Source: PMU Jembatan Gantung</strong>",
+
+            ".toll-card h2": "Jembatan Tol",
+            ".toll-card p":
+                "Data dan informasi jembatan pada jaringan jalan tol di seluruh Indonesia.<br><br><strong>Source: ITRAMS, BPJT</strong>",
+
+            ".national-card .category-enter-button span:first-child":
+                "Masuk Dashboard",
+            ".special-card .category-enter-button span:first-child":
+                "Masuk Dashboard",
+            ".hanging-card .category-enter-button span:first-child":
+                "Masuk Dashboard",
+            ".toll-card .category-enter-button span:first-child":
+                "Masuk Dashboard"
+        }
+    };
+
+    const footerTranslations = {
+        en: [
+            [
+                "Directorate General of Highways",
+                "Ministry of Public Works"
+            ],
+            [
+                "Integrated Data",
+                "One platform, multiple bridge categories"
+            ],
+            [
+                "Real-Time Monitoring",
+                "For better infrastructure"
+            ],
+            [
+                "Geographic Information System",
+                "Geospatial information on Indonesian bridges"
+            ]
+        ],
+        id: [
+            [
+                "Direktorat Jenderal Bina Marga",
+                "Kementerian Pekerjaan Umum"
+            ],
+            [
+                "Data Terintegrasi",
+                "Satu platform, berbagai jenis jembatan"
+            ],
+            [
+                "Monitoring Real-Time",
+                "Untuk infrastruktur yang lebih baik"
+            ],
+            [
+                "Geographic Information System",
+                "Informasi spasial jembatan Indonesia"
+            ]
+        ]
+    };
+
+    function applyLandingLanguage(language) {
+        const selected = translations[language];
+
+        if (!selected) {
+            return;
+        }
+
+        const landing = document.querySelector(
+            "#bridge-category-screen"
+        );
+
+        if (!landing) {
+            return;
+        }
+
+        Object.entries(selected).forEach(function ([selector, value]) {
+            const element = landing.querySelector(selector);
+
+            if (!element) {
+                return;
+            }
+
+            if (selector.endsWith(" p") &&
+                element.matches("p")) {
+                element.innerHTML = value;
+            } else {
+                element.textContent = value;
+            }
+        });
+
+
+        // Pertahankan username pada teks sambutan.
+        const welcomeElement = landing.querySelector(
+            "#category-welcome"
+        );
+
+        const usernameElement = landing.querySelector(
+            "#category-user-name"
+        );
+
+        if (welcomeElement) {
+            const username = usernameElement
+                ? usernameElement.textContent.trim()
+                : "";
+
+            const greeting = language === "en"
+                ? "Welcome"
+                : "Selamat Datang";
+
+            welcomeElement.textContent = username
+                ? `${greeting}, ${username}`
+                : greeting;
+        }
+
+        const footerItems = landing.querySelectorAll(
+            ".category-footer .footer-item"
+        );
+
+        footerItems.forEach(function (item, index) {
+            const content = footerTranslations[language][index];
+
+            if (!content) {
+                return;
+            }
+
+            const title = item.querySelector(
+                ".footer-item-text strong"
+            );
+
+            const description = item.querySelector(
+                ".footer-item-text span"
+            );
+
+            if (title) {
+                title.textContent = content[0];
+            }
+
+            if (description) {
+                description.textContent = content[1];
+            }
+        });
+    }
+
+    function applyLoginLanguage(language) {
+        const loginTranslations = {
+            en: {
+                title: "NATIONAL BRIDGE CONDITION DASHBOARD",
+                subtitle: "FISCAL YEAR 2026",
+                loginButton: "LOGIN"
+            },
+            id: {
+                title: "DASHBOARD KEMANTAPAN JEMBATAN NASIONAL",
+                subtitle: "TA 2026",
+                loginButton: "LOGIN"
+            }
+        };
+
+        const selected = loginTranslations[language] || loginTranslations.en;
+
+        const loginTitle = document.querySelector("#login-screen .login-title");
+        const loginSubtitle = document.querySelector("#login-screen .login-subtitle");
+        const loginButton = document.querySelector(
+            '#login-screen button[onclick="loginDashboard()"]'
+        );
+
+        if (loginTitle) {
+            loginTitle.textContent = selected.title;
+        }
+
+        if (loginSubtitle) {
+            loginSubtitle.textContent = selected.subtitle;
+        }
+
+        if (loginButton) {
+            loginButton.textContent = selected.loginButton;
+        }
+
+        const usernameInput = document.getElementById("login-username");
+        const passwordInput = document.getElementById("login-password");
+
+        if (usernameInput) {
+            usernameInput.placeholder =
+                language === "en" ? "Username" : "Username";
+        }
+
+        if (passwordInput) {
+            passwordInput.placeholder =
+                language === "en" ? "Password" : "Kata Sandi";
+        }
+    }
+
+    function applyNationalDashboardLanguage(language) {
+        const translations = {
+            en: {
+                ".title-main": "BRIDGE CONDITION SUMMARY",
+                ".title-bridge": "NATIONAL BRIDGES FY 2026",
+                ".title-sub": "Status: August 26, 2026"
+            },
+            id: {
+                ".title-main": "REKAP KEMANTAPAN",
+                ".title-bridge": "JEMBATAN NASIONAL TA 2026",
+                ".title-sub": "Status : 26 Agustus 2026"
+            }
+        };
+
+        const selected = translations[language] || translations.en;
+        const dashboard = document.getElementById("dashboard");
+
+        if (!dashboard) {
+            return;
+        }
+
+        Object.entries(selected).forEach(function ([selector, value]) {
+            const element = dashboard.querySelector(selector);
+
+            if (element) {
+                element.textContent = value;
+            }
+        });
+
+        // Terjemahkan placeholder judul dokumentasi foto.
+            const photoCaptionInputs = document.querySelectorAll(
+                '[data-bridge-photo-caption]'
+            );
+
+            photoCaptionInputs.forEach(function (input) {
+                input.placeholder =
+                    language === "en"
+                        ? "Example: Abutment Condition"
+                        : "Contoh: Kondisi Abutment";
+            });
+    }
+
+    function applyRekapMenuLanguage(language) {
+        const translations = {
+            en: {
+                ".rekap-download-button": "Bridge Summary",
+                "preview": "📊 Bridge Condition Summary Preview",
+                "download": "📥 Download Summary",
+                "withoutNS": "📄 Bridge Summary Without NS, FXX and WXX",
+                "withNS": "📄 Bridge Summary Without NS, With FXX and WXX"
+            },
+            id: {
+                ".rekap-download-button": "Rekapitulasi",
+                "preview": "📊 Preview Rekap Kemantapan Jembatan",
+                "download": "📥 Download Rekap",
+                "withoutNS": "📄 Rekap Kemantapan Jembatan Tanpa NS, FXX dan WXX",
+                "withNS": "📄 Rekap Kemantapan Jembatan Tanpa NS, dengan FXX dan WXX"
+            }
+        };
+
+        const selected = translations[language] || translations.en;
+
+        const dashboard = document.getElementById("dashboard");
+        if (!dashboard) return;
+
+        const menuButton = dashboard.querySelector(".rekap-download-button");
+        if (menuButton) {
+            menuButton.title = selected[".rekap-download-button"];
+            menuButton.setAttribute(
+                "aria-label",
+                selected[".rekap-download-button"]
+            );
+        }
+
+        const menu = dashboard.querySelector("#rekapDownloadMenu");
+        if (!menu) return;
+
+        const items = menu.querySelectorAll(".rekap-download-item");
+
+        items.forEach(function (item) {
+            const text = item.textContent.trim();
+
+            if (text.includes("Preview Rekap") ||
+                text.includes("Bridge Condition Summary Preview")) {
+                item.textContent = selected.preview;
+            } else if (
+                text.includes("Download Rekap") ||
+                text.includes("Download Summary")
+            ) {
+                const arrow = item.querySelector(".rekap-submenu-arrow");
+                item.firstChild.textContent = selected.download + " ";
+                if (arrow) item.appendChild(arrow);
+            
+            } else if (
+                text.includes("Dengan NS, Tanpa FXX dan WXX") ||
+                text.includes("With NS, Without FXX and WXX")
+            ) {
+                item.textContent = language === "en"
+                    ? "📄 Bridge Summary With NS, Without FXX and WXX"
+                    : "📄 Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX";
+
+            } else if (
+                text.includes("Dengan NS, FXX dan WXX") ||
+                text.includes("With NS, FXX and WXX")
+            ) {
+                item.textContent = language === "en"
+                    ? "📄 Bridge Summary With NS, FXX and WXX"
+                    : "📄 Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX";
+
+            } else if (
+                text.includes("Tanpa NS, FXX dan WXX") ||
+                text.includes("Without NS, FXX and WXX")
+            ) {
+                item.textContent = selected.withoutNS;
+
+            } else if (
+                text.includes("Tanpa NS, dengan FXX dan WXX") ||
+                text.includes("Without NS, With FXX and WXX")
+            ) {
+                item.textContent = selected.withNS;
+            }
+        });
+    }
+
+    function applySidebarLanguage(language) {
+        const isEnglish = language === "en";
+
+        const dashboard = document.getElementById("dashboard");
+        if (!dashboard) return;
+
+        // Terjemahan judul kelompok sidebar
+        dashboard.querySelectorAll(".sidebar-section-title").forEach(function (element) {
+            const originalText = element.textContent.trim().toUpperCase();
+
+            if (originalText === "UNIT ORGANISASI" ||
+                originalText === "ORGANIZATIONAL UNITS") {
+                element.textContent = isEnglish
+                    ? "ORGANIZATIONAL UNITS"
+                    : "UNIT ORGANISASI";
+            }
+
+            if (originalText === "PROVINSI" ||
+                originalText === "PROVINCES") {
+                element.textContent = isEnglish
+                    ? "PROVINCES"
+                    : "PROVINSI";
+            }
+        });
+
+        // Tombol pengelolaan pengguna
+        const userButton = dashboard.querySelector(".admin-only");
+        if (userButton) {
+            userButton.textContent = isEnglish
+                ? "👤 Manage Users"
+                : "👤 Kelola User";
+
+            userButton.title = isEnglish
+                ? "Manage Users"
+                : "Kelola User";
+        }
+
+        // Tombol logout
+        const logoutButton = dashboard.querySelector(".logout-button");
+        if (logoutButton) {
+            logoutButton.textContent = "Logout";
+            logoutButton.title = "Logout";
+        }
+    }
+
+    function applyConditionChartLanguage(language) {
+        const isEnglish = language === "en";
+        const dashboard = document.getElementById("dashboard");
+
+        if (!dashboard) return;
+
+        const translations = {
+            "Kondisi Jembatan": "Bridge Condition",
+            "Jumlah Unit per Kondisi": "Number of Bridges by Condition",
+            "Panjang per Kondisi (m)": "Bridge Length by Condition (m)"
+        };
+
+        dashboard.querySelectorAll(
+            ".condition-title, .condition-chart-title"
+        ).forEach(function (element) {
+            const currentText = element.textContent.trim();
+
+            if (isEnglish && translations[currentText]) {
+                element.textContent = translations[currentText];
+            } else if (!isEnglish) {
+                const originalText = Object.keys(translations).find(
+                    key => translations[key] === currentText
+                );
+
+                if (originalText) {
+                    element.textContent = originalText;
+                }
+            }
+        });
+    }
+
+    function applyConditionLegendLanguage(language) {
+        const translations = {
+            "Sangat Baik": "Very Good",
+            "Baik": "Good",
+            "Sedang": "Fair",
+            "Rusak": "Poor",
+            "Kritis": "Critical",
+            "Runtuh": "Collapsed"
+        };
+
+        document.querySelectorAll(".condition-name").forEach(function (element) {
+            const currentText = element.textContent.trim();
+
+            if (language === "en") {
+                if (translations[currentText]) {
+                    element.textContent = translations[currentText];
+                }
+            } else {
+                const originalText = Object.keys(translations).find(
+                    function (key) {
+                        return translations[key] === currentText;
+                    }
+                );
+
+                if (originalText) {
+                    element.textContent = originalText;
+                }
+            }
+        });
+    }
+
+    // Pantau elemen dashboard yang dibuat ulang secara dinamis.
+    const conditionLegendObserver = new MutationObserver(function () {
+        const language =
+            typeof window.getDashboardLanguage === "function"
+                ? window.getDashboardLanguage()
+                : "en";
+
+        applyConditionLegendLanguage(language);
+        applyConditionChartLanguage(language);
+        applyRemainingDashboardLanguage(language);
+    });
+
+    conditionLegendObserver.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    function applyRemainingDashboardLanguage(language) {
+        const translations = {
+            "Total Unit": "Total Units",
+            "Total Panjang": "Total Length",
+            "unit jembatan": "bridges",
+            "KEMANTAPAN UNIT": "BRIDGE UNIT STATUS",
+            "KEMANTAPAN PANJANG": "BRIDGE LENGTH STATUS",
+            "Mantap": "Good Condition",
+            "Tidak Mantap": "Poor Condition",
+            "Sangat Baik": "Very Good",
+            "Baik": "Good",
+            "Sedang": "Fair",
+            "Rusak": "Poor",
+            "Kritis": "Critical",
+            "Runtuh": "Collapsed"
+        };
+
+        const reverseTranslations = Object.fromEntries(
+            Object.entries(translations).map(
+                ([indonesian, english]) => [english, indonesian]
+            )
+        );
+
+        const dictionary =
+            language === "en"
+                ? translations
+                : reverseTranslations;
+
+        const walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT
+        );
+
+        let node;
+
+        while ((node = walker.nextNode())) {
+            const originalText = node.nodeValue;
+            const trimmedText = originalText.trim();
+
+            if (!trimmedText || !dictionary[trimmedText]) {
+                continue;
+            }
+
+            const translatedText = dictionary[trimmedText];
+
+            node.nodeValue = originalText.replace(
+                trimmedText,
+                translatedText
+            );
+        }
+    }
+
+    function applyBridgeLoadingLanguage(language) {
+        const loadingTranslations = {
+            en: {
+                title: "Preparing Bridge Dashboard",
+                description:
+                    "Retrieving and processing bridge data from the server. Please wait a moment.",
+                status: "Preparing API connection...",
+                progressLabel: "Bridge data loading progress",
+                detail: "Data received: {count} bridges"
+            },
+            id: {
+                title: "Menyiapkan Dashboard Jembatan",
+                description:
+                    "Sedang mengambil dan memproses data jembatan dari server. Mohon tunggu sebentar.",
+                status: "Menyiapkan koneksi API...",
+                progressLabel: "Kemajuan pemuatan data jembatan",
+                detail: "Data yang diterima: {count} jembatan"
+            }
+        };
+
+        const selected =
+            loadingTranslations[language] || loadingTranslations.en;
+
+        const loading = document.getElementById("bridgeApiLoading");
+
+        if (!loading) {
+            return;
+        }
+
+        const title = loading.querySelector(".loading-title");
+        const description = loading.querySelector(".loading-description");
+        const status = document.getElementById("bridgeApiLoadingStatus");
+        const progress = document.getElementById("bridgeApiLoadingProgress");
+        const detail = document.getElementById("bridgeApiLoadingDetail");
+
+        if (title) {
+            title.textContent = selected.title;
+        }
+
+        if (description) {
+            description.textContent = selected.description;
+        }
+
+        if (status) {
+            // Jangan menimpa status jika proses API sudah berjalan.
+            if (
+                !status.dataset.loadingLanguageManaged ||
+                status.dataset.loadingLanguageManaged === "initial"
+            ) {
+                status.textContent = selected.status;
+                status.dataset.loadingLanguageManaged = "initial";
+            }
+        }
+
+        if (progress) {
+            progress.setAttribute("aria-label", selected.progressLabel);
+        }
+
+        if (detail) {
+            const match = detail.textContent.match(/\d[\d.,]*/);
+            const count = match ? match[0] : "0";
+
+            detail.textContent = selected.detail.replace("{count}", count);
+        }
+    }
+
+    document.addEventListener(
+        "app-language-change",
+        function (event) {
+            const language = event.detail.language;
+
+            applyLandingLanguage(language);
+            applyLoginLanguage(language);
+            applyBridgeLoadingLanguage(language);
+            applyNationalDashboardLanguage(language);
+            applyRekapMenuLanguage(language);
+            applySidebarLanguage(language);
+            applyConditionChartLanguage(language);
+            applyConditionLegendLanguage(language);
+            applyRemainingDashboardLanguage(language);
+        }
+    );
+
+    // Terapkan bahasa tersimpan ketika halaman dibuka.
+    const initialLanguage =
+        typeof window.getDashboardLanguage === "function"
+            ? window.getDashboardLanguage()
+            : "en";
+
+    applyLandingLanguage(initialLanguage);
+    applyLoginLanguage(initialLanguage);
+    applyBridgeLoadingLanguage(initialLanguage);
+    applyNationalDashboardLanguage(initialLanguage);
+    applyRekapMenuLanguage(initialLanguage);
+    applySidebarLanguage(initialLanguage);
+    applyConditionChartLanguage(initialLanguage);
+    applyConditionLegendLanguage(initialLanguage);
+    applyRemainingDashboardLanguage(initialLanguage);
+
+})();
+
+
+(function () {
+    "use strict";
+
+    function updateGuestRestrictionLanguage(language) {
+        const isEnglish = language === "en";
+
+        document.querySelectorAll(
+            ".guest-restricted-card"
+        ).forEach(function (card) {
+            card.setAttribute(
+                "data-lock-message",
+                isEnglish
+                    ? "🔒 Restricted Details — Contact Admin"
+                    : "🔒 Detail terbatas — Hubungi Admin"
+            );
+        });
+    }
+
+    // Perbarui pesan ketika tombol switch bahasa diklik.
+    document.addEventListener(
+        "app-language-change",
+        function (event) {
+            updateGuestRestrictionLanguage(
+                event.detail.language
+            );
+        }
+    );
+
+    // Terapkan bahasa yang sedang aktif saat halaman dibuka.
+    updateGuestRestrictionLanguage(
+        typeof window.getDashboardLanguage === "function"
+            ? window.getDashboardLanguage()
+            : "en"
+    );
+
+    // Perbarui juga kartu yang dibuat secara dinamis.
+    const observer = new MutationObserver(function () {
+        updateGuestRestrictionLanguage(
+            typeof window.getDashboardLanguage === "function"
+                ? window.getDashboardLanguage()
+                : "en"
+        );
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+})();
+
+
+</script>
+
 
 </body>
 
