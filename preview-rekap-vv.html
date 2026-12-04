@@ -513,25 +513,11 @@ body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(6) {
   color: #293342 !important;
 }
 
-/* ===== FREEZE 3 BARIS RINGKASAN ===== */
-/* Header tabel memiliki tinggi total 98px */
-
-tbody tr.total td {
-  position: sticky;
-  top: 100px;
-  z-index: 4;
-}
-
-tbody tr.wilayah-1 td {
-  position: sticky;
-  top: 130px;
-  z-index: 4;
-}
-
-tbody tr.wilayah-2 td {
-  position: sticky;
-  top: 160px;
-  z-index: 4;
+/* ===== Prioritas perpotongan freeze vertikal dan horizontal ===== */
+tbody tr.total td:nth-child(-n+4),
+tbody tr.wilayah-1 td:nth-child(-n+4),
+tbody tr.wilayah-2 td:nth-child(-n+4) {
+  z-index: 10;
 }
 
 /* Pertahankan warna pada sel ringkasan yang ikut freeze horizontal */
@@ -572,6 +558,38 @@ body.theme-konsinyasi tbody tr.wilayah-1 td:nth-child(-n+4),
 body.theme-konsinyasi tbody tr.wilayah-2 td:nth-child(-n+4) {
   background: #EAF1F8 !important;
 }
+
+
+/* ===== Freeze vertikal 3 baris ringkasan ===== */
+
+/* Baris TOTAL INDONESIA */
+tbody tr.total td {
+  position: sticky;
+  top: 98px;
+  z-index: 8;
+}
+
+/* Baris PRESERVASI WILAYAH 1 */
+tbody tr.wilayah-1 td {
+  position: sticky;
+  top: 129px;
+  z-index: 8;
+}
+
+/* Baris PRESERVASI WILAYAH 2 */
+tbody tr.wilayah-2 td {
+  position: sticky;
+  top: 160px;
+  z-index: 8;
+}
+
+/* Pertemuan freeze vertikal dan horizontal */
+tbody tr.total td:nth-child(-n+4),
+tbody tr.wilayah-1 td:nth-child(-n+4),
+tbody tr.wilayah-2 td:nth-child(-n+4) {
+  z-index: 10;
+}
+
 
 
 </style>
@@ -806,7 +824,7 @@ function sortTableByColumn(col, header){
 
   fixedRows.forEach(row => tbody.appendChild(row));
   rows.forEach(row => tbody.appendChild(row));
-  
+
  // Tampilkan arah pengurutan pada header yang diklik
  $('thead').querySelectorAll('[data-sort-col]').forEach(th => {
   th.classList.remove('sort-asc', 'sort-desc');
