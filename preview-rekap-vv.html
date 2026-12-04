@@ -513,6 +513,67 @@ body.theme-konsinyasi thead tr:nth-child(2) th:nth-child(6) {
   color: #293342 !important;
 }
 
+/* ===== FREEZE 3 BARIS RINGKASAN ===== */
+/* Header tabel memiliki tinggi total 98px */
+
+tbody tr.total td {
+  position: sticky;
+  top: 100px;
+  z-index: 4;
+}
+
+tbody tr.wilayah-1 td {
+  position: sticky;
+  top: 130px;
+  z-index: 4;
+}
+
+tbody tr.wilayah-2 td {
+  position: sticky;
+  top: 160px;
+  z-index: 4;
+}
+
+/* Pertahankan warna pada sel ringkasan yang ikut freeze horizontal */
+body.theme-vv tbody tr.wilayah-1 td:nth-child(-n+4),
+body.theme-vv tbody tr.wilayah-2 td:nth-child(-n+4) {
+  background: #E3F1E6 !important;
+}
+
+body.theme-konsinyasi tbody tr.wilayah-1 td:nth-child(-n+4),
+body.theme-konsinyasi tbody tr.wilayah-2 td:nth-child(-n+4) {
+  background: #E3EEF9 !important;
+}
+
+
+/* ===== WARNA ORGANISASI: VALIDASI VERIFIKASI ===== */
+body.theme-vv tbody tr.wilayah-1 td,
+body.theme-vv tbody tr.wilayah-2 td {
+  background: #EAF4EC !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+/* ===== WARNA ORGANISASI: KONSINYASI ===== */
+body.theme-konsinyasi tbody tr.wilayah-1 td,
+body.theme-konsinyasi tbody tr.wilayah-2 td {
+  background: #EAF1F8 !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+/* Warna tetap konsisten pada empat kolom freeze */
+body.theme-vv tbody tr.wilayah-1 td:nth-child(-n+4),
+body.theme-vv tbody tr.wilayah-2 td:nth-child(-n+4) {
+  background: #EAF4EC !important;
+}
+
+body.theme-konsinyasi tbody tr.wilayah-1 td:nth-child(-n+4),
+body.theme-konsinyasi tbody tr.wilayah-2 td:nth-child(-n+4) {
+  background: #EAF1F8 !important;
+}
+
+
 </style>
 </head>
 <body>
@@ -662,9 +723,22 @@ let currentSort = {
 function sortTableByColumn(col, header){
  const tbody = $('tbody');
 
- // Ambil baris data, jangan ikut mengurutkan baris total
- const rows = Array.from(tbody.querySelectorAll('tr'))
-  .filter(row => !row.classList.contains('total'));
+  // Ambil semua baris tabel
+  const allRows = Array.from(tbody.querySelectorAll('tr'));
+
+  // Baris ringkasan yang harus tetap berada di atas
+  const fixedRows = allRows.filter(row =>
+    row.classList.contains('total') ||
+    row.classList.contains('wilayah-1') ||
+    row.classList.contains('wilayah-2')
+  );
+
+  // Hanya baris provinsi yang boleh diurutkan
+  const rows = allRows.filter(row =>
+    !row.classList.contains('total') &&
+    !row.classList.contains('wilayah-1') &&
+    !row.classList.contains('wilayah-2')
+  );
 
  if(!rows.length) return;
 
@@ -727,18 +801,12 @@ function sortTableByColumn(col, header){
   return direction === 'asc' ? result : -result;
  });
 
-  // Ambil baris TOTAL REKAP INDONESIA
-  const totalRow = Array.from(
-    tbody.querySelectorAll('tr.total')
-  );
+  // Susun kembali: Indonesia, Wilayah 1, Wilayah 2, lalu provinsi
+  tbody.replaceChildren();
 
-  // Pastikan baris total tetap berada paling atas
-  totalRow.forEach(row => tbody.insertBefore(row, tbody.firstChild));
-
-  // Masukkan kembali baris provinsi sesuai hasil sort,
-  // tepat setelah baris total
+  fixedRows.forEach(row => tbody.appendChild(row));
   rows.forEach(row => tbody.appendChild(row));
-
+  
  // Tampilkan arah pengurutan pada header yang diklik
  $('thead').querySelectorAll('[data-sort-col]').forEach(th => {
   th.classList.remove('sort-asc', 'sort-desc');
@@ -775,6 +843,97 @@ function blankSummary(province){
   seenNkIds:NK.map(()=>new Set())
  };
 }
+
+
+const organisasiWilayah = {
+
+            wilayah1: [
+
+                // ================================
+                // PULAU SUMATERA
+                // ================================
+
+                "Aceh",
+                "Sumatera Utara",
+                "Sumatera Barat",
+                "Riau",
+                "Kepulauan Riau",
+                "Jambi",
+                "Sumatera Selatan",
+                "Bangka Belitung",
+                "Bengkulu",
+                "Lampung",
+
+
+                // ================================
+                // PULAU KALIMANTAN
+                // ================================
+
+                "Kalimantan Barat",
+                "Kalimantan Tengah",
+                "Kalimantan Selatan",
+                "Kalimantan Timur",
+                "Kalimantan Utara",
+
+
+                // ================================
+                // PULAU JAWA
+                // ================================
+
+                "Banten",
+                "Jawa Barat",
+                "Jawa Tengah",
+                "DI Yogyakarta",
+                "Jawa Timur",
+                "Bali"
+
+            ],
+
+
+            wilayah2: [
+
+                // ================================
+                // NUSA TENGGARA
+                // ================================
+
+                "Nusa Tenggara Barat",
+                "Nusa Tenggara Timur",
+
+
+                // ================================
+                // SULAWESI
+                // ================================
+
+                "Sulawesi Utara",
+                "Gorontalo",
+                "Sulawesi Tengah",
+                "Sulawesi Barat",
+                "Sulawesi Selatan",
+                "Sulawesi Tenggara",
+
+
+                // ================================
+                // MALUKU
+                // ================================
+
+                "Maluku",
+                "Maluku Utara",
+
+
+                // ================================
+                // PAPUA
+                // ================================
+
+                "Papua Jayapura",
+                "Papua Barat",
+                "Papua Barat Daya",
+                "Papua Pegunungan",
+                "Papua Tengah",
+                "Papua Selatan"
+
+            ]
+
+        };
 
 function summarize(rows){
  const map=new Map();
@@ -837,13 +996,59 @@ const list = [...map.values()].sort((a, b) => {
 });
 
  const total=blankSummary('TOTAL INDONESIA');
- for(const s of list){
-  total.totalUnits+=s.totalUnits;total.totalMeters+=s.totalMeters;
-  s.nk.forEach((x,i)=>{total.nk[i].units+=x.units;total.nk[i].meters+=x.meters});
-  total.mantapUnits+=s.mantapUnits;total.mantapMeters+=s.mantapMeters;
-  total.notUnits+=s.notUnits;total.notMeters+=s.notMeters;
+
+ // Fungsi untuk menjumlahkan seluruh indikator rekap
+ function gabungkanSummary(target, sumber){
+  target.totalUnits+=sumber.totalUnits;
+  target.totalMeters+=sumber.totalMeters;
+
+  sumber.nk.forEach((x,i)=>{
+   target.nk[i].units+=x.units;
+   target.nk[i].meters+=x.meters;
+  });
+
+  target.mantapUnits+=sumber.mantapUnits;
+  target.mantapMeters+=sumber.mantapMeters;
+  target.notUnits+=sumber.notUnits;
+  target.notMeters+=sumber.notMeters;
  }
- return [total,...list];
+
+ // Rekap total Indonesia
+ for(const s of list){
+  gabungkanSummary(total,s);
+ }
+
+ // Siapkan rekap organisasi
+ const wilayah1=blankSummary('PRESERVASI WILAYAH 1');
+ const wilayah2=blankSummary('PRESERVASI WILAYAH 2');
+
+ // Samakan format nama provinsi agar pencocokan konsisten
+ const daftarWilayah1=new Set(
+  (organisasiWilayah.wilayah1||[])
+   .map(n=>String(n).trim().toUpperCase())
+ );
+
+ const daftarWilayah2=new Set(
+  (organisasiWilayah.wilayah2||[])
+   .map(n=>String(n).trim().toUpperCase())
+ );
+
+ // Akumulasi data provinsi ke organisasi masing-masing
+ for(const s of list){
+  const namaProvinsi=String(s.province||'').trim().toUpperCase();
+
+  if(daftarWilayah1.has(namaProvinsi)){
+   gabungkanSummary(wilayah1,s);
+  }
+
+  if(daftarWilayah2.has(namaProvinsi)){
+   gabungkanSummary(wilayah2,s);
+  }
+ }
+
+ // Urutan: Indonesia, organisasi, lalu seluruh provinsi
+ return [total,wilayah1,wilayah2,...list];
+
 }
 function render(){
  const filtered=normalizedRows();currentSummary=summarize(filtered);
@@ -862,7 +1067,8 @@ function render(){
   for(const n of NK){vals.push(fmtInt(s.nk[n].units),fmtMeter(s.nk[n].meters))}
   vals.push(fmtInt(s.mantapUnits),fmtMeter(s.mantapMeters),fmtPct(denomU?s.mantapUnits/denomU*100:0),fmtPct(denomM?s.mantapMeters/denomM*100:0));
   vals.push(fmtInt(s.notUnits),fmtMeter(s.notMeters),fmtPct(denomU?s.notUnits/denomU*100:0),fmtPct(denomM?s.notMeters/denomM*100:0));
-  return `<tr class="${i===0?'total':''}">`+vals.map(v=>`<td>${escapeHtml(v)}</td>`).join('')+'</tr>';
+  const rowClass = ['total', 'wilayah-1', 'wilayah-2'][i] || '';
+  return `<tr class="${rowClass}">`+vals.map(v=>`<td>${escapeHtml(v)}</td>`).join('')+'</tr>';
  }).join('');
  $('status').className='status';
  $('status').textContent=`Selesai. Data sumber: ${$('source').value==='vv'?'Validasi Verifikasi':'Konsinyasi'} | Jembatan setelah filter: ${fmtInt(filtered.length)} | Provinsi: ${Math.max(0,currentSummary.length-1)}.`;
