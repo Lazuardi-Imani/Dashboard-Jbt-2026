@@ -8669,6 +8669,85 @@ body.guest-restricted
 }
 
 
+/* ===================================== */
+/* BASEMAP SELECTOR - GOOGLE MAPS STYLE  */
+/* ===================================== */
+
+.basemap-picker {
+    position: absolute;
+    right: 16px;
+    bottom: 24px;
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #e8e1df;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(69, 54, 56, 0.16);
+    max-width: calc(100% - 32px);
+}
+
+.basemap-option {
+    width: 82px;
+    flex-shrink: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.basemap-option:hover {
+    transform: translateY(-2px);
+}
+
+.basemap-option.active {
+    border-color: #B87882;
+}
+
+.basemap-thumbnail {
+    display: block;
+    width: 100%;
+    height: 54px;
+    background-size: cover;
+    background-position: center;
+}
+
+.basemap-label {
+    display: block;
+    padding: 6px 2px;
+    color: #453638;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .basemap-picker {
+        right: 8px;
+        bottom: 12px;
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .basemap-option {
+        width: 66px;
+    }
+
+    .basemap-thumbnail {
+        height: 44px;
+    }
+
+    .basemap-label {
+        font-size: 10px;
+    }
+}
+
+
 </style>
 
 </head>
@@ -13324,17 +13403,71 @@ body.guest-restricted
         /* 2. BASEMAP                           */
         /* ===================================== */
 
-        L.tileLayer(
-
+        // 1. Streets
+        const baseMapStreets = L.tileLayer(
             'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-
             {
-
-                attribution:
-                    '&copy; OpenStreetMap contributors'
-
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
             }
+        );
 
+        // 2. Satellite
+        const baseMapSatellite = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+            {
+                maxZoom: 19,
+                attribution: 'Tiles &copy; Esri'
+            }
+        );
+
+        // 3. Topographic
+        const baseMapTopographic = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+            {
+                maxZoom: 19,
+                attribution: 'Tiles &copy; Esri'
+            }
+        );
+
+        // Lapisan label untuk basemap Hybrid
+        const baseMapHybridLabels = L.tileLayer(
+            'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+            {
+                maxZoom: 19,
+                attribution: 'Labels &copy; Esri',
+                pane: 'overlayPane'
+            }
+        );
+
+        // 4. Hybrid: citra satelit + label
+        const baseMapHybrid = L.layerGroup([
+            baseMapSatellite,
+            baseMapHybridLabels
+        ]);
+
+        // Basemap awal tetap Streets
+        baseMapStreets.addTo(map);
+
+
+        /* ===================================== */
+        /* 2A. BASEMAP SELECTOR                  */
+        /* ===================================== */
+
+        const baseMapOptions = {
+            'Streets': baseMapStreets,
+            'Satellite': baseMapSatellite,
+            'Topographic': baseMapTopographic,
+            'Hybrid': baseMapHybrid
+        };
+
+        L.control.layers(
+            baseMapOptions,
+            null,
+            {
+                position: 'bottomright',
+                collapsed: true
+            }
         ).addTo(map);
 
 
@@ -27075,30 +27208,16 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 return;
             }
 
-
             // ========================================
-            // FUNGSI TOGGLE PIE CHART
+            // BERSIHKAN KARTU LAMA SEBELUM MEMBUAT
+            // ATAU MEMPERBARUI KARTU
             // ========================================
-            
-            // Hapus kartu rekap lama
-            const oldSummary =
-                button.parentElement.querySelector(
-                    '.province-summary'
-                );
 
-            if (oldSummary) {
-                oldSummary.remove();
-            }
-
-            // Hapus kartu sungai lama jika sebelumnya sudah dibuat
-            const oldRiverCard =
-                button.parentElement.querySelector(
-                    '.river-summary-card'
-                );
-
-            if (oldRiverCard) {
-                oldRiverCard.remove();
-            }
+            document.querySelectorAll(
+                '.province-summary, .river-summary-card'
+            ).forEach(function (card) {
+                card.remove();
+            });
 
             // ========================================
             // MUAT DATA SUNGAI KHUSUS PROVINSI ACEH
@@ -27732,6 +27851,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                 <input
                                     type="checkbox"
                                     class="river-aceh-toggle"
+                                    ${riverAcehVisible ? 'checked' : ''}
                                     onchange="handleRiverAcehToggle(this)"
                                 >
                                 <span class="source-toggle-slider"></span>
@@ -30336,7 +30456,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                     'click',
 
-                    function() {
+                    function(event) {
 
                         const province =
                             this.dataset.province;
@@ -30458,30 +30578,31 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                                 null;
 
 
-                        /* --------------------- */
-                        /* CEK KARTU PROVINSI INI     */
-                        /* --------------------- */
+                        const existingSummary = document.querySelector(
+                            `.province-summary[data-province="${province}"]`
+                        );
 
-                        const existingSummary =
-                            this.nextElementSibling;
+                        if (existingSummary) {
 
-
-                        if (
-                            existingSummary &&
-                            existingSummary.classList.contains(
-                                'province-summary'
-                            )
-                        ) {
-
-                    /*
-                    Kartu sedang terbuka.
-                    Klik kedua → tutup.
-                    */
-
+                            // Tutup kartu rekap provinsi
                             existingSummary.remove();
 
-                            return;
+                            // Khusus Aceh, tutup juga kartu informasi sungai
+                            if (
+                                String(province).trim().toUpperCase() === 'ACEH'
+                            ) {
+                                document.querySelectorAll('.river-summary-card')
+                                    .forEach(card => card.remove());
 
+                                updateRiverOrderControls();
+                            }
+
+                            // Reset status provinsi aktif
+                            activeProvince = null;
+
+                            this.classList.remove('active');
+
+                            return;
                         }
 
 
@@ -30489,39 +30610,26 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 // TUTUP KARTU PROVINSI LAIN
                 // =================================
 
-                        document
-                            .querySelectorAll(
-                                '.province-summary'
-                            )
-                            .forEach(
-                                summary => {
+                document.querySelectorAll(
+                    '.province-summary, .river-summary-card'
+                ).forEach(card => {
+                    card.remove();
+                });
 
-                                    summary.remove();
-
-                                }
-                            );
+                // Pastikan kontrol ordo mengikuti status
+                // layer sungai yang sebenarnya
+                updateRiverOrderControls();
 
 
                 // =================================
                 // ACTIVE BUTTON
                 // =================================
 
-                        provinceButtons.forEach(
+                provinceButtons.forEach(item => {
+                    item.classList.remove('active');
+                });
 
-                            item => {
-
-                                item.classList.remove(
-                                    'active'
-                                );
-
-                            }
-
-                        );
-
-
-                        this.classList.add(
-                            'active'
-                        );
+                this.classList.add('active');
 
 
                 // =================================
@@ -30611,13 +30719,17 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                                    existingSummary.remove();
 
-                                    activeOrganization = null;
                                     activeProvince = null;
+                                    activeOrganization = null;
+                                    activeIndonesia = false;
 
                                     this.classList.remove('active');
 
+                                    // Hentikan listener klik lain pada tombol yang sama
+                                    event.preventDefault();
+                                    event.stopImmediatePropagation();
 
-                                return;
+                                    return;
 
                             }
 
