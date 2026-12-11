@@ -2037,6 +2037,96 @@
 
         }
 
+        /* ========================================
+        KARTU INFORMASI SUNGAI ACEH
+        ======================================== */
+
+        .river-summary-card {
+            margin: 0 10px 12px 10px;
+            padding: 14px;
+            background: #f7f9fb;
+            border: 1px solid #e1e6eb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 12px;
+            color: #172033;
+        }
+
+        .river-summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .river-summary-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f4e79;
+        }
+
+        .river-summary-subtitle {
+            margin-top: 3px;
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .river-summary-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .river-summary-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .river-summary-metric-label {
+            color: #64748b;
+        }
+
+        .river-summary-metric-value {
+            color: #1f4e79;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .river-summary-divider {
+            height: 1px;
+            background: #e1e6eb;
+            margin: 12px 0;
+        }
+
+        .river-summary-legend-title {
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #1f4e79;
+        }
+
+        .river-summary-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .river-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .river-legend-line {
+            width: 28px;
+            height: 4px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
 
         /* ===================================== */
         /* AREA PIE CHART + KONDISI              */
@@ -8320,6 +8410,265 @@ body.guest-restricted
 }
 
 
+/* Samakan ukuran toggle Sungai dengan toggle provinsi */
+.river-source-selector .source-toggle {
+    width: 42px;
+    height: 24px;
+    min-width: 42px;
+    transform: none;
+}
+
+.river-source-selector .source-toggle-slider {
+    border-radius: 24px;
+}
+
+.river-source-selector .source-toggle-slider::before {
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+}
+
+.river-source-selector .source-toggle input:checked + .source-toggle-slider::before {
+    transform: translateX(18px);
+}
+
+/* Legenda ordo sungai interaktif */
+.river-legend-item {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.river-legend-item:hover {
+    transform: translateX(3px);
+}
+
+.river-legend-item.is-disabled {
+    opacity: 0.35;
+}
+
+/* Kolom pencarian sungai */
+.river-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.river-search-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.river-search-button:hover {
+    background: var(--pink-pale);
+}
+
+.river-search-container {
+    position: relative;
+    margin: 14px 0;
+}
+
+.river-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 38px 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+}
+
+.river-search-input:focus {
+    border-color: var(--pink);
+}
+
+.river-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* Informasi hasil pencarian sungai */
+.river-search-result {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Popup informasi sungai */
+.river-popup {
+    min-width: 210px;
+    color: var(--ink);
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+.river-popup-title {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--pink-dark);
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.river-popup-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 8px 0;
+    font-size: 12px;
+}
+
+.river-popup-row span {
+    color: var(--muted);
+}
+
+.river-popup-row strong {
+    max-width: 130px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+.river-search-results {
+    display: flex;
+    flex-direction: column;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-top: 6px;
+    border-radius: 9px;
+}
+
+.river-search-result-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.river-search-result-item:hover {
+    background: var(--pink-pale);
+}
+
+.river-search-result-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.river-search-result-region {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.river-search-empty {
+    padding: 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+.river-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.river-order-stats {
+    margin-left: auto;
+    color: #1f4e79;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.river-summary-legend-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.river-summary-legend-heading .river-summary-legend-title {
+    margin-bottom: 0;
+}
+
+.river-show-all-button {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 1px solid var(--pink-soft);
+    border-radius: 7px;
+    background: var(--pink-pale);
+    color: var(--pink-dark);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.river-show-all-button:hover {
+    background: var(--pink-soft);
+}
+
+.summary-river-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.summary-river-row .river-summary-metric-label {
+    flex: 1;
+    text-align: left;
+}
+
+.summary-river-row .river-summary-metric-value {
+    flex-shrink: 0;
+    text-align: right;
+    font-weight: 700;
+}
+
+.river-legend-item.river-order-locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
 </style>
 
 </head>
@@ -12995,6 +13344,874 @@ body.guest-restricted
 
         let bridgeLayer = null;
 
+        /* ===================================== */
+        /* 4. LAYER SUNGAI ACEH                 */
+        /* ===================================== */
+
+        let riverAcehLayer = null;
+        let riverAcehData = null;
+        let riverAcehVisible = false;
+
+        // Status visibilitas setiap ordo sungai
+        const riverOrderVisibility = {
+            1: true,
+            2: true,
+            3: true
+        };
+
+        // Status pemuatan data sungai
+        let riverAcehLoading = false;
+        let riverAcehLoaded = false;
+
+
+        async function loadRiverAcehData() {
+            if (riverAcehLoaded || riverAcehLoading) {
+                return riverAcehData;
+            }
+
+            riverAcehLoading = true;
+
+            try {
+                const response = await fetch(
+                    './sungai_aceh.geojson'
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `HTTP ${response.status}`
+                    );
+                }
+
+                const data = await response.json();
+
+                if (
+                    !data ||
+                    !Array.isArray(data.features)
+                ) {
+                    throw new Error(
+                        'Format GeoJSON tidak valid.'
+                    );
+                }
+
+                riverAcehData = data;
+                riverAcehLoaded = true;
+                // Perbarui statistik jika kartu sungai sudah tersedia
+                updateRiverAcehSummary();
+                updateRiverOrderStats();
+
+                console.log(
+                    'GeoJSON Sungai Aceh berhasil dimuat:',
+                    data.features.length,
+                    'fitur'
+                );
+
+                if (data.features.length > 0) {
+                    console.log(
+                        'Atribut sungai:',
+                        Object.keys(
+                            data.features[0].properties || {}
+                        )
+                    );
+
+                    console.log(
+                        'Contoh data sungai:',
+                        data.features[0].properties
+                    );
+                }
+
+                return riverAcehData;
+
+            } catch (error) {
+                console.error(
+                    'Gagal memuat GeoJSON Sungai Aceh:',
+                    error
+                );
+
+                return null;
+
+            } finally {
+                riverAcehLoading = false;
+            }
+        }
+
+
+        // ========================================
+        // MEMBUAT LAYER SUNGAI ACEH
+        // ========================================
+
+        function createRiverAcehLayer() {
+
+            if (!riverAcehData) {
+                return null;
+            }
+
+            return L.geoJSON(riverAcehData, {
+
+                // Tentukan gaya garis berdasarkan ordo
+                style: function (feature) {
+
+                    const ordo = Number(
+                        feature.properties?.ORDE
+                    );
+
+                    const warnaOrdo = {
+                        1: '#9AC7ED',
+                        2: '#438BC7',
+                        3: '#174A78'
+                    };
+
+                    return {
+                        color: warnaOrdo[ordo] || '#438BC7',
+                        weight: ordo === 1 ? 1 : 1.5,
+                        opacity: 0.85
+                    };
+                },
+
+                // Abaikan ordo yang tidak sedang diaktifkan
+                filter: function (feature) {
+
+                    const ordo = Number(
+                        feature.properties?.ORDE
+                    );
+
+                    if (![1, 2, 3].includes(ordo)) {
+                        return false;
+                    }
+
+                    return riverOrderVisibility[ordo] !== false;
+                }
+
+                ,
+
+                // Popup informasi saat garis sungai diklik
+                onEachFeature: function (feature, layer) {
+
+                    const properties = feature.properties || {};
+
+                    const namaSungai =
+                        properties.NAMOBJ || 'Nama tidak tersedia';
+
+                    const ordo =
+                        properties.ORDE ?? 'Tidak tersedia';
+
+                    const wilayahSungai =
+                        properties.WS || 'Tidak tersedia';
+
+                    const namaDAS =
+                        properties.NAMA_DAS || 'Tidak tersedia';
+
+                    const panjang =
+                        Number(properties.panjang_km);
+
+                    const panjangText =
+                        Number.isFinite(panjang)
+                            ? panjang.toLocaleString('id-ID', {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            }) + ' km'
+                            : 'Tidak tersedia';
+                    
+                    layer.bindPopup(`
+                        <div class="bridge-popup river-bridge-popup">
+
+                            <div class="bridge-popup-header">
+                                <div class="bridge-popup-header-title">
+                                    ${window.getDashboardLanguage() === 'en'
+                                        ? 'RIVER INFORMATION'
+                                        : 'INFORMASI SUNGAI'}
+                                </div>
+                            </div>
+
+                            <div class="bridge-popup-body">
+
+                                <div class="bridge-section">
+                                    <div class="bridge-section-title">
+                                        ${window.getDashboardLanguage() === 'en'
+                                            ? 'River Identification'
+                                            : 'Identitas Sungai'}
+                                    </div>
+
+                                    <div class="bridge-row">
+                                        <div class="bridge-label">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'River Name'
+                                                : 'Nama Sungai'}
+                                        </div>
+                                        <div class="bridge-value">
+                                            ${properties.NAMOBJ || '-'}
+                                        </div>
+                                    </div>
+
+                                    <div class="bridge-row">
+                                        <div class="bridge-label">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Stream Order'
+                                                : 'Ordo Sungai'}
+                                        </div>
+                                        <div class="bridge-value">
+                                            ${properties.ORDE ?? '-'}
+                                        </div>
+                                    </div>
+
+                                    <div class="bridge-row">
+                                        <div class="bridge-label">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'River Basin Region'
+                                                : 'Wilayah Sungai'}
+                                        </div>
+                                        <div class="bridge-value">
+                                            ${properties.WS || '-'}
+                                        </div>
+                                    </div>
+
+                                    <div class="bridge-row">
+                                        <div class="bridge-label">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Watershed Name'
+                                                : 'Nama DAS'}
+                                        </div>
+                                        <div class="bridge-value">
+                                            ${properties.NAMA_DAS || '-'}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bridge-section">
+                                    <div class="bridge-section-title">
+                                        ${window.getDashboardLanguage() === 'en'
+                                            ? 'Technical Data'
+                                            : 'Data Teknis'}
+                                    </div>
+
+                                    <div class="bridge-row">
+                                        <div class="bridge-label">
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'River Length'
+                                                : 'Panjang Sungai'}
+                                        </div>
+                                        <div class="bridge-value">
+                                            ${
+                                                properties.panjang_km !== null &&
+                                                properties.panjang_km !== undefined &&
+                                                properties.panjang_km !== '' &&
+                                                Number.isFinite(Number(properties.panjang_km))
+                                                    ? Number(properties.panjang_km).toLocaleString(
+                                                        'id-ID',
+                                                        {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2
+                                                        }
+                                                    ) + ' km'
+                                                    : '-'
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    `);
+
+                    layer.on('click', function () {
+                        highlightRiverAcehLine(layer);
+                    });
+                }
+
+            });
+        }
+
+        function highlightRiverAcehLine(selectedLayer) {
+            if (!riverAcehLayer || !selectedLayer) {
+                return;
+            }
+
+            // Kembalikan seluruh garis ke warna sesuai ordonya
+            riverAcehLayer.eachLayer(function (layer) {
+                const ordo = Number(layer.feature?.properties?.ORDE);
+
+                const warnaOrdo = {
+                    1: '#9AC7ED',
+                    2: '#438BC7',
+                    3: '#174A78'
+                };
+
+                layer.setStyle({
+                    color: warnaOrdo[ordo] || '#438BC7',
+                    weight: ordo === 1 ? 1 : 1.5,
+                    opacity: 0.85
+                });
+            });
+
+            // Beri pembeda pada garis yang dipilih
+            selectedLayer.setStyle({
+                color: '#F59E0B',
+                weight: 4,
+                opacity: 1
+            });
+
+            // Pastikan garis terpilih berada di atas garis lain
+            if (selectedLayer.bringToFront) {
+                selectedLayer.bringToFront();
+            }
+        }
+
+
+        // ========================================
+        // TOGGLE LAYER SUNGAI ACEH
+        // ========================================
+
+        async function toggleRiverAcehLayer(visible) {
+
+            // Pastikan data sungai sudah tersedia
+            if (visible) {
+
+                const data = await loadRiverAcehData();
+
+                if (!data) {
+                    riverAcehVisible = false;
+
+                    showToast(
+                        'Data Sungai Aceh gagal dimuat.'
+                    );
+
+                    return false;
+                }
+
+                // Buat layer jika belum tersedia
+                if (!riverAcehLayer) {
+                    riverAcehLayer = createRiverAcehLayer();
+                }
+
+                // Tampilkan layer di peta
+                if (riverAcehLayer && !map.hasLayer(riverAcehLayer)) {
+                    riverAcehLayer.addTo(map);
+                }
+
+                riverAcehVisible = true;
+
+            } else {
+
+                // Sembunyikan layer tanpa menghapus data
+                if (riverAcehLayer && map.hasLayer(riverAcehLayer)) {
+                    map.removeLayer(riverAcehLayer);
+                }
+
+                riverAcehVisible = false;
+            }
+
+            return riverAcehVisible;
+        }
+
+        /* ========================================
+        HANDLER TOGGLE SUNGAI ACEH
+        ======================================== */
+
+        async function handleRiverAcehToggle(checkbox) {
+            const requestedVisible = checkbox.checked;
+
+            checkbox.disabled = true;
+
+            try {
+                const actualVisible = await toggleRiverAcehLayer(
+                    requestedVisible
+                );
+
+                checkbox.checked = actualVisible;
+
+            } catch (error) {
+                console.error(
+                    'Gagal mengubah visibilitas Sungai Aceh:',
+                    error
+                );
+
+                checkbox.checked = riverAcehVisible;
+
+                showToast(
+                    'Gagal mengubah tampilan Sungai Aceh.'
+                );
+
+            } finally {
+                checkbox.disabled = false;
+            }
+
+            updateRiverOrderControls();
+        }
+
+        /* ========================================
+        TOGGLE ORDO SUNGAI ACEH
+        ======================================== */
+
+        function toggleRiverOrder(order) {
+
+            order = Number(order);
+
+            if (![1, 2, 3].includes(order)) {
+                return;
+            }
+
+            if (!riverAcehData) {
+                return;
+            }
+
+            // Tampilkan hanya ordo yang dipilih
+            [1, 2, 3].forEach(function (itemOrder) {
+                riverOrderVisibility[itemOrder] =
+                    itemOrder === order;
+            });
+
+            // Buat ulang layer sesuai ordo terpilih
+            if (riverAcehLayer) {
+                map.removeLayer(riverAcehLayer);
+                riverAcehLayer = null;
+            }
+
+            riverAcehLayer = createRiverAcehLayer();
+
+            if (!riverAcehLayer) {
+                return;
+            }
+
+            riverAcehLayer.addTo(map);
+            riverAcehVisible = true;
+            updateRiverOrderControls();
+
+            // Sinkronkan toggle Sungai
+            document.querySelectorAll('.river-aceh-toggle')
+                .forEach(function (checkbox) {
+                    checkbox.checked = true;
+                });
+
+            // Perbarui tampilan legenda
+            document.querySelectorAll(
+                '.river-legend-item[data-order]'
+            ).forEach(function (item) {
+
+                const itemOrder = Number(item.dataset.order);
+
+                item.classList.toggle(
+                    'is-disabled',
+                    itemOrder !== order
+                );
+            });
+
+            // Zoom ke seluruh sungai pada ordo terpilih
+            const orderBounds = L.latLngBounds([]);
+
+            riverAcehLayer.eachLayer(function (layer) {
+                if (typeof layer.getBounds === 'function') {
+                    orderBounds.extend(layer.getBounds());
+                }
+            });
+
+            if (orderBounds.isValid()) {
+                map.fitBounds(orderBounds, {
+                    padding: [35, 35],
+                    maxZoom: 14
+                });
+            }
+        }
+
+        
+        function showAllRiverOrders() {
+            // Aktifkan seluruh ordo sungai
+            riverOrderVisibility[1] = true;
+            riverOrderVisibility[2] = true;
+            riverOrderVisibility[3] = true;
+
+            // Periksa apakah layer sungai sedang aktif
+            const isLayerVisible =
+                riverAcehLayer && map.hasLayer(riverAcehLayer);
+
+            // Hapus layer lama jika tersedia
+            if (riverAcehLayer && isLayerVisible) {
+                map.removeLayer(riverAcehLayer);
+            }
+
+            riverAcehLayer = null;
+
+            // Buat ulang layer dengan seluruh ordo aktif
+            if (!riverAcehData) {
+                return;
+            }
+
+            riverAcehLayer = createRiverAcehLayer();
+
+            if (!riverAcehLayer) {
+                return;
+            }
+
+            // Pertahankan status toggle sebelumnya
+            if (isLayerVisible) {
+                riverAcehLayer.addTo(map);
+            }
+
+            riverAcehVisible = isLayerVisible;
+
+            // Sinkronkan toggle utama tanpa mengaktifkannya otomatis
+            document.querySelectorAll('.river-aceh-toggle').forEach(function (checkbox) {
+                checkbox.checked = isLayerVisible;
+            });
+
+            // Perbarui status legenda ordo
+            document.querySelectorAll('.river-legend-item[data-order]').forEach(function (item) {
+                item.classList.toggle(
+                    'is-disabled',
+                    !riverOrderVisibility[Number(item.dataset.order)]
+                );
+            });
+
+            updateRiverOrderControls();
+
+            // Zoom ke seluruh sungai hanya jika layer sedang terlihat
+            if (isLayerVisible) {
+                const allRiverBounds = L.latLngBounds([]);
+
+                riverAcehLayer.eachLayer(function (layer) {
+                    if (typeof layer.getBounds === 'function') {
+                        allRiverBounds.extend(layer.getBounds());
+                    }
+                });
+
+                if (allRiverBounds.isValid()) {
+                    map.fitBounds(allRiverBounds, {
+                        padding: [35, 35],
+                        maxZoom: 12
+                    });
+                }
+            }
+        }
+
+        function updateRiverOrderControls() {
+            const enabled = riverAcehVisible;
+
+            document.querySelectorAll('.river-legend-item[data-order]').forEach(item => {
+                item.classList.toggle('river-order-locked', !enabled);
+                item.setAttribute('aria-disabled', String(!enabled));
+            });
+        }
+
+        /* ========================================
+        PENCARIAN SUNGAI ACEH
+        ======================================== */
+
+        function toggleRiverSearch() {
+            const container = document.querySelector(
+                '.river-search-container'
+            );
+
+            if (!container) {
+                return;
+            }
+
+            const isHidden =
+                container.style.display === 'none' ||
+                !container.style.display;
+
+            container.style.display =
+                isHidden ? 'block' : 'none';
+
+            if (isHidden) {
+                const input = container.querySelector(
+                    '.river-search-input'
+                );
+
+                if (input) {
+                    input.focus();
+                }
+            } else {
+                clearRiverSearch();
+            }
+        }
+
+        
+        function searchRiverAceh(keyword) {
+
+            const resultsContainer = document.querySelector(
+                '.river-search-results'
+            );
+
+            if (!resultsContainer || !riverAcehData) {
+                return;
+            }
+
+            const isEnglish = window.getDashboardLanguage() === 'en';
+
+            const searchText = String(keyword || '')
+                .trim()
+                .toLowerCase();
+
+            resultsContainer.innerHTML = '';
+
+            if (!searchText) {
+                return;
+            }
+
+            // Cari nama sungai dan wilayah sungai
+            const matches = riverAcehData.features
+                .filter(function (feature) {
+
+                    const properties = feature.properties || {};
+
+                    const namaSungai = String(
+                        properties.NAMOBJ || ''
+                    ).toLowerCase();
+
+                    const wilayahSungai = String(
+                        properties.WS || ''
+                    ).toLowerCase();
+
+                    return (
+                        namaSungai.includes(searchText) ||
+                        wilayahSungai.includes(searchText)
+                    );
+                })
+                .slice(0, 10);
+
+            // Pesan jika hasil pencarian kosong
+            if (matches.length === 0) {
+                const emptyMessage = document.createElement('div');
+                emptyMessage.className = 'river-search-empty';
+
+                emptyMessage.textContent = isEnglish
+                    ? 'No rivers found.'
+                    : 'Sungai tidak ditemukan.';
+
+                resultsContainer.appendChild(emptyMessage);
+                return;
+            }
+
+            // Tampilkan hasil pencarian
+            matches.forEach(function (feature) {
+
+                const properties = feature.properties || {};
+
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'river-search-result-item';
+
+                const name = document.createElement('span');
+                name.className = 'river-search-result-name';
+
+                name.textContent =
+                    properties.NAMOBJ ||
+                    (isEnglish
+                        ? 'River name unavailable'
+                        : 'Nama sungai tidak tersedia');
+
+                const region = document.createElement('span');
+                region.className = 'river-search-result-region';
+
+                region.textContent =
+                    properties.WS ||
+                    (isEnglish
+                        ? 'River basin region unavailable'
+                        : 'Wilayah sungai tidak tersedia');
+
+                item.appendChild(name);
+                item.appendChild(region);
+
+                item.addEventListener('click', function () {
+                    selectRiverSearchResult(feature);
+                });
+
+                resultsContainer.appendChild(item);
+            });
+        }
+
+
+        /* Pilih hasil pencarian dan arahkan peta */
+        function selectRiverSearchResult(feature) {
+
+            if (!feature) {
+                return;
+            }
+
+            const order = Number(feature.properties?.ORDE);
+
+            // Aktifkan ordo sungai jika sebelumnya disembunyikan
+            if ([1, 2, 3].includes(order)) {
+                riverOrderVisibility[order] = true;
+            }
+
+            // Pastikan layer sungai tersedia
+            if (riverAcehLayer) {
+                map.removeLayer(riverAcehLayer);
+                riverAcehLayer = null;
+            }
+
+            riverAcehLayer = createRiverAcehLayer();
+
+            if (!riverAcehLayer) {
+                return;
+            }
+
+            riverAcehLayer.addTo(map);
+            riverAcehVisible = true;
+
+            // Sinkronkan toggle Sungai jika tersedia
+            document.querySelectorAll('.river-aceh-toggle')
+                .forEach(function (checkbox) {
+                    checkbox.checked = true;
+                });
+
+            // Sinkronkan tampilan legenda
+            document.querySelectorAll(
+                '.river-legend-item[data-order]'
+            ).forEach(function (item) {
+
+                const itemOrder = Number(item.dataset.order);
+
+                item.classList.toggle(
+                    'is-disabled',
+                    riverOrderVisibility[itemOrder] === false
+                );
+            });
+
+            // Cari layer yang sesuai dengan fitur terpilih
+            let selectedLayer = null;
+
+            riverAcehLayer.eachLayer(function (layer) {
+                if (layer.feature === feature) {
+                    selectedLayer = layer;
+                }
+            });
+
+            if (!selectedLayer) {
+                return;
+            }
+
+            // Highlight garis sungai yang dipilih dari pencarian
+            highlightRiverAcehLine(selectedLayer);
+
+            // Zoom ke sungai yang dipilih
+            if (typeof selectedLayer.getBounds === 'function') {
+                const bounds = selectedLayer.getBounds();
+
+                if (bounds.isValid()) {
+                    map.fitBounds(bounds, {
+                        padding: [40, 40],
+                        maxZoom: 15
+                    });
+                }
+            }
+
+            // Buka popup informasi sungai
+            if (selectedLayer.getPopup()) {
+                selectedLayer.openPopup();
+            }
+
+            // Tutup daftar saran setelah dipilih
+            const resultsContainer = document.querySelector(
+                '.river-search-results'
+            );
+
+            if (resultsContainer) {
+                resultsContainer.innerHTML = '';
+            }
+        }
+
+        function clearRiverSearch() {
+
+            const input = document.querySelector(
+                '.river-search-input'
+            );
+
+            if (input) {
+                input.value = '';
+            }
+
+            searchRiverAceh('');
+        }
+
+        /* ========================================
+        UPDATE STATISTIK SUNGAI ACEH
+        ======================================== */
+
+        function updateRiverAcehSummary() {
+
+            if (!riverAcehData || !Array.isArray(riverAcehData.features)) {
+                return;
+            }
+
+            const features = riverAcehData.features;
+
+            // Total seluruh fitur sungai
+            const totalUnits = features.length;
+
+            // Jumlahkan panjang sungai yang memiliki nilai valid
+            let totalLength = 0;
+
+            features.forEach(function (feature) {
+
+                const rawLength = feature.properties?.panjang_km;
+
+                if (
+                    rawLength !== null &&
+                    rawLength !== undefined &&
+                    rawLength !== '' &&
+                    Number.isFinite(Number(rawLength))
+                ) {
+                    totalLength += Number(rawLength);
+                }
+            });
+
+            // Ambil elemen statistik pada kartu
+            const unitsElement = document.getElementById(
+                'riverTotalUnits'
+            );
+
+            const lengthElement = document.getElementById(
+                'riverTotalLength'
+            );
+
+            // Perbarui tampilan statistik
+            if (unitsElement) {
+                unitsElement.textContent =
+                    totalUnits.toLocaleString('id-ID');
+            }
+
+            if (lengthElement) {
+                lengthElement.textContent =
+                    totalLength.toLocaleString('id-ID', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }) + ' km';
+            }
+        }
+
+
+        function updateRiverOrderStats() {
+            if (!riverAcehData || !Array.isArray(riverAcehData.features)) {
+                return;
+            }
+
+            [1, 2, 3].forEach(order => {
+                const features = riverAcehData.features.filter(feature => {
+                    const props = feature.properties || {};
+                    return Number(props.ORDE) === order;
+                });
+
+                const totalUnits = features.length;
+
+                const totalLength = features.reduce((sum, feature) => {
+                    const length = Number(feature.properties?.panjang_km);
+                    return sum + (Number.isFinite(length) ? length : 0);
+                }, 0);
+
+                const statsElement = document.querySelector(
+                    `.river-legend-item[data-order="${order}"] .river-order-stats`
+                );
+
+                if (statsElement) {
+                    statsElement.textContent =
+                        `${totalUnits.toLocaleString('id-ID')} unit | ` +
+                        `${totalLength.toLocaleString('id-ID', {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        })} km`;
+                }
+            });
+        }
 
         // ========================================
         // DATA GEOJSON INDONESIA
@@ -25862,17 +27079,35 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             // ========================================
             // FUNGSI TOGGLE PIE CHART
             // ========================================
-
-
+            
             // Hapus kartu rekap lama
             const oldSummary =
                 button.parentElement.querySelector(
                     '.province-summary'
                 );
 
-
             if (oldSummary) {
                 oldSummary.remove();
+            }
+
+            // Hapus kartu sungai lama jika sebelumnya sudah dibuat
+            const oldRiverCard =
+                button.parentElement.querySelector(
+                    '.river-summary-card'
+                );
+
+            if (oldRiverCard) {
+                oldRiverCard.remove();
+            }
+
+            // ========================================
+            // MUAT DATA SUNGAI KHUSUS PROVINSI ACEH
+            // ========================================
+
+            if (
+                String(province).trim().toUpperCase() === 'ACEH'
+            ) {
+                loadRiverAcehData();
             }
 
 
@@ -26444,6 +27679,195 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 'afterend',
                 summary
             );
+
+            // Kartu sungai hanya untuk Provinsi Aceh
+            if (
+                String(province).trim().toUpperCase() === 'ACEH'
+            ) {
+                const riverCard = document.createElement('div');
+
+                riverCard.className = 'river-summary-card';
+
+                riverCard.innerHTML = `
+                    <div class="river-summary-header">
+                        <div>
+                            <div class="river-summary-title">
+                                ${window.getDashboardLanguage() === 'en'
+                                    ? 'Aceh River Information'
+                                    : 'Informasi Sungai Aceh'}
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="river-search-button"
+                            onclick="toggleRiverSearch()"
+                            title="${window.getDashboardLanguage() === 'en'
+                                ? 'Search rivers'
+                                : 'Cari sungai'}"
+                            aria-label="${window.getDashboardLanguage() === 'en'
+                                ? 'Search rivers'
+                                : 'Cari sungai'}"
+                        >
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-4-4"></path>
+                            </svg>
+                        </button>
+
+                        <div class="river-source-selector">
+                            <span class="source-toggle-label"></span>
+
+                            <label class="source-toggle">
+                                <input
+                                    type="checkbox"
+                                    class="river-aceh-toggle"
+                                    onchange="handleRiverAcehToggle(this)"
+                                >
+                                <span class="source-toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="river-search-container" style="display: none;">
+                        <input
+                            type="text"
+                            class="river-search-input"
+                            placeholder="${window.getDashboardLanguage() === 'en'
+                                ? 'Search river name or river basin...'
+                                : 'Cari nama sungai atau wilayah sungai...'}"
+                            oninput="searchRiverAceh(this.value)"
+                            autocomplete="off"
+                        >
+
+                        <div class="river-search-results"></div>
+
+                        <button
+                            type="button"
+                            class="river-search-clear"
+                            onclick="clearRiverSearch()"
+                            title="${window.getDashboardLanguage() === 'en'
+                                ? 'Clear search'
+                                : 'Hapus pencarian'}"
+                            aria-label="${window.getDashboardLanguage() === 'en'
+                                ? 'Clear search'
+                                : 'Hapus pencarian'}"
+                        >
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="river-summary-divider"></div>
+
+                    <div class="summary-river-row">
+
+                        <span class="river-summary-metric-label">
+                            ${window.getDashboardLanguage() === 'en'
+                                ? 'Total River Features'
+                                : 'Total Unit Sungai'}
+                        </span>
+
+                        <span class="river-summary-metric-value" id="riverTotalUnits">
+                            —
+                        </span>
+                    </div>
+
+                    <div class="summary-river-row">
+                        <span class="river-summary-metric-label">
+                            ${window.getDashboardLanguage() === 'en'
+                                ? 'Total River Length'
+                                : 'Total Panjang Sungai'}
+                        </span>
+
+                        <span class="river-summary-metric-value" id="riverTotalLength">
+                            — 
+                        </span>
+                    </div>
+
+                    <div class="river-summary-divider"></div>
+
+                    <div class="river-summary-legend-heading">
+                        <div class="river-summary-legend-title">
+                            ${window.getDashboardLanguage() === 'en'
+                                ? 'Order Classifications'
+                                : 'Klasifikasi Ordo'}
+                        </div>
+
+                        <button
+                            type="button"
+                            class="river-show-all-button"
+                            onclick="showAllRiverOrders()"
+                        >
+                            ${window.getDashboardLanguage() === 'en'
+                                ? 'Show All'
+                                : 'Tampilkan Semua'}
+                        </button>
+                    </div>
+
+                    <div class="river-summary-legend">
+
+                    <div class="river-summary-legend">
+                        <div class="river-legend-item"
+                            data-order="1"
+                            onclick="toggleRiverOrder(1)"
+                            title="Klik untuk menampilkan atau menyembunyikan Ordo 1">
+                            <span class="river-legend-line"
+                                style="background:#9AC7ED"></span>
+                            <span>${window.getDashboardLanguage() === 'en'
+                                ? 'Order 1'
+                                : 'Ordo 1'}</span>
+                            <span class="river-order-stats">—</span>
+                        </div>
+
+                        <div class="river-legend-item"
+                            data-order="2"
+                            onclick="toggleRiverOrder(2)"
+                            title="Klik untuk menampilkan atau menyembunyikan Ordo 2">
+                            <span class="river-legend-line"
+                                style="background:#438BC7"></span>
+                            <span>${window.getDashboardLanguage() === 'en'
+                                ? 'Order 2'
+                                : 'Ordo 2'}</span>
+                            <span class="river-order-stats">—</span>
+                        </div>
+
+                        <div class="river-legend-item"
+                            data-order="3"
+                            onclick="toggleRiverOrder(3)"
+                            title="Klik untuk menampilkan atau menyembunyikan Ordo 3">
+                            <span class="river-legend-line"
+                                style="background:#174A78"></span>
+                            <span>${window.getDashboardLanguage() === 'en'
+                                ? 'Order 3'
+                                : 'Ordo 3'}</span>
+                            <span class="river-order-stats">—</span>
+                        </div>
+                    </div>
+                `;
+
+                button.insertAdjacentElement(
+                    'afterend',
+                    riverCard
+                );
+
+                // Perbarui statistik sungai
+                updateRiverAcehSummary();
+                updateRiverOrderStats();
+
+                // Kunci tombol ordo jika toggle Sungai masih OFF
+                updateRiverOrderControls();
+
+            }
 
             // ========================================
             // ATUR WARNA PIE CHART SESUAI SUMBER DATA
