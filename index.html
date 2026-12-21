@@ -1138,7 +1138,9 @@
 
             box-shadow: 0 5px 18px rgba(0,0,0,0.15);
 
-            overflow: hidden;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+            overflow-x: hidden;
         }
 
 
@@ -1211,6 +1213,34 @@
             background: #eef4f9;
 
             color: #24527d;
+        }
+
+        /* Kelompok kategori pada submenu Download Rekap */
+        .rekap-group {
+            padding: 4px 0 7px;
+            background: #ffffff;
+        }
+
+        /* Judul kelompok VV dan K */
+        .rekap-group-title {
+            padding: 10px 12px 7px;
+            background: #f1f5f9;
+            color: #24527d;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            border-bottom: 1px solid #dce5ed;
+        }
+
+        /* Awal tautan di dalam setiap kelompok */
+        .rekap-group .rekap-download-item {
+            padding-left: 20px;
+            font-size: 11px;
+        }
+
+        /* Pemisah antarkelompok */
+        .rekap-group + .rekap-group {
+            border-top: 3px solid #e2e8f0;
         }
 
         /* ===================================== */
@@ -9705,22 +9735,28 @@ body.guest-restricted
                     id="rekapDownloadSubmenu"
                 >
 
+                <div class="rekap-group">
+
+                    <div class="rekap-group-title">
+                        📄 VV · Validasi dan Verifikasi
+                    </div>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQAgr10Pl7HiQoSlzntK5T2WAeZinamM95j3GLODtmi-cg8?e=OUWwBG"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        Dengan NS · FXX & WXX
+                    </a>
+
                     <a
                         href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQBQMvV_QbktTJMCyg3I8y5QAaJujCVLjHW-EjNq0GddQx0?e=m2F6C2"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="rekap-download-item"
                     >
-                        📄 Rekap Kemantapan Jembatan Tanpa NS, FXX dan WXX
-                    </a>
-
-                    <a
-                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQB9adn94ZabT6LKoft2mzEgAS5WEH-yrgYq9HSRwiuKnPI?e=dkB4d2"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="rekap-download-item"
-                    >
-                        📄 Rekap Kemantapan Jembatan Tanpa NS, dengan FXX dan WXX
+                        Tanpa NS · FXX & WXX
                     </a>
 
                     <a
@@ -9729,17 +9765,63 @@ body.guest-restricted
                         rel="noopener noreferrer"
                         class="rekap-download-item"
                     >
-                        📄 Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX
+                        Dengan NS · Tanpa FXX & WXX
                     </a>
 
                     <a
-                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQAgr10Pl7HiQoSlzntK5T2WAeZinamM95j3GLODtmi-cg8?e=OUWwBG"
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQB9adn94ZabT6LKoft2mzEgAS5WEH-yrgYq9HSRwiuKnPI?e=dkB4d2"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="rekap-download-item"
                     >
-                        📄 Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX
+                        Tanpa NS · Dengan FXX & WXX
                     </a>
+
+                </div>
+
+                <div class="rekap-group">
+
+                        <div class="rekap-group-title">
+                                🗂️ K · Konsinyasi
+                        </div>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQC7qAYb14-vQJ5ptChG0uqUAc-t40XcvhYyVwvdGdVkpXo?e=fOde1Q"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        Dengan NS · FXX & WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQDV6CG1E_RJSpHIob7Q1wHFAWpr5U8rWstVMc5G2jfinug?e=cvaUFd"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        Tanpa NS · FXX & WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQDOnVMEB1zYQboD56fek0VGAcsR082WImn2nZ6hVrtsjH0?e=XO5sAW"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        Dengan NS · Tanpa FXX & WXX
+                    </a>
+
+                    <a
+                        href="https://puprtes.sharepoint.com/:x:/s/DPSIJJ/IQAK2J2KgyiQRKLayHISNYx5ASci8_vdcRIYwTHgFsjbSCE?e=uTZwvJ"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="rekap-download-item"
+                    >
+                        Tanpa NS · Dengan FXX & WXX
+                    </a>
+
+                </div>
 
                 </div>
             </div>
@@ -16557,7 +16639,7 @@ body.guest-restricted
 
                                             ${window.getDashboardLanguage() === 'en'
                                                     ? 'Coordinates'
-                                                    : 'Lebar Median (Ki)'}
+                                                    : 'Koordinat'}
 
                                         </div>
 
@@ -18642,7 +18724,7 @@ body.guest-restricted
 
                                             ${window.getDashboardLanguage() === 'en'
                                                     ? 'Coordinates'
-                                                    : 'Lebar Median (Ki)'}
+                                                    : 'Koordinat'}
 
                                         </div>
 
@@ -20545,7 +20627,7 @@ const allFeatures =
 
                                             ${window.getDashboardLanguage() === 'en'
                                                     ? 'Coordinates'
-                                                    : 'Lebar Median (Ki)'}
+                                                    : 'Koordinat'}
 
                                         </div>
 
@@ -25450,7 +25532,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                                             ${window.getDashboardLanguage() === 'en'
                                                     ? 'Coordinates'
-                                                    : 'Lebar Median (Ki)'}
+                                                    : 'Koordinat'}
 
                                         </div>
 
@@ -33783,47 +33865,124 @@ console.log('🟢 SESUDAH checkLoginStatus');
 
         const items = menu.querySelectorAll(".rekap-download-item");
 
+        const isEnglish = language === "en";
+
+        // Terjemahkan judul kelompok VV dan K
+        const groupTitles = menu.querySelectorAll(".rekap-group-title");
+
+        if (groupTitles[0]) {
+            groupTitles[0].textContent = isEnglish
+                ? "📄 VV · Validation and Verification"
+                : "📄 VV · Validasi dan Verifikasi";
+        }
+
+        if (groupTitles[1]) {
+            groupTitles[1].textContent = isEnglish
+                ? "📋 K · Consignment"
+                : "📋 K · Konsinyasi";
+        }
+
+        // Nama singkat untuk empat variasi rekap
+        const linkTranslations = {
+            en: [
+                "With NS · FXX & WXX",
+                "Without NS · FXX & WXX",
+                "With NS · Without FXX & WXX",
+                "Without NS · With FXX & WXX"
+            ],
+            id: [
+                "Dengan NS · FXX & WXX",
+                "Tanpa NS · FXX & WXX",
+                "Dengan NS · Tanpa FXX & WXX",
+                "Tanpa NS · Dengan FXX & WXX"
+            ]
+        };
+
+        // Perbarui nama tautan di setiap kelompok
+        menu.querySelectorAll(".rekap-group").forEach(function (group) {
+            const links = group.querySelectorAll("a.rekap-download-item");
+
+            links.forEach(function (link, index) {
+                if (linkTranslations[isEnglish ? "en" : "id"][index]) {
+                    link.textContent =
+                        linkTranslations[isEnglish ? "en" : "id"][index];
+                }
+            });
+        });
+
         items.forEach(function (item) {
             const text = item.textContent.trim();
+            
+            // Pertahankan prefix dan ikon sesuai jenis kegiatan VV atau K
+            const activityPrefix = text.match(/(?:📄|🗂️)\s*(VV|K)\s*-/i);
 
-            if (text.includes("Preview Rekap") ||
-                text.includes("Bridge Condition Summary Preview")) {
+            const activityType = activityPrefix
+                ? activityPrefix[1].toUpperCase()
+                : null;
+
+            const activityIcon = activityType === "K" ? "🗂️" : "📄";
+
+            const prefixText = activityType
+                ? `${activityIcon} ${activityType} - `
+                : "📄 ";
+
+            if (
+                text.includes("Preview Rekap") ||
+                text.includes("Bridge Condition Summary Preview")
+            ) {
                 item.textContent = selected.preview;
+
             } else if (
                 text.includes("Download Rekap") ||
                 text.includes("Download Summary")
             ) {
                 const arrow = item.querySelector(".rekap-submenu-arrow");
+
                 item.firstChild.textContent = selected.download + " ";
-                if (arrow) item.appendChild(arrow);
-            
+
+                if (arrow) {
+                    item.appendChild(arrow);
+                }
+
             } else if (
                 text.includes("Dengan NS, Tanpa FXX dan WXX") ||
                 text.includes("With NS, Without FXX and WXX")
             ) {
-                item.textContent = language === "en"
-                    ? "📄 Bridge Summary With NS, Without FXX and WXX"
-                    : "📄 Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX";
+                item.textContent = prefixText + (
+                    language === "en"
+                        ? "Bridge Summary With NS, Without FXX and WXX"
+                        : "Rekap Kemantapan Jembatan Dengan NS, Tanpa FXX dan WXX"
+                );
 
             } else if (
                 text.includes("Dengan NS, FXX dan WXX") ||
                 text.includes("With NS, FXX and WXX")
             ) {
-                item.textContent = language === "en"
-                    ? "📄 Bridge Summary With NS, FXX and WXX"
-                    : "📄 Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX";
+                item.textContent = prefixText + (
+                    language === "en"
+                        ? "Bridge Summary With NS, FXX and WXX"
+                        : "Rekap Kemantapan Jembatan Dengan NS, FXX dan WXX"
+                );
 
             } else if (
                 text.includes("Tanpa NS, FXX dan WXX") ||
                 text.includes("Without NS, FXX and WXX")
             ) {
-                item.textContent = selected.withoutNS;
+                item.textContent = prefixText + (
+                    language === "en"
+                        ? "Bridge Summary Without NS, FXX and WXX"
+                        : "Rekap Kemantapan Jembatan Tanpa NS, FXX dan WXX"
+                );
 
             } else if (
                 text.includes("Tanpa NS, dengan FXX dan WXX") ||
                 text.includes("Without NS, With FXX and WXX")
             ) {
-                item.textContent = selected.withNS;
+                item.textContent = prefixText + (
+                    language === "en"
+                        ? "Bridge Summary Without NS, With FXX and WXX"
+                        : "Rekap Kemantapan Jembatan Tanpa NS, dengan FXX dan WXX"
+                );
             }
         });
     }
