@@ -15356,6 +15356,13 @@ body.guest-restricted
                     indonesiaData.features.length
                 );
 
+                // ========================================
+                // STATUS FILTER KHUSUS INDONESIA
+                // ========================================
+
+                const bridgeFilterState =
+                    getBridgeFilterState('indonesia');
+
                  // ========================================
                 // FILTER DATA
                 // MENGGUNAKAN FILTER YANG SAMA
@@ -15484,75 +15491,6 @@ body.guest-restricted
                 // TAMPILKAN SELURUH DATA INDONESIA
                 // ------------------------------------
                 
-                // ==========================================
-                // DIAGNOSTIK GEOMETRI DATA JEMBATAN
-                // ==========================================
-
-                const fiturGeometriBermasalah =
-                    indonesiaData.features.filter(feature => {
-
-                        const geometry = feature.geometry;
-
-                        if (
-                            !geometry ||
-                            !geometry.coordinates
-                        ) {
-                            return true;
-                        }
-
-                        function koordinatValid(coords) {
-
-                            if (!Array.isArray(coords)) {
-                                return false;
-                            }
-
-                            // Pasangan koordinat:
-                            // [longitude, latitude]
-                            if (
-                                coords.length >= 2 &&
-                                typeof coords[0] === "number" &&
-                                typeof coords[1] === "number"
-                            ) {
-                                return (
-                                    Number.isFinite(coords[0]) &&
-                                    Number.isFinite(coords[1]) &&
-                                    coords[0] >= -180 &&
-                                    coords[0] <= 180 &&
-                                    coords[1] >= -90 &&
-                                    coords[1] <= 90
-                                );
-                            }
-
-                            // Periksa koordinat bertingkat
-                            return (
-                                coords.length > 0 &&
-                                coords.every(koordinatValid)
-                            );
-                        }
-
-                        return !koordinatValid(
-                            geometry.coordinates
-                        );
-                    });
-
-                console.log(
-                    "Jumlah fitur dengan geometri bermasalah:",
-                    fiturGeometriBermasalah.length
-                );
-
-                console.table(
-                    fiturGeometriBermasalah
-                        .slice(0, 10)
-                        .map(feature => ({
-                            id: feature.properties?.ID_JBT_26,
-                            nomor: feature.properties?.NO_JBT_26,
-                            nama: feature.properties?.NM_JBT_26,
-                            tipeGeometri: feature.geometry?.type,
-                            koordinat: JSON.stringify(
-                                feature.geometry?.coordinates
-                            )?.slice(0, 150)
-                        }))
-                );
 
                 // ==========================================
                 // TAMPILKAN SELURUH DATA INDONESIA
@@ -19337,6 +19275,14 @@ async function refreshOrganization(organization) {
         '🔄 Refresh organisasi:',
         organization
     );
+
+
+    // ========================================
+    // STATUS FILTER KHUSUS ORGANISASI
+    // ========================================
+
+    const bridgeFilterState =
+        getBridgeFilterState(`organization:${organization}`);
 
 
     // ========================================
@@ -23929,6 +23875,9 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             activeOrganization = null;
             activeIndonesia = false;
 
+            const bridgeFilterState =
+                getBridgeFilterState(`province:${province}`);
+
             // ========================================
             // TENTUKAN SUMBER DATA KARTU
             // ========================================
@@ -26376,6 +26325,13 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             // ISI KARTU
             // ========================================
 
+            // ========================================
+            // STATUS FILTER KHUSUS ORGANISASI
+            // ========================================
+
+            const bridgeFilterState =
+                getBridgeFilterState(`organization:${organization}`);
+
             summary.innerHTML = `
 
                 <!-- ================================== -->
@@ -26829,6 +26785,13 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
     summary,
     bridgeData
 ) {
+
+    // ========================================
+    // STATUS FILTER KHUSUS ORGANISASI
+    // ========================================
+
+    const bridgeFilterState =
+        getBridgeFilterState(`organization:${activeOrganization}`);
 
     const conditions = [
 
@@ -27316,6 +27279,11 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
         // DATA JEMBATAN SESUAI FILTER
         // NS / FXX / WXX
         // ================================
+
+        const bridgeFilterState =
+            String(province).trim().toUpperCase() === 'INDONESIA'
+                ? getBridgeFilterState('indonesia')
+                : getBridgeFilterState(`province:${province}`);
 
         const filteredFeatures =
             bridgeData.features.filter(feature => {
@@ -28110,6 +28078,13 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             summary,
             bridgeData
         ) {
+
+            // ========================================
+            // STATUS FILTER KHUSUS PROVINSI
+            // ========================================
+
+            const bridgeFilterState =
+                getBridgeFilterState(`province:${activeProvince}`);
 
             const conditions = [
 
@@ -29395,15 +29370,36 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
         // ========================================
         // STATUS FILTER JEMBATAN
         // ========================================
+        
+        let bridgeFilterStates = {};
 
-        let bridgeFilterState = {
+        function getBridgeFilterState(contextKey) {
+            if (!bridgeFilterStates[contextKey]) {
+                bridgeFilterStates[contextKey] = {
+                    NS: true,
+                    FXX: true,
+                    WXX: true
+                };
+            }
 
-            NS: true,
-            FXX: true,
-            WXX: true
+            return bridgeFilterStates[contextKey];
+        }
 
-        };
+        function getActiveBridgeFilterContext() {
+            if (activeOrganization) {
+                return `organization:${activeOrganization}`;
+            }
 
+            if (activeProvince) {
+                return `province:${activeProvince}`;
+            }
+
+            if (activeIndonesia) {
+                return 'indonesia';
+            }
+
+            return 'indonesia';
+        }
 
 
         // ========================================
@@ -29416,6 +29412,14 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             filterType,
             button
         ) {
+
+            // ========================================
+            // AMBIL STATUS FILTER SESUAI KONTEKS AKTIF
+            // ========================================
+
+            const filterContextKey = getActiveBridgeFilterContext();
+
+            const bridgeFilterState = getBridgeFilterState(filterContextKey);
 
             // ========================================
             // CEK MODE AKTIF
@@ -29469,47 +29473,37 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 // ====================================
 
                 if (activeOrganization) {
-
                     console.log(
                         '🏢 Memeriksa data filter organisasi:',
                         activeOrganization
                     );
 
-
-                    const provinces =
-                        organisasiWilayah[
+                    // Gunakan sumber data dan cache organisasi yang sama
+                    // dengan yang digunakan oleh peta.
+                    const organizationFeatures =
+                        await getOrganizationFeaturesForSource(
                             activeOrganization
-                        ] || [];
-
-
-                    let allFeatures = [];
-
-
-                    for (
-                        const province of provinces
-                    ) {
-
-                        if (
-                            provinceCache[province]
-                        ) {
-
-                            allFeatures.push(
-                                ...provinceCache[province].features
-                            );
-
-                        }
-
-                    }
-
+                        );
 
                     bridgeData = {
-
                         type: 'FeatureCollection',
-
-                        features: allFeatures
-
+                        features: organizationFeatures
                     };
 
+                    console.log('🧪 DEBUG FILTER ORGANISASI:', {
+                        organisasi: activeOrganization,
+                        jumlahFiturTerbaca: bridgeData.features.length,
+                        jumlahWXX: bridgeData.features.filter(feature => {
+                            const p = feature.properties || {};
+                            const tipe = String(
+                                p.BGN_ATS_26 ??
+                                p.Bgn_Ats_26 ??
+                                ''
+                            ).trim().toUpperCase();
+
+                            return tipe === 'WXX';
+                        }).length
+                    });
                 }
 
 
@@ -29555,22 +29549,35 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                                 const properties =
                                     feature.properties || {};
+           
+                    const getBridgeProperty = (...keys) => {
+                        for (const key of keys) {
+                            if (
+                                properties[key] !== undefined &&
+                                properties[key] !== null &&
+                                String(properties[key]).trim() !== ''
+                            ) {
+                                return properties[key];
+                            }
+                        }
 
+                        // Cadangan jika kapitalisasi nama field berbeda
+                        const matchedKey = Object.keys(properties).find(
+                            key => keys.some(
+                                target => key.toUpperCase() === target.toUpperCase()
+                            )
+                        );
 
-                                const statusNS =
-                                    String(
-                                        properties.Status_26 || ''
-                                    )
-                                    .trim()
-                                    .toUpperCase();
+                        return matchedKey ? properties[matchedKey] : '';
+                    };
 
+                    const statusNS = String(
+                        getBridgeProperty('STATUS_26', 'Status_26')
+                    ).trim().toUpperCase();
 
-                                const tipeBA =
-                                    String(
-                                        properties.Bgn_Ats_26 || ''
-                                    )
-                                    .trim()
-                                    .toUpperCase();
+                    const tipeBA = String(
+                        getBridgeProperty('BGN_ATS_26', 'Bgn_Ats_26')
+                    ).trim().toUpperCase();
 
 
                                 // ==========================
