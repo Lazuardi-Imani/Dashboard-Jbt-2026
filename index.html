@@ -6512,7 +6512,7 @@
     border: 1px solid #d1d5db;
     border-radius: 8px;
     background: #fff;
-    color: #1f2937;
+    color: #1f4e79;
     font: inherit;
     font-size: 12px;
 }
@@ -6547,7 +6547,7 @@
     border: 1px solid #e5e7eb;
     border-radius: 9px;
     background: #fff;
-    color: #1f2937;
+    color: #1f4e79;
     text-align: left;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
@@ -6984,7 +6984,7 @@
 /* Judul dropdown */
 .handling-bridge-summary {
     color: #1f4e79;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     line-height: 1.6;
     cursor: pointer;
@@ -8775,6 +8775,552 @@ body.guest-restricted
     .basemap-label {
         font-size: 10px;
     }
+}
+
+/* ========================================
+   HEADER KARTU GEMPA
+   ======================================== */
+
+.earthquake-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.earthquake-card-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d94841;
+    background: #fff1f0;
+    border: 1px solid #fee2e2;
+    border-radius: 12px;
+}
+
+.earthquake-card-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.earthquake-card-title {
+    color: #1f4e79;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.earthquake-card-subtitle {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   TOMBOL BUKA/TUTUP DAFTAR
+   ======================================== */
+
+.earthquake-card-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.earthquake-card-toggle:hover {
+    background: #fff7f6;
+    border-color: #f2b8b5;
+}
+
+.earthquake-toggle-arrow {
+    color: #1f4e79;
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+
+/* ========================================
+   DAFTAR JEMBATAN COLLAPSIBLE
+   ======================================== */
+
+.earthquake-bridge-list {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.earthquake-bridge-list.is-open {
+    display: flex;
+}
+
+.earthquake-card-toggle[aria-expanded="true"]
+.earthquake-toggle-arrow {
+    transform: rotate(180deg);
+}
+
+.earthquake-bridge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    background: #fff;
+    color: #1f4e79;
+    box-sizing: border-box;
+}
+
+.earthquake-bridge-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.earthquake-bridge-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.earthquake-bridge-number {
+    margin-top: 3px;
+    font-size: 11px;
+    color: #6b7280;
+    overflow-wrap: anywhere;
+}
+
+.earthquake-bridge-length {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.earthquake-bridge-list.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 180px;
+    overflow-y: auto;
+    margin-top: 8px;
+    padding-right: 4px;
+}
+
+.earthquake-bridge-row {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid #edf1f5;
+    border-radius: 5px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+.earthquake-bridge-row:hover {
+    border-color: #c6d8f5;
+    background: #edf4ff;
+    color: #1746a2;
+}
+
+.earthquake-bridge-identity {
+    min-width: 0;
+}
+
+.earthquake-bridge-name {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.earthquake-bridge-number {
+    margin-top: 2px;
+    font-size: 10px;
+    color: #64748b;
+}
+
+.earthquake-bridge-length {
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Status laporan inspeksi jembatan */
+.earthquake-report-status {
+    display: inline-block;
+    color: #64748b;
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PERBAIKAN TABEL KARTU GEMPA
+   ========================================== */
+
+/* Pastikan baris gempa mengikuti struktur tabel HTML */
+.earthquake-bridge-card .handling-bridge-table tbody tr.earthquake-bridge-row {
+    display: table-row;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #334155;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Pembagian lebar tiga kolom */
+.earthquake-bridge-card .handling-bridge-table th:nth-child(1),
+.earthquake-bridge-card .handling-bridge-table td:nth-child(1) {
+    width: 36%;
+}
+
+.earthquake-bridge-card .handling-bridge-table th:nth-child(2),
+.earthquake-bridge-card .handling-bridge-table td:nth-child(2) {
+    width: 32%;
+}
+
+.earthquake-bridge-card .handling-bridge-table th:nth-child(3),
+.earthquake-bridge-card .handling-bridge-table td:nth-child(3) {
+    width: 32%;
+}
+
+/* Tinggi header tetap mengikuti isi */
+.earthquake-bridge-card .handling-bridge-table thead th {
+    height: auto;
+    min-height: 0;
+    padding: 9px 6px;
+    line-height: 1.5;
+    vertical-align: middle;
+    white-space: normal;
+}
+
+/* Pastikan isi tabel terlihat normal */
+
+.earthquake-bridge-card .handling-bridge-table tbody td {
+    height: auto;
+    padding: 5px 6px;
+    line-height: 1.35;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* Status laporan inspeksi */
+.earthquake-bridge-card .earthquake-report-status {
+    display: inline-block;
+    color: #64748b;
+    font-size: 10px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* Pencarian pada tabel jembatan terimbas gempa */
+.earthquake-bridge-card .earthquake-bridge-search {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+}
+
+.earthquake-bridge-card .earthquake-bridge-search:focus {
+    outline: 2px solid #1f4e79;
+    outline-offset: 1px;
+    border-color: #1f4e79;
+}
+
+/* ==========================================
+   SEARCH + HEADER KARTU GEMPA
+   Mengikuti pola kartu penanganan
+   ========================================== */
+
+/* Pembungkus tabel menjadi satu area scroll */
+.earthquake-bridge-card .handling-bridge-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    max-height: 240px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #d8e1eb;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Pencarian tetap di atas tabel, tidak sticky sendiri */
+.earthquake-bridge-card .earthquake-bridge-search {
+    position: static;
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    margin: 0 0 6px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+/* Header menempel di bagian atas area scroll */
+.earthquake-bridge-card .handling-bridge-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #1f4e79;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   HOVER BARIS TABEL KARTU GEMPA
+   ========================================== */
+
+/* Transisi halus saat kursor melewati baris */
+.earthquake-bridge-card
+.handling-bridge-table tbody tr.earthquake-bridge-row {
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+/* Efek hover */
+.earthquake-bridge-card
+.handling-bridge-table tbody tr.earthquake-bridge-row:hover {
+    background-color: #e8f2fc !important;
+    color: #1f4e79;
+    box-shadow: inset 3px 0 0 #2563eb;
+}
+
+/* Efek ketika baris dipilih menggunakan keyboard */
+.earthquake-bridge-card
+.handling-bridge-table tbody tr.earthquake-bridge-row:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+    background-color: #e8f2fc !important;
+}
+
+/* Kursor menunjukkan baris dapat diklik */
+.earthquake-bridge-card
+.handling-bridge-table tbody tr.earthquake-bridge-row {
+    cursor: pointer;
+}
+
+/* Ikon mata laporan inspeksi jembatan */
+.earthquake-report-eye-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin: 0 auto;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #2563a6;
+    cursor: pointer;
+    line-height: 1;
+    vertical-align: middle;
+    transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.earthquake-report-eye-button svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.earthquake-report-eye-button:not(:disabled):hover {
+    background: transparent;
+    color: #174b85;
+    transform: scale(1.08);
+}
+
+.earthquake-report-eye-button:focus-visible {
+    outline: 2px solid #3984d6;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.earthquake-report-eye-button:disabled {
+    background: transparent;
+    border: none;
+    color: #b5bdc8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Pusatkan ikon mata di kolom laporan */
+.earthquake-bridge-card
+.handling-bridge-table tbody td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.earthquake-bridge-card
+.handling-bridge-table tbody td:last-child
+.earthquake-report-eye-button {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Kolom pencarian tetap terlihat saat tabel digulir */
+.earthquake-bridge-card .earthquake-bridge-search {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    margin: 0 0 6px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+/* Judul kolom tabel kartu gempa tetap membeku */
+.earthquake-bridge-card .handling-bridge-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.earthquake-bridge-card .handling-bridge-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Header judul kolom tetap membeku di bawah pencarian */
+.earthquake-bridge-card .handling-bridge-table thead th {
+    position: sticky;
+    top: 42px;
+    z-index: 4;
+    background: #1f4e79;
+    color: #ffffff;
+}
+
+/* Menutup celah antara pencarian dan header tabel gempa */
+.earthquake-bridge-card .earthquake-bridge-search {
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+/* Lapisan putih untuk menutupi baris yang lewat di celah */
+.earthquake-bridge-card .handling-bridge-table-wrapper {
+    position: relative;
+}
+
+.earthquake-bridge-card .handling-bridge-table thead th {
+    top: 42px;
+    z-index: 4;
+    background: #1f4e79;
+    box-shadow: 0 -6px 0 #ffffff;
+}
+
+/* ==========================================
+   DAFTAR LAPORAN KARTU GEMPA
+   ========================================== */
+
+.earthquake-report-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    margin-top: 8px;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.earthquake-report-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+
+    min-height: 34px;
+    padding: 4px 4px;
+
+    border-bottom: 1px solid #e1e6eb;
+
+    color: #1f4e79;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.earthquake-report-item:last-child {
+    border-bottom: none;
+}
+
+.earthquake-report-item span {
+    flex: 1;
+    min-width: 0;
+    font-weight: 700;
+}
+
+.earthquake-report-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #2563a6;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.earthquake-report-button:hover {
+    background: #edf4fc;
 }
 
 
@@ -27259,7 +27805,7 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             // ========================================
 
             document.querySelectorAll(
-                '.province-summary, .river-summary-card'
+                '.province-summary, .river-summary-card, .earthquake-bridge-card'
             ).forEach(function (card) {
                 card.remove();
             });
@@ -27849,6 +28395,682 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
                 summary
             );
 
+            // ========================================
+            // KARTU JEMBATAN TERIMBAS GEMPA - NTT
+            // ========================================
+
+            if (
+                String(province).trim().toUpperCase() === 'NTT' ||
+                String(province).trim().toUpperCase() ===
+                    'NUSA TENGGARA TIMUR'
+            ) {
+                const earthquakeBridges = [
+                    { number: '44.001.006.0.2', name: 'WAE LONGGE' },
+                    { number: '44.002.004.0', name: 'WAE MESE' },
+                    { number: '44.002.009.0', name: 'WAE TIANG' },
+                    { number: '44.057.010.0', name: 'WAEPESI BARU' },
+                    { number: '44.005.008.0', name: 'WAE MOKEL' },
+                    { number: '44.009.007.0', name: 'NANGABA' },
+                    { number: '44.009.022.0', name: 'NANGARORO' },
+                    { number: '44.063.003.0', name: 'ANGETA' },
+                    { number: '44.020.015.0', name: 'WODONG III' },
+                    { number: '44.020.019.0', name: 'PATIAHU II' },
+                    { number: '44.021.002.0', name: 'WAIRHEK' },
+                    { number: '44.021.007.0', name: 'TADANONG II' },
+                    { number: '44.021.012.0', name: 'AEAHU' }
+                ];
+
+                // Normalisasi nomor agar perbedaan tanda baca
+                // tidak menghalangi pencocokan data.
+                const normalizeBridgeNumber = value =>
+                    String(value ?? '')
+                        .trim()
+                        .toUpperCase()
+                        .replace(/[^A-Z0-9]/g, '');
+
+                const bridgeFeatures = bridgeData?.features || [];
+
+                const earthquakeCard =
+                    document.createElement('div');
+
+                earthquakeCard.className =
+                    'river-summary-card earthquake-bridge-card';
+
+                let earthquakeMatchedCount = 0;
+                let earthquakeTotalLength = 0;
+
+                const bridgeRows = earthquakeBridges.map(bridge => {
+                    const matchedFeature = bridgeFeatures.find(feature => {
+                        const properties = feature.properties || {};
+
+                        const number =
+                            properties.No_Jbt_26 ??
+                            properties.bridgeNumber ??
+                            properties.NO_JBT_26 ??
+                            '';
+
+                        return normalizeBridgeNumber(number) ===
+                            normalizeBridgeNumber(bridge.number);
+                    });
+
+                    const properties =
+                        matchedFeature?.properties || {};
+
+                    const rawLength = properties.Pjg_Jbt_26;
+
+                    const numericLength =
+                        rawLength !== null &&
+                        rawLength !== undefined &&
+                        String(rawLength).trim() !== ''
+                            ? Number(rawLength)
+                            : NaN;
+
+                    if (matchedFeature) {
+                        earthquakeMatchedCount++;
+                    }
+
+                    if (Number.isFinite(numericLength)) {
+                        earthquakeTotalLength += numericLength;
+                    }
+
+                    const lengthText = Number.isFinite(numericLength)
+                        ? `${numericLength.toLocaleString('id-ID', {
+                            maximumFractionDigits: 2
+                        })} m`
+                        : '—';
+
+                    return `
+                    <tr
+                        class="handling-bridge-table-row earthquake-bridge-row"
+                        data-bridge-number="${bridge.number}"
+                        role="button"
+                        tabindex="0"
+                        title="${window.getDashboardLanguage() === 'en'
+                            ? 'Zoom to bridge and open information popup'
+                            : 'Zoom ke lokasi jembatan dan buka popup informasi'}"
+                    >
+                        <td>${bridge.name}</td>
+                        <td>${bridge.number}</td>
+                        <td>
+                            <span class="earthquake-report-status">
+                                ${window.getDashboardLanguage() === 'en'
+                                    ? 'Not available'
+                                    : 'Belum tersedia'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+                }).join('');
+
+                const earthquakeTotalLengthText =
+                    `${earthquakeTotalLength.toLocaleString('id-ID', {
+                        maximumFractionDigits: 2
+                    })} m`;
+ 
+                earthquakeCard.innerHTML = `
+                    <div class="earthquake-card-header">
+
+                        <div class="earthquake-card-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="30"
+                                height="30"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M9.025 22q-.35 0-.612-.187T8.05 21.3L5.5 13H2v-2h4.25q.325 0 .588.188t.362.512l1.65 5.375L12.025 2.8q.075-.35.35-.575T13 2t.625.213t.35.562l2.175 9.4l1.4-4.475q.15-.475.737-.687T19.3 7.3t.375.475L20.7 11H22v2h-2q-.35 0-.575-.175t-.375-.475l-.475-1.275L16.95 16.3q-.15.475-.525.7t-.85.175q-.35 0-.6-.238t-.325-.537L13 7.525l-3.025 13.7q-.075.425-.337.6t-.613.175"/>
+                            </svg>
+                        </div>
+
+                        <div class="earthquake-card-heading">
+                            <div class="earthquake-card-title">
+                                ${window.getDashboardLanguage() === 'en'
+                                    ? 'Earthquake-Affected Bridges'
+                                    : 'Informasi Jembatan Terimbas Gempa'}
+                            </div>
+
+                            <div class="earthquake-card-subtitle">
+                                ${earthquakeMatchedCount} unit | ${earthquakeTotalLengthText}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="river-summary-divider"></div>
+
+                    <details class="handling-bridge-dropdown earthquake-bridge-dropdown">
+
+                        <summary class="handling-bridge-summary earthquake-bridge-summary">
+
+                            ${window.getDashboardLanguage() === 'en'
+                                ? `View bridge list (${earthquakeMatchedCount})`
+                                : `Lihat daftar jembatan (${earthquakeMatchedCount})`}
+
+                        </summary>
+
+                        <div class="handling-bridge-table-wrapper">
+
+                            <input
+                                type="search"
+                                class="handling-bridge-search earthquake-bridge-search"
+                                placeholder="Cari nama / nomor jembatan..."
+                                aria-label="Cari nama atau nomor jembatan terimbas gempa"
+                            >
+
+                            <table class="handling-bridge-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Bridge Name'
+                                                : 'Nama Jembatan'}
+                                        </th>
+
+                                        <th>
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Bridge Number'
+                                                : 'Nomor Jembatan'}
+                                        </th>
+
+                                        <th>
+                                            ${window.getDashboardLanguage() === 'en'
+                                                ? 'Inspection Report'
+                                                : 'Laporan Inspeksi'}
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${bridgeRows}
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </details>
+
+                    <div class="earthquake-report-list">
+
+                        <!-- Laporan Pemeriksaan Awal BKJTK -->
+                        <div class="earthquake-report-item">
+
+                            <span>Laporan Pemeriksaan Awal BKJTK</span>
+
+                            <button
+                                type="button"
+                                class="earthquake-report-button"
+                                title="Lihat laporan"
+                                onclick="openEarthquakeReport('bkjtk')"
+                            >
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <!-- Laporan Hasil Pemeriksaan Visual BGTS -->
+                        <div class="earthquake-report-item">
+
+                            <span>Laporan Hasil Pemeriksaan Visual BGTS</span>
+
+                            <button
+                                type="button"
+                                class="earthquake-report-button"
+                                title="Lihat laporan"
+                                onclick="openEarthquakeReport('bgts')"
+                            >
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <!-- Laporan Penanganan Bencana Preswil 2C -->
+                        <div class="earthquake-report-item">
+
+                            <span>Laporan Penanganan Bencana Preswil 2C</span>
+
+                            <button
+                                type="button"
+                                class="earthquake-report-button"
+                                title="Lihat laporan"
+                                onclick="openEarthquakeReport('preswil2c')"
+                            >
+                                <svg viewBox="0 0 24 24" width="19" height="19"
+                                    fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+                // ==========================================
+                // KLIK DAFTAR JEMBATAN TERIMBAS GEMPA
+                // ZOOM KE TITIK DAN BUKA POPUP ASLI
+                // ==========================================
+
+                function zoomToEarthquakeBridge(bridgeNumber) {
+
+                    const targetNumber =
+                        normalizeBridgeNumber(bridgeNumber);
+
+                    let targetLayer = null;
+
+                    // Cari layer jembatan berdasarkan nomor
+                    function findEarthquakeBridgeLayer(parentLayer) {
+
+                        if (
+                            !parentLayer ||
+                            typeof parentLayer.eachLayer !== 'function'
+                        ) {
+                            return;
+                        }
+
+                        parentLayer.eachLayer(function(layer) {
+
+                            if (targetLayer) return;
+
+                            const properties =
+                                layer.feature?.properties;
+
+                            if (properties) {
+
+                                const layerNumber =
+                                    properties.No_Jbt_26 ??
+                                    properties.NO_JBT_26 ??
+                                    properties.bridgeNumber ??
+                                    '';
+
+                                if (
+                                    normalizeBridgeNumber(layerNumber) ===
+                                        targetNumber &&
+                                    typeof layer.openPopup === 'function' &&
+                                    (
+                                        typeof layer.getLatLng === 'function' ||
+                                        typeof layer.getBounds === 'function'
+                                    )
+                                ) {
+                                    targetLayer = layer;
+                                    return;
+                                }
+                            }
+
+                            // Periksa layer di dalam FeatureGroup/GeoJSON
+                            if (
+                                !properties &&
+                                typeof layer.eachLayer === 'function'
+                            ) {
+                                findEarthquakeBridgeLayer(layer);
+                            }
+                        });
+                    }
+
+                    // Gunakan layer yang sudah ada di peta utama
+                    findEarthquakeBridgeLayer(map);
+
+                    if (!targetLayer) {
+
+                        console.warn(
+                            'Layer jembatan terimbas gempa tidak ditemukan:',
+                            bridgeNumber
+                        );
+
+                        return;
+                    }
+
+                    // Tentukan pusat titik jembatan
+                    const targetLatLng =
+                        typeof targetLayer.getLatLng === 'function'
+                            ? targetLayer.getLatLng()
+                            : targetLayer.getBounds().getCenter();
+
+                    // Tutup popup sebelumnya
+                    map.closePopup();
+
+                    // Zoom menuju jembatan
+                    map.setView(targetLatLng, 17, {
+                        animate: true
+                    });
+
+                    // Buka popup asli setelah peta selesai bergerak
+                    map.once('moveend', function() {
+                        targetLayer.openPopup();
+                    });
+                }
+
+                // Event delegation untuk seluruh 13 daftar jembatan
+                earthquakeCard.addEventListener('click', function(event) {
+
+                    const row = event.target.closest(
+                        '.earthquake-bridge-row[data-bridge-number]'
+                    );
+
+                    if (!row || !earthquakeCard.contains(row)) {
+                        return;
+                    }
+
+                    event.stopPropagation();
+
+                    zoomToEarthquakeBridge(
+                        row.dataset.bridgeNumber
+                    );
+                });
+
+                // Dukungan keyboard: Enter atau Space
+                earthquakeCard.addEventListener('keydown', function(event) {
+
+                    if (
+                        event.key !== 'Enter' &&
+                        event.key !== ' '
+                    ) {
+                        return;
+                    }
+
+                    const row = event.target.closest(
+                        '.earthquake-bridge-row[data-bridge-number]'
+                    );
+
+                    if (!row || !earthquakeCard.contains(row)) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    zoomToEarthquakeBridge(
+                        row.dataset.bridgeNumber
+                    );
+                });
+
+                /* ==========================================
+                PENCARIAN TABEL JEMBATAN TERIMBAS GEMPA
+                ========================================== */
+
+                const earthquakeSearch = earthquakeCard.querySelector(
+                    '.earthquake-bridge-search'
+                );
+
+                const earthquakeTableBody = earthquakeCard.querySelector(
+                    '.handling-bridge-table tbody'
+                );
+
+                if (earthquakeSearch && earthquakeTableBody) {
+                    earthquakeSearch.addEventListener('input', function() {
+                        const query = this.value
+                            .trim()
+                            .toLocaleLowerCase('id');
+
+                        const rows = earthquakeTableBody.querySelectorAll(
+                            'tr.earthquake-bridge-row'
+                        );
+
+                        rows.forEach(row => {
+                            const name = row.cells[0]?.textContent
+                                .trim()
+                                .toLocaleLowerCase('id') || '';
+
+                            const number = row.cells[1]?.textContent
+                                .trim()
+                                .toLocaleLowerCase('id') || '';
+
+                            row.style.display =
+                                name.includes(query) || number.includes(query)
+                                    ? ''
+                                    : 'none';
+                        });
+                    });
+                }
+
+                /* ==========================================
+                LAPORAN INSPEKSI JEMBATAN TERIMBAS GEMPA
+                ========================================== */
+
+                const inspectionBucket = 'inspection-reports';
+                const inspectionFolder = 'ntt';
+
+                function canManageEarthquakeReportsInUI() {
+                    const profile = currentUserProfile;
+
+                    if (!profile || profile.is_active !== true) {
+                        return false;
+                    }
+
+                    const role = String(profile.role || '').trim().toLowerCase();
+                    const scope = String(profile.access_scope || '').trim().toLowerCase();
+                    const province = String(profile.province || '')
+                        .trim()
+                        .toLowerCase();
+
+                    if (
+                        (role === 'admin' || role === 'operator') &&
+                        scope === 'all'
+                    ) {
+                        return true;
+                    }
+
+                    return (
+                        role === 'operator' &&
+                        scope === 'province' &&
+                        ['ntt', 'nusa tenggara timur'].includes(province)
+                    );
+                }
+                 
+                async function loadEarthquakeInspectionReports() {
+                    const rows = earthquakeCard.querySelectorAll(
+                        'tr.earthquake-bridge-row[data-bridge-number]'
+                    );
+
+                    const isEnglish =
+                        window.getDashboardLanguage() === 'en';
+
+                    const bucket = supabaseClient.storage.from(
+                        'inspection-reports'
+                    );
+
+                    function renderReportIcon(row, available, authorized) {
+                        const status = row.querySelector(
+                            '.earthquake-report-status'
+                        );
+
+                        if (!status) return;
+
+                        // Sembunyikan status teks lama.
+                        status.style.display = 'none';
+
+                        // Hapus ikon sebelumnya jika fungsi dipanggil ulang.
+                        row.querySelector(
+                            '.earthquake-report-eye-button'
+                        )?.remove();
+
+                        const button = document.createElement('button');
+
+                        button.type = 'button';
+                        button.className = 'earthquake-report-eye-button';
+                        button.disabled = !available || !authorized;
+
+                        button.title = !authorized
+                            ? (isEnglish
+                                ? 'Access unavailable'
+                                : 'Akses tidak tersedia')
+                            : available
+                                ? (isEnglish
+                                    ? 'View inspection report'
+                                    : 'Lihat laporan inspeksi')
+                                : (isEnglish
+                                    ? 'Report not available'
+                                    : 'Laporan belum tersedia');
+
+                        button.setAttribute(
+                            'aria-label',
+                            button.title
+                        );
+
+                        button.innerHTML = `
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="21"
+                                height="21"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        `;
+
+                        button.addEventListener('click', async event => {
+                            event.preventDefault();
+                            event.stopPropagation();
+
+                            if (button.disabled) return;
+
+                            // Cek ulang profil sebelum meminta signed URL.
+                            if (!canManageEarthquakeReportsInUI()) {
+                                button.disabled = true;
+                                return;
+                            }
+
+                            const filePath =
+                                `ntt/${row.dataset.bridgeNumber}.pdf`;
+
+                            // Buka tab langsung saat ikon diklik agar
+                            // tidak mudah diblokir oleh browser.
+                            const reportTab = window.open(
+                                'about:blank',
+                                '_blank'
+                            );
+
+                            if (!reportTab) {
+                                alert(isEnglish
+                                    ? 'Please allow pop-ups to view the report.'
+                                    : 'Izinkan pop-up browser untuk membuka laporan.');
+                                return;
+                            }
+
+                            reportTab.opener = null;
+                            button.disabled = true;
+
+                            try {
+                                const { data, error } = await bucket.createSignedUrl(
+                                    filePath,
+                                    300
+                                );
+
+                                if (error) throw error;
+
+                                reportTab.location.href = data.signedUrl;
+
+                            } catch (error) {
+                                reportTab.close();
+
+                                console.error(
+                                    'Gagal membuka laporan inspeksi:',
+                                    filePath,
+                                    error
+                                );
+
+                                alert(isEnglish
+                                    ? 'Unable to open the inspection report.'
+                                    : 'Laporan inspeksi gagal dibuka.');
+
+                            } finally {
+                                button.disabled = false;
+                            }
+                        });
+
+                        // Mencegah Enter/Space pada ikon memicu zoom baris.
+                        button.addEventListener('keydown', event => {
+                            event.stopPropagation();
+                        });
+
+                        status.insertAdjacentElement('afterend', button);
+                    }
+
+                    // Akun tanpa akses tidak memperoleh tombol aktif.
+                    const authorized = canManageEarthquakeReportsInUI();
+
+                    if (!authorized) {
+                        rows.forEach(row => {
+                            renderReportIcon(row, false, false);
+                        });
+                        return;
+                    }
+
+                    try {
+                        const { data, error } = await bucket.list('ntt', {
+                            limit: 100
+                        });
+
+                        if (error) throw error;
+
+                        const availableReports = new Set(
+                            (data || [])
+                                .filter(file =>
+                                    file.id &&
+                                    file.name &&
+                                    file.name.toLowerCase().endsWith('.pdf')
+                                )
+                                .map(file => file.name)
+                        );
+
+                        rows.forEach(row => {
+                            const fileName =
+                                `${row.dataset.bridgeNumber}.pdf`;
+
+                            renderReportIcon(
+                                row,
+                                availableReports.has(fileName),
+                                true
+                            );
+                        });
+
+                    } catch (error) {
+                        console.error(
+                            'Gagal memuat daftar laporan inspeksi:',
+                            error
+                        );
+
+                        rows.forEach(row => {
+                            renderReportIcon(row, false, true);
+                        });
+                    }
+                }
+
+                // Jalankan setelah kartu gempa dibuat dan dimasukkan ke halaman.
+
+
+                // Letakkan kartu sebelum grafik kemantapan
+                summary.insertAdjacentElement(
+                    'beforebegin',
+                    earthquakeCard
+                );
+
+                loadEarthquakeInspectionReports();
+            }
+
             // Kartu sungai hanya untuk Provinsi Aceh
             if (
                 String(province).trim().toUpperCase() === 'ACEH'
@@ -28073,6 +29295,72 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
             );
 
         }
+
+        async function openEarthquakeReport(reportType) {
+
+                    const reportFiles = {
+                        bkjtk: 'ntt/laporan-pemeriksaan-awal-bkjtk.pdf',
+                        bgts: 'ntt/laporan-hasil-pemeriksaan-visual-bgts.pdf',
+                        preswil2c: 'ntt/laporan-penanganan-bencana-preswil-2c.pdf'
+                    };
+
+                    const filePath = reportFiles[reportType];
+
+                    if (!filePath) {
+                        alert('Laporan tidak ditemukan.');
+                        return;
+                    }
+
+                    const newTab = window.open('', '_blank');
+
+                    try {
+
+                        const { data, error } = await supabaseClient
+                            .storage
+                            .from('inspection-reports')
+                            .createSignedUrl(filePath, 60);
+
+                        if (error) {
+                            throw error;
+                        }
+
+                        newTab.location.href = data.signedUrl;
+
+                    } catch (error) {
+
+                        if (newTab) {
+                            newTab.close();
+                        }
+
+                        console.error('Gagal membuka laporan:', error);
+                        alert('Gagal membuka laporan. Silakan periksa koneksi atau file PDF.');
+
+                    }
+                }
+
+        async function testEarthquakeReport() {
+
+            const filePath = 'ntt/laporan-pemeriksaan-awal-bkjtk.pdf';
+
+            const result = await supabaseClient
+                .storage
+                .from('inspection-reports')
+                .createSignedUrl(filePath, 300);
+
+            console.log('Hasil Signed URL:', result);
+
+            if (result.error) {
+                console.error('Detail error:', result.error);
+                alert('Gagal membuat Signed URL: ' + result.error.message);
+                return;
+            }
+
+            console.log('Signed URL:', result.data.signedUrl);
+
+            window.open(result.data.signedUrl, '_blank');
+
+        }
+
 
         function createConditionCharts(
             summary,
@@ -30675,6 +31963,10 @@ window.openBridgePhotoDetail = function(content, photoIndex) {
 
                             // Tutup kartu rekap provinsi
                             existingSummary.remove();
+
+                            // Khusus NTT, tutup juga kartu informasi jembatan terimbas gempa
+                            document.querySelectorAll('.earthquake-bridge-card')
+                                .forEach(card => card.remove());
 
                             // Khusus Aceh, tutup juga kartu informasi sungai
                             if (
